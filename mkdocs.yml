@@ -1,0 +1,278 @@
+site_name: La guía definitiva para programación competitiva
+site_description: Ruta en español para entrar a las olimpiadas (IOI) y al ICPC, pensada para competidores de Perú y abierta a todos.
+copyright: Pensada para competidores de Perú · Abierta a todos · Contenido gratuito
+site_url: https://racsosabe.github.io/guia-definitiva-cp/
+repo_url: https://github.com/racsosabe/guia-definitiva-cp
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: es
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+    - toc.follow
+
+hooks:
+  - hooks/incluir_contenido.py
+  - hooks/tema_meta.py
+
+plugins:
+  - search:
+      lang: es
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.inlinehilite
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+      clickable_checkbox: true
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3.2.2/es5/tex-mml-chtml.js
+  - javascripts/firebase-config.js
+  - javascripts/progress.js
+
+nav:
+  - Inicio: index.md
+  - Empezar:
+      - ¿Qué es la programación competitiva?: empezar/que-es.md
+      - Setup de C++: empezar/setup.md
+      - Introducción rápida a C++: empezar/cpp-intro.md
+      - Jueces en línea: empezar/jueces.md
+      - Análisis de complejidad (teoría): empezar/analisis-complejidad.md
+      - Matemática discreta básica: empezar/matematica-discreta.md
+      - Demostraciones: empezar/demostraciones.md
+  - Perú:
+      - Panorama del circuito: peru/panorama.md
+      - OPI → IOI y OII: peru/opi.md
+      - ICPC desde Perú: peru/icpc-peru.md
+  - Track IOI:
+      - Cómo funciona el track: ioi/index.md
+      - Cobertura del sílabo de la IOI: ioi/silabo.md
+      - Nivel 0 · Fundamentos:
+          - ioi/nivel-0/index.md
+          - ioi/nivel-0/entrada-salida.md
+          - ioi/nivel-0/tipos-datos.md
+          - ioi/nivel-0/control.md
+          - ioi/nivel-0/arreglos-strings.md
+          - ioi/nivel-0/recursion.md
+          - ioi/nivel-0/stl-esencial.md
+          - ioi/nivel-0/complejidad.md
+          - ioi/nivel-0/pruebas-depuracion.md
+      - Nivel 1 · Temas básicos:
+          - ioi/nivel-1/index.md
+          - ioi/nivel-1/ordenamiento.md
+          - ioi/nivel-1/busqueda-binaria.md
+          - ioi/nivel-1/dos-punteros.md
+          - ioi/nivel-1/prefijos.md
+          - ioi/nivel-1/pilas-colas-heaps.md
+          - ioi/nivel-1/voraz.md
+          - ioi/nivel-1/divide-y-venceras.md
+          - ioi/nivel-1/fuerza-bruta.md
+          - ioi/nivel-1/enteros-grandes.md
+          - ioi/nivel-1/listas-enlazadas.md
+      - Nivel 2 · Temas intermedios:
+          - ioi/nivel-2/index.md
+          - ioi/nivel-2/grafos-recorridos.md
+          - ioi/nivel-2/grafos-cuadriculas.md
+          - ioi/nivel-2/arboles.md
+          - ioi/nivel-2/dijkstra.md
+          - ioi/nivel-2/bellman-ford-floyd.md
+          - ioi/nivel-2/dsu.md
+          - ioi/nivel-2/mst.md
+          - ioi/nivel-2/orden-topologico.md
+          - ioi/nivel-2/euler.md
+          - ioi/nivel-2/dp-intro.md
+          - ioi/nivel-2/dp-clasica.md
+          - ioi/nivel-2/modular.md
+          - ioi/nivel-2/divisibilidad.md
+          - ioi/nivel-2/conteo.md
+          - ioi/nivel-2/gramaticas.md
+      - Nivel 3 · Temas avanzados:
+          - ioi/nivel-3/index.md
+          - ioi/nivel-3/fenwick.md
+          - ioi/nivel-3/segment-tree.md
+          - ioi/nivel-3/arboles-lca.md
+          - ioi/nivel-3/centroides.md
+          - ioi/nivel-3/heavy-light.md
+          - ioi/nivel-3/tries.md
+          - ioi/nivel-3/arboles-balanceados.md
+          - ioi/nivel-3/persistentes.md
+          - ioi/nivel-3/estructuras-anidadas.md
+          - ioi/nivel-3/conectividad.md
+          - ioi/nivel-3/flujo-matching.md
+          - ioi/nivel-3/juegos.md
+          - ioi/nivel-3/geometria.md
+          - ioi/nivel-3/dp-bitmask.md
+          - ioi/nivel-3/formatos-ioi.md
+  - Track ICPC:
+      - Cómo funciona el track: icpc/index.md
+      - Ruta individual: icpc/ruta.md
+      - Nivel 0 · Fundamentos:
+          - icpc/nivel-0/index.md
+          - icpc/nivel-0/arreglos-strings.md
+          - icpc/nivel-0/stl-esencial.md
+          - icpc/nivel-0/pilas-colas-heaps.md
+          - icpc/nivel-0/ordenamiento.md
+          - icpc/nivel-0/fuerza-bruta.md
+          - icpc/nivel-0/divide-y-venceras.md
+          - icpc/nivel-0/busqueda-binaria.md
+          - icpc/nivel-0/sstream-algoritmos.md
+          - icpc/nivel-0/backtracking-clasico.md
+          - icpc/nivel-0/ordenamientos-simples.md
+          - icpc/nivel-0/busqueda-ternaria.md
+      - Nivel 1 · Temas básicos:
+          - icpc/nivel-1/index.md
+          - icpc/nivel-1/voraz.md
+          - icpc/nivel-1/dp-intro.md
+          - icpc/nivel-1/dp-clasica.md
+          - icpc/nivel-1/grafos-recorridos.md
+          - icpc/nivel-1/grafos-cuadriculas.md
+          - icpc/nivel-1/dijkstra.md
+          - icpc/nivel-1/bellman-ford-floyd.md
+          - icpc/nivel-1/dsu.md
+          - icpc/nivel-1/mst.md
+          - icpc/nivel-1/modular.md
+          - icpc/nivel-1/divisibilidad.md
+          - icpc/nivel-1/planificacion-intervalos.md
+          - icpc/nivel-1/dp-reconstruccion-memoria.md
+          - icpc/nivel-1/lis.md
+          - icpc/nivel-1/gcd-extendido-primalidad.md
+      - Nivel 2 · Temas intermedios:
+          - icpc/nivel-2/index.md
+          - icpc/nivel-2/dp-bitmask.md
+          - icpc/nivel-2/tries.md
+          - icpc/nivel-2/fenwick.md
+          - icpc/nivel-2/segment-tree.md
+          - icpc/nivel-2/dos-punteros.md
+          - icpc/nivel-2/arboles.md
+          - icpc/nivel-2/arboles-lca.md
+          - icpc/nivel-2/conectividad.md
+          - icpc/nivel-2/conteo.md
+          - icpc/nivel-2/geometria.md
+          - icpc/nivel-2/inverso-modular.md
+          - icpc/nivel-2/combinatoria.md
+          - icpc/nivel-2/strings.md
+          - icpc/nivel-2/sparse-table.md
+          - icpc/nivel-2/euler.md
+          - icpc/nivel-2/submascaras.md
+          - icpc/nivel-2/probabilidad-esperanza.md
+          - icpc/nivel-2/dp-digitos.md
+          - icpc/nivel-2/dos-sat.md
+          - icpc/nivel-2/funciones-multiplicativas.md
+          - icpc/nivel-2/teorema-chino.md
+          - icpc/nivel-2/gauss.md
+          - icpc/nivel-2/exponenciacion-matrices.md
+          - icpc/nivel-2/kmp-manacher.md
+          - icpc/nivel-2/sqrt-mo.md
+          - icpc/nivel-2/biconexas.md
+          - icpc/nivel-2/dp-arboles.md
+          - icpc/nivel-2/geometria-rectas-poligonos.md
+          - icpc/nivel-2/par-cercano.md
+          - icpc/nivel-2/catalan-desarreglos.md
+      - Nivel 3 · Temas avanzados:
+          - icpc/nivel-3/index.md
+          - icpc/nivel-3/flujo-matching.md
+          - icpc/nivel-3/arboles-balanceados.md
+          - icpc/nivel-3/heavy-light.md
+          - icpc/nivel-3/centroides.md
+          - icpc/nivel-3/enteros-grandes.md
+          - icpc/nivel-3/juegos.md
+          - icpc/nivel-3/huffman-cache.md
+          - icpc/nivel-3/matroides.md
+          - icpc/nivel-3/pollard-rho.md
+          - icpc/nivel-3/optimizacion-grafos-dirigidos.md
+          - icpc/nivel-3/arreglo-sufijos.md
+          - icpc/nivel-3/aho-corasick.md
+          - icpc/nivel-3/automata-sufijos.md
+          - icpc/nivel-3/segment-tree-lazy.md
+          - icpc/nivel-3/treap-implicito.md
+          - icpc/nivel-3/link-cut.md
+          - icpc/nivel-3/kd-tree-disjoint-sparse.md
+          - icpc/nivel-3/dp-dc-knuth.md
+          - icpc/nivel-3/dp-cht-lichao.md
+          - icpc/nivel-3/dp-sos.md
+          - icpc/nivel-3/smawk-larsch.md
+          - icpc/nivel-3/sweep-line.md
+          - icpc/nivel-3/rotating-calipers.md
+          - icpc/nivel-3/pick-area-numerica.md
+          - icpc/nivel-3/union-circulos.md
+          - icpc/nivel-3/karatsuba.md
+          - icpc/nivel-3/fft-ntt.md
+          - icpc/nivel-3/meet-in-the-middle.md
+          - icpc/nivel-3/stable-marriage.md
+          - icpc/nivel-3/isomorfismo-arboles.md
+          - icpc/nivel-3/matching-general.md
+          - icpc/nivel-3/flujo-costo-minimo.md
+          - icpc/nivel-3/hungaro.md
+          - icpc/nivel-3/gomory-hu.md
+          - icpc/nivel-3/hall-konig-dilworth.md
+          - icpc/nivel-3/nim-grundy.md
+          - icpc/nivel-3/cartero-steiner.md
+          - icpc/nivel-3/burnside.md
+          - icpc/nivel-3/kirchhoff.md
+          - icpc/nivel-3/lucas.md
+          - icpc/nivel-3/small-to-large.md
+          - icpc/nivel-3/conectividad-offline.md
+      - Entrenar en equipo: icpc/equipo.md
+      - Notebook del equipo: icpc/notebook.md
+  - Temas:
+      - Catálogo de temas: temas.md
+      - Plantilla de tema: base/plantilla-tema.md
+  - Entrenar:
+      - Rutina y upsolving: entrenar.md
+      - Mi cuenta y progreso: cuenta.md
+      - Recursos: recursos.md
+      - FAQ: faq.md
+      - Cómo contribuir: contribuir.md

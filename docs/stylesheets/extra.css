@@ -1,0 +1,354 @@
+/* ===== La guía definitiva para programación competitiva · identidad visual =====
+   Paleta "Andes suave": verde azulado profundo + terracota + papel cálido.
+   Colores de bajo brillo pensados para leer durante horas.
+   Motivos andinos: greca escalonada (pirámides) y chakana como logo. */
+
+:root {
+  --brand: #2C6E71;          /* verde azulado: cabecera, enlaces, botones */
+  --brand-dark: #1F5254;     /* pestañas y pie */
+  --accent: #B5532F;         /* terracota: títulos, detalles, hover */
+  --sand: #F0DDB0;           /* arena: hover de botones */
+  --greca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='10' viewBox='0 0 36 10'%3E%3Cpath d='M0 10H6V5H12V0H24V5H30V10H36Z' fill='%23fff'/%3E%3C/svg%3E");
+  --chakana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M3 0H5V1H6V2H7V3H8V5H7V6H6V7H5V8H3V7H2V6H1V5H0V3H1V2H2V1H3Z M4 2.6A1.4 1.4 0 1 0 4 5.4A1.4 1.4 0 1 0 4 2.6Z'/%3E%3C/svg%3E");
+}
+
+/* --- Modo claro: papel cálido, texto gris azulado suave (sin blanco ni negro puros) --- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #2C6E71;
+  --md-primary-fg-color--light: #4C8E91;
+  --md-primary-fg-color--dark: #1F5254;
+  --md-accent-fg-color: #B5532F;
+  --md-typeset-a-color: #226568;
+  --md-default-bg-color: #F6F4EF;
+  --md-default-bg-color--light: #FBFAF6;
+  --md-default-fg-color: #2B3638;
+  --md-default-fg-color--light: #56645F;
+  --md-code-bg-color: #ECE8DF;
+  --md-typeset-color: #2B3638;
+}
+
+/* --- Modo oscuro: gris azulado cálido, no negro --- */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #24494C;
+  --md-primary-fg-color--light: #3C6B6F;
+  --md-primary-fg-color--dark: #1B393C;
+  --md-accent-fg-color: #F0A27D;
+  --md-typeset-a-color: #86C9C4;
+  --md-default-bg-color: #1A2123;
+  --md-default-bg-color--light: #222B2D;
+  --md-default-fg-color: #D6DDDC;
+  --md-default-fg-color--light: #A9B5B4;
+  --md-typeset-color: #D6DDDC;
+  --md-code-bg-color: #232D30;
+  --md-footer-bg-color: #141A1C;
+  --md-footer-bg-color--dark: #101516;
+}
+
+/* --- Cabecera: barra verde azulada con franja de greca --- */
+.md-header {
+  background-color: var(--md-primary-fg-color);
+}
+.md-header::after {
+  content: "";
+  display: block;
+  height: 10px;
+  background: var(--greca) repeat-x left bottom;
+  opacity: 0.4;
+}
+.md-header__button.md-logo img {
+  height: 1.7rem;
+  width: 1.7rem;
+}
+.md-tabs {
+  background-color: var(--md-primary-fg-color--dark);
+}
+.md-header__title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* --- Tipografía y títulos --- */
+.md-typeset h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+}
+.md-typeset h2 {
+  font-weight: 700;
+  border-left: 5px solid var(--accent);
+  padding-left: 0.65rem;
+  margin-top: 2.2em;
+}
+.md-typeset h3 {
+  font-weight: 700;
+}
+[data-md-color-scheme="slate"] .md-typeset h2 {
+  border-left-color: #F0A27D;
+}
+.md-typeset {
+  line-height: 1.7;
+}
+
+/* --- Portada --- */
+.md-content .hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, #2F7A7D 0%, #1F5254 100%);
+  border-radius: 14px;
+  padding: 2.6rem 2.2rem 3.6rem;
+  margin: 0.5rem 0 2rem;
+  isolation: isolate;
+}
+[data-md-color-scheme="slate"] .md-content .hero {
+  background: linear-gradient(135deg, #2A5A5D 0%, #1B393C 100%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  right: -3rem;
+  top: 50%;
+  width: 17rem;
+  height: 17rem;
+  transform: translateY(-50%);
+  background: var(--chakana) no-repeat center / contain;
+  opacity: 0.12;
+  z-index: -1;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20px;
+  background: var(--greca) repeat-x left bottom / 72px 20px;
+  opacity: 0.2;
+}
+.md-typeset .hero .hero-kicker {
+  display: inline-block;
+  margin: 0 0 0.9rem;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.md-typeset .hero h1 {
+  color: #fff;
+  font-size: 2.35rem;
+  line-height: 1.12;
+  margin: 0 0 0.8rem;
+  max-width: 30rem;
+}
+.md-typeset .hero p {
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 31rem;
+  font-size: 0.95rem;
+}
+.md-typeset .hero .md-button {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.8);
+  margin: 0.4rem 0.4rem 0 0;
+}
+.md-typeset .hero .md-button--primary {
+  background: #FBFAF6;
+  color: #1F5254;
+  border-color: #FBFAF6;
+}
+.md-typeset .hero .md-button:hover {
+  background: var(--sand);
+  border-color: var(--sand);
+  color: #1d2b2c;
+}
+
+/* --- Tarjetas --- */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border-top: 4px solid var(--md-primary-fg-color--light);
+  border-radius: 8px;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--md-primary-fg-color--light);
+  box-shadow: 0 6px 18px rgba(44, 110, 113, 0.18);
+}
+
+/* --- Etiquetas de track --- */
+.chip {
+  display: inline-block;
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
+.chip-ioi { background: #A94E2C; color: #fff; }
+.chip-icpc { background: #2F4858; color: #fff; }
+
+/* --- Casillas de progreso --- */
+.md-typeset .task-list-control [type="checkbox"]:checked + .task-list-indicator::before {
+  background-color: var(--md-primary-fg-color--light);
+}
+
+/* --- Pie --- */
+.md-footer-meta,
+.md-footer-meta__inner {
+  background-color: var(--md-primary-fg-color--dark);
+}
+.md-footer-meta::before {
+  content: "";
+  display: block;
+  height: 10px;
+  background: var(--greca) repeat-x left top;
+  opacity: 0.25;
+}
+
+/* --- Cabecera de metadatos de cada tema (hooks/tema_meta.py) --- */
+.tema-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  margin: 0 0 1.2rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--md-code-bg-color);
+  border-left: 4px solid var(--md-primary-fg-color--light);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.7rem;
+}
+.tema-meta__item { display: inline-flex; gap: 0.4rem; align-items: baseline; }
+.tema-meta__k {
+  color: var(--md-default-fg-color--light);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.62rem;
+}
+.tema-meta__v { color: var(--md-default-fg-color); font-weight: 600; }
+.tema-meta__estado {
+  margin-left: auto;
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: help;
+}
+.tema-meta__estado--borrador { background: #F0DDB0; color: #4a3a0a; }
+.tema-meta__estado--revisado { background: #CFE6D8; color: #163a26; }
+
+/* --- Cuenta y progreso --- */
+.cp-account {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 0.4rem;
+}
+.cp-account__btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cp-account__btn:hover {
+  background: var(--sand);
+  border-color: var(--sand);
+  color: #1d2b2c;
+}
+.cp-account__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.6rem);
+  min-width: 15rem;
+  padding: 0.7rem;
+  background: var(--md-default-bg-color--light);
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  z-index: 10;
+}
+.cp-account__menu[hidden] { display: none; }
+.cp-account__who {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+.cp-account__action {
+  display: block;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.72rem;
+  text-align: left;
+  cursor: pointer;
+}
+.cp-account__action:hover { background: var(--md-default-fg-color--lightest); }
+
+.cp-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin: 0 0 1.4rem;
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+}
+.cp-progress__text { font-weight: 700; color: var(--md-default-fg-color); }
+.cp-progress__bar {
+  flex: 0 0 9rem;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--md-default-fg-color--lightest);
+}
+.cp-progress__fill {
+  display: block;
+  height: 100%;
+  background: var(--md-primary-fg-color--light);
+  transition: width 0.25s;
+}
+
+@media (max-width: 600px) {
+  .cp-account__btn { padding: 0.2rem 0.6rem; }
+  .md-typeset .hero h1 { font-size: 1.7rem; }
+  .hero { padding: 1.8rem 1.3rem 3rem; }
+  .hero::before { right: -6rem; }
+}
+
+/* Fórmulas LaTeX: las largas se desplazan en vez de desbordar la página */
+.md-typeset .arithmatex {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+/* Las fracciones altas dentro de tablas no deben crear una barra vertical */
+.md-typeset table:not([class]) {
+  overflow-y: hidden;
+}
+
+/* Tabla de problemas: casilla propia (las de las listas dependen del <li>) */
+.md-typeset table:not([class]) td > input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  vertical-align: middle;
+  cursor: pointer;
+  accent-color: var(--md-primary-fg-color--light);
+}
