@@ -1,0 +1,7846 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ruta en español para entrar a las olimpiadas (IOI) y al ICPC, pensada para competidores de Perú y abierta a todos.">
+      
+      
+      
+        <link rel="canonical" href="https://racsosabe.github.io/guia-definitiva-cp/empezar/matematica-discreta/">
+      
+      
+        <link rel="prev" href="../analisis-complejidad/">
+      
+      
+        <link rel="next" href="../demostraciones/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Matemática discreta básica - La guía definitiva para programación competitiva</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#matematica-discreta-basica" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="La guía definitiva para programación competitiva" class="md-header__button md-logo" aria-label="La guía definitiva para programación competitiva" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            La guía definitiva para programación competitiva
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Matemática discreta básica
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/racsosabe/guia-definitiva-cp" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../que-es/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Empezar
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../peru/panorama/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Perú
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ioi/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Track IOI
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../icpc/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Track ICPC
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../temas/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Temas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../entrenar/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Entrenar
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="La guía definitiva para programación competitiva" class="md-nav__button md-logo" aria-label="La guía definitiva para programación competitiva" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    La guía definitiva para programación competitiva
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/racsosabe/guia-definitiva-cp" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Empezar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Empezar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../que-es/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ¿Qué es la programación competitiva?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup de C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpp-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción rápida a C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jueces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jueces en línea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analisis-complejidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análisis de complejidad (teoría)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matemática discreta básica
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matemática discreta básica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-cubre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué cubre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-logica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Lógica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Lógica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conectivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conectivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#equivalencias-que-usaras-siempre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equivalencias que usarás siempre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cuantificadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuantificadores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-conjuntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Conjuntos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Conjuntos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#leyes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Leyes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conjuntos-en-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conjuntos en código
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-funciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Funciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-relaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Relaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sumas-potencias-logaritmos-piso-y-techo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sumas, potencias, logaritmos, piso y techo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Sumas, potencias, logaritmos, piso y techo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sumas-que-conviene-saber-de-memoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sumas que conviene saber de memoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#potencias-y-logaritmos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Potencias y logaritmos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#piso-y-techo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Piso y techo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sucesiones-definidas-recursivamente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sucesiones definidas recursivamente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-conteo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Conteo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Conteo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#las-dos-reglas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las dos reglas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#permutaciones-y-combinaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permutaciones y combinaciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprobar-una-formula-por-fuerza-bruta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobar una fórmula por fuerza bruta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-aritmetica-entera" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Aritmética entera
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-grafos-y-arboles-el-vocabulario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Grafos y árboles: el vocabulario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-probabilidad-discreta-lo-justo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Probabilidad discreta, lo justo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejercicios
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errores-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errores comunes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demostraciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demostraciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perú
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Perú
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../peru/panorama/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Panorama del circuito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../peru/opi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OPI → IOI y OII
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../peru/icpc-peru/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ICPC desde Perú
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ioi/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Track IOI
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Track IOI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/silabo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cobertura del sílabo de la IOI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ioi/nivel-0/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nivel 0 · Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nivel 0 · Fundamentos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-0/entrada-salida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrada y salida en C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-0/tipos-datos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tipos de datos y desbordamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-0/control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Condicionales y bucles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-0/arreglos-strings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arreglos, vector y string
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-0/recursion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funciones y recursión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-0/stl-esencial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STL esencial: sort, pair, set, map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-0/complejidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Complejidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-0/pruebas-depuracion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pruebas y depuración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ioi/nivel-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nivel 1 · Temas básicos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nivel 1 · Temas básicos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-1/ordenamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordenamiento y comparadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-1/busqueda-binaria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Búsqueda binaria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-1/dos-punteros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dos punteros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-1/prefijos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sumas de prefijos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-1/pilas-colas-heaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pilas, colas y heaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-1/voraz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voraz (greedy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-1/divide-y-venceras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Divide y vencerás
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-1/fuerza-bruta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuerza bruta y backtracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-1/enteros-grandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enteros grandes y otras bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-1/listas-enlazadas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Listas enlazadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ioi/nivel-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nivel 2 · Temas intermedios
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nivel 2 · Temas intermedios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/grafos-recorridos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grafos: representación y recorridos (BFS y DFS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/grafos-cuadriculas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cuadrículas como grafos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/arboles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árboles: raíz, subárboles y diámetro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/dijkstra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caminos mínimos: Dijkstra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/bellman-ford-floyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caminos mínimos: Bellman-Ford y Floyd-Warshall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/dsu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSU (union-find)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/mst/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árbol de expansión mínima (MST)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/orden-topologico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Orden topológico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/euler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caminos y ciclos de Euler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/dp-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción a la programación dinámica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/dp-clasica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DP clásica: mochila y subsecuencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/modular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aritmética modular y potencia rápida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/divisibilidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Divisibilidad, MCD y criba
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/conteo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conteo básico: Pascal e inclusión-exclusión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-2/gramaticas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gramáticas (BNF) y análisis de expresiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ioi/nivel-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nivel 3 · Temas avanzados
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nivel 3 · Temas avanzados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/fenwick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árbol de Fenwick (BIT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/segment-tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segment tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/arboles-lca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árboles y ancestro común (LCA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/centroides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Centroides y su descomposición
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/heavy-light/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Descomposición heavy-light
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/tries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/arboles-balanceados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árboles de búsqueda balanceados (treap)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/persistentes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estructuras persistentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/estructuras-anidadas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estructuras anidadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/conectividad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conectividad: componentes fuertes y puentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/flujo-matching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flujo máximo y emparejamiento bipartito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/juegos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Juegos: posiciones ganadoras y minimax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/geometria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometría computacional básica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/dp-bitmask/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DP con máscaras de bits (bitmask)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ioi/nivel-3/formatos-ioi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formatos de la IOI: subtareas, interactivos y más
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../icpc/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Track ICPC
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Track ICPC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/ruta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ruta individual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../icpc/nivel-0/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nivel 0 · Fundamentos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nivel 0 · Fundamentos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-0/arreglos-strings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arreglos, vector y string
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-0/stl-esencial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    STL esencial: sort, pair, set, map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-0/pilas-colas-heaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pilas, colas y heaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-0/ordenamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordenamiento y comparadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-0/fuerza-bruta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuerza bruta y backtracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-0/divide-y-venceras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Divide y vencerás
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-0/busqueda-binaria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Búsqueda binaria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-0/sstream-algoritmos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Leer líneas con stringstream y la biblioteca &lt;algorithm&gt;
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-0/backtracking-clasico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backtracking clásico: reinas y Sudoku
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-0/ordenamientos-simples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ordenamientos simples y radix sort
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-0/busqueda-ternaria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Búsqueda ternaria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../icpc/nivel-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nivel 1 · Temas básicos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nivel 1 · Temas básicos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/voraz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voraz (greedy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/dp-intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción a la programación dinámica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/dp-clasica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DP clásica: mochila y subsecuencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/grafos-recorridos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grafos: representación y recorridos (BFS y DFS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/grafos-cuadriculas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cuadrículas como grafos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/dijkstra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caminos mínimos: Dijkstra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/bellman-ford-floyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caminos mínimos: Bellman-Ford y Floyd-Warshall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/dsu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSU (union-find)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/mst/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árbol de expansión mínima (MST)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/modular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aritmética modular y potencia rápida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/divisibilidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Divisibilidad, MCD y criba
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/planificacion-intervalos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planificación de intervalos y de tareas con plazo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/dp-reconstruccion-memoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DP: reconstruir la solución, ahorrar memoria y subset sum con bitset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/lis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subsecuencia creciente más larga (LIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-1/gcd-extendido-primalidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCD extendido y test de primalidad (Miller-Rabin)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../icpc/nivel-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nivel 2 · Temas intermedios
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nivel 2 · Temas intermedios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/dp-bitmask/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DP con máscaras de bits (bitmask)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/tries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/fenwick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árbol de Fenwick (BIT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/segment-tree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segment tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/dos-punteros/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dos punteros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/arboles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árboles: raíz, subárboles y diámetro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/arboles-lca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árboles y ancestro común (LCA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/conectividad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conectividad: componentes fuertes y puentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/conteo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conteo básico: Pascal e inclusión-exclusión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/geometria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometría computacional básica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/inverso-modular/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inverso modular y división
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/combinatoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combinatoria con factoriales e inversos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/strings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strings: función Z y hashing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/sparse-table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sparse table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/euler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caminos y ciclos de Euler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/submascaras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Submáscaras y máscaras en otras bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/probabilidad-esperanza/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Esperanza, método de la contribución y cadenas de Markov
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/dp-digitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DP de dígitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/dos-sat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2-SAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/funciones-multiplicativas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funciones multiplicativas, criba lineal y teoremas de Euler y Fermat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/teorema-chino/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teorema chino del resto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/gauss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eliminación gaussiana (reales y módulo \(p\))
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/exponenciacion-matrices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exponenciación de matrices y recurrencias lineales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/kmp-manacher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KMP y algoritmo de Manacher
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/sqrt-mo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Descomposición en raíz, algoritmo de Mo y mínimo deslizante
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/biconexas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Componentes biconexas y puntos de articulación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/dp-arboles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DP en árboles y re-enraizamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/geometria-rectas-poligonos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometría: producto escalar, rectas y polígonos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/par-cercano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Par de puntos más cercano
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-2/catalan-desarreglos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Números de Catalán y desarreglos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../icpc/nivel-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nivel 3 · Temas avanzados
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nivel 3 · Temas avanzados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/flujo-matching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flujo máximo y emparejamiento bipartito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/arboles-balanceados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árboles de búsqueda balanceados (treap)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/heavy-light/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Descomposición heavy-light
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/centroides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Centroides y su descomposición
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/enteros-grandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enteros grandes y otras bases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/juegos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Juegos: posiciones ganadoras y minimax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/huffman-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Código de Huffman y caché óptimo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/matroides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matroides y el algoritmo voraz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/pollard-rho/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Factorización con Pollard's rho
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/optimizacion-grafos-dirigidos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ciclo de promedio mínimo y arborescencia de costo mínimo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/arreglo-sufijos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arreglo de sufijos y LCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/aho-corasick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aho-Corasick
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/automata-sufijos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autómata de sufijos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/segment-tree-lazy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segment tree con propagación perezosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/treap-implicito/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Treap implícito
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/link-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Link-cut tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/kd-tree-disjoint-sparse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KD-tree y disjoint sparse table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/dp-dc-knuth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimizaciones de DP: divide y vencerás y Knuth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/dp-cht-lichao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DP con convex hull trick y árbol de Li Chao
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/dp-sos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DP sobre subconjuntos (SOS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/smawk-larsch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMAWK y la DP 1D/1D en línea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/sweep-line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Línea de barrido (sweep line)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/rotating-calipers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rotating calipers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/pick-area-numerica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teorema de Pick y área numérica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/union-circulos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unión de círculos y barrido circular
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/karatsuba/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Karatsuba
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/fft-ntt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FFT y NTT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/meet-in-the-middle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Meet in the middle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/stable-marriage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emparejamiento estable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/isomorfismo-arboles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isomorfismo de árboles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/matching-general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emparejamiento en grafos generales (blossom)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/flujo-costo-minimo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flujo de costo mínimo y circulaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/hungaro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmo húngaro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/gomory-hu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Árbol de Gomory-Hu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/hall-konig-dilworth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hall, König y Dilworth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/nim-grundy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nim y valores de Grundy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/cartero-steiner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cartero chino y árbol de Steiner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/burnside/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lema de Burnside
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/kirchhoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teorema de Kirchhoff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/lucas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teorema de Lucas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/small-to-large/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Small-to-large y unión de conjuntos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/conectividad-offline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conectividad dinámica offline y DSU con reversión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/equipo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrenar en equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/notebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebook del equipo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Temas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Temas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../temas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catálogo de temas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../base/plantilla-tema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plantilla de tema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrenar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Entrenar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entrenar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rutina y upsolving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cuenta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mi cuenta y progreso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribuir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cómo contribuir
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-cubre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué cubre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-logica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Lógica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Lógica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#conectivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conectivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#equivalencias-que-usaras-siempre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equivalencias que usarás siempre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cuantificadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuantificadores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-conjuntos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Conjuntos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Conjuntos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#leyes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Leyes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conjuntos-en-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conjuntos en código
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-funciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Funciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-relaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Relaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sumas-potencias-logaritmos-piso-y-techo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Sumas, potencias, logaritmos, piso y techo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Sumas, potencias, logaritmos, piso y techo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sumas-que-conviene-saber-de-memoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sumas que conviene saber de memoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#potencias-y-logaritmos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Potencias y logaritmos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#piso-y-techo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Piso y techo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sucesiones-definidas-recursivamente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sucesiones definidas recursivamente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-conteo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Conteo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Conteo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#las-dos-reglas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Las dos reglas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#permutaciones-y-combinaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permutaciones y combinaciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprobar-una-formula-por-fuerza-bruta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobar una fórmula por fuerza bruta
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-aritmetica-entera" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Aritmética entera
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-grafos-y-arboles-el-vocabulario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Grafos y árboles: el vocabulario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-probabilidad-discreta-lo-justo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Probabilidad discreta, lo justo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejercicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejercicios
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errores-comunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errores comunes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/racsosabe/guia-definitiva-cp/edit/main/docs/empezar/matematica-discreta.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="matematica-discreta-basica">Matemática discreta básica<a class="headerlink" href="#matematica-discreta-basica" title="Permanent link">&para;</a></h1>
+<div class="tema-meta"><span class="tema-meta__item"><span class="tema-meta__k">Nivel</span><span class="tema-meta__v">Empezar · Teoría</span></span><span class="tema-meta__item"><span class="tema-meta__k">Sílabo IOI</span><span class="tema-meta__v">DS1, DS2, DS4, DS5, DS6, NG</span></span><span class="tema-meta__item"><span class="tema-meta__k">Autor</span><span class="tema-meta__v">racsosabe</span></span><span class="tema-meta__item"><span class="tema-meta__k">Creado</span><span class="tema-meta__v">11 dic 2026</span></span><span class="tema-meta__item"><span class="tema-meta__k">Actualizado</span><span class="tema-meta__v">13 dic 2026</span></span><span class="tema-meta__item"><span class="tema-meta__k">Lectura</span><span class="tema-meta__v">≈ 21 min</span></span><span class="tema-meta__estado tema-meta__estado--borrador" title="Aún sin revisión de la comunidad">Borrador</span></div>
+
+<div class="admonition abstract">
+<p class="admonition-title">En una frase</p>
+<p>El lenguaje matemático de los algoritmos: lógica, conjuntos, funciones, relaciones, conteo y grafos. Todo lo que usas sin darte cuenta cuando programas, dicho con precisión.</p>
+</div>
+<h2 id="que-cubre">Qué cubre<a class="headerlink" href="#que-cubre" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Lógica: proposiciones, conectivos, cuantificadores.</li>
+<li>Conjuntos y operaciones con ellos.</li>
+<li>Funciones y relaciones.</li>
+<li>Sumas, potencias, logaritmos, piso y techo.</li>
+<li>Conteo: reglas básicas, permutaciones, combinaciones.</li>
+<li>Aritmética entera: divisibilidad y restos.</li>
+<li>Vocabulario de grafos y árboles.</li>
+<li>Probabilidad discreta, lo justo.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Qué parte pide el sílabo de la IOI</p>
+<p>El sílabo incluye la lógica (DS2), los conjuntos, funciones y relaciones (DS1), el conteo (DS4) y los grafos y árboles (DS5), y deja la probabilidad discreta <strong>fuera de foco</strong> (DS6), salvo aplicaciones finitas. Aquí encuentras la base; el conteo con más profundidad está en <a href="../../ioi/nivel-2/conteo/">Conteo básico</a>, y los grafos en el <a href="../../ioi/nivel-2/">Nivel 2</a>.</p>
+</div>
+<h2 id="1-logica">1. Lógica<a class="headerlink" href="#1-logica" title="Permanent link">&para;</a></h2>
+<p>Una <strong>proposición</strong> es una afirmación que es verdadera o falsa, nunca ambas: "<span class="arithmatex">\(7\)</span> es primo" es verdadera, "<span class="arithmatex">\(10\)</span> es impar" es falsa. "<span class="arithmatex">\(x &gt; 3\)</span>" no es una proposición hasta que se le da valor a <span class="arithmatex">\(x\)</span>.</p>
+<h3 id="conectivos">Conectivos<a class="headerlink" href="#conectivos" title="Permanent link">&para;</a></h3>
+<p>Con dos proposiciones <span class="arithmatex">\(p\)</span> y <span class="arithmatex">\(q\)</span> se forman otras:</p>
+<table>
+<thead>
+<tr>
+<th>Conectivo</th>
+<th>Símbolo</th>
+<th>Se lee</th>
+<th>En C++</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Negación</td>
+<td><span class="arithmatex">\(\lnot p\)</span></td>
+<td>no <span class="arithmatex">\(p\)</span></td>
+<td><code>!p</code></td>
+</tr>
+<tr>
+<td>Conjunción</td>
+<td><span class="arithmatex">\(p \land q\)</span></td>
+<td><span class="arithmatex">\(p\)</span> y <span class="arithmatex">\(q\)</span></td>
+<td><code>p &amp;&amp; q</code></td>
+</tr>
+<tr>
+<td>Disyunción</td>
+<td><span class="arithmatex">\(p \lor q\)</span></td>
+<td><span class="arithmatex">\(p\)</span> o <span class="arithmatex">\(q\)</span> (o ambas)</td>
+<td><code>p &#124;&#124; q</code></td>
+</tr>
+<tr>
+<td>O exclusivo</td>
+<td><span class="arithmatex">\(p \oplus q\)</span></td>
+<td><span class="arithmatex">\(p\)</span> o <span class="arithmatex">\(q\)</span>, pero no ambas</td>
+<td><code>p != q</code> o <code>p ^ q</code></td>
+</tr>
+<tr>
+<td>Implicación</td>
+<td><span class="arithmatex">\(p \to q\)</span></td>
+<td>si <span class="arithmatex">\(p\)</span> entonces <span class="arithmatex">\(q\)</span></td>
+<td><code>!p &#124;&#124; q</code></td>
+</tr>
+<tr>
+<td>Equivalencia</td>
+<td><span class="arithmatex">\(p \leftrightarrow q\)</span></td>
+<td><span class="arithmatex">\(p\)</span> si y solo si <span class="arithmatex">\(q\)</span></td>
+<td><code>p == q</code></td>
+</tr>
+</tbody>
+</table>
+<p>Su <strong>tabla de verdad</strong> (1 es verdadero y 0 es falso):</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(p\)</span></th>
+<th><span class="arithmatex">\(q\)</span></th>
+<th><span class="arithmatex">\(\lnot p\)</span></th>
+<th><span class="arithmatex">\(p \land q\)</span></th>
+<th><span class="arithmatex">\(p \lor q\)</span></th>
+<th><span class="arithmatex">\(p \oplus q\)</span></th>
+<th><span class="arithmatex">\(p \to q\)</span></th>
+<th><span class="arithmatex">\(p \leftrightarrow q\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">La implicación es la más confusa</p>
+<p><span class="arithmatex">\(p \to q\)</span> solo es <strong>falsa</strong> cuando <span class="arithmatex">\(p\)</span> es verdadera y <span class="arithmatex">\(q\)</span> es falsa. Si <span class="arithmatex">\(p\)</span> es falsa, la implicación es verdadera <strong>sin importar</strong> <span class="arithmatex">\(q\)</span> (se dice que es <em>vacuamente</em> verdadera). "Si llueve, me mojo" no se contradice en un día soleado.</p>
+</div>
+<h3 id="equivalencias-que-usaras-siempre">Equivalencias que usarás siempre<a class="headerlink" href="#equivalencias-que-usaras-siempre" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Leyes de De Morgan:</strong> <span class="arithmatex">\(\lnot (p \land q) \equiv \lnot p \lor \lnot q\)</span> y <span class="arithmatex">\(\lnot (p \lor q) \equiv \lnot p \land \lnot q\)</span>.</li>
+<li><strong>Implicación como disyunción:</strong> <span class="arithmatex">\(p \to q \equiv \lnot p \lor q\)</span>.</li>
+<li><strong>Contrapositiva:</strong> <span class="arithmatex">\(p \to q \equiv \lnot q \to \lnot p\)</span>. Son la <strong>misma</strong> afirmación dicha de dos formas.</li>
+<li><strong>Doble negación:</strong> <span class="arithmatex">\(\lnot \lnot p \equiv p\)</span>.</li>
+</ul>
+<p>La <strong>conversa</strong> de <span class="arithmatex">\(p \to q\)</span> es <span class="arithmatex">\(q \to p\)</span>, y <strong>no</strong> es equivalente a la original: "si llueve, hay nubes" es cierta, pero "si hay nubes, llueve" no.</p>
+<p>De Morgan es lo que te permite negar una condición compleja en un <code>if</code>: la negación de <code>a &gt; 0 &amp;&amp; b &gt; 0</code> es <code>a &lt;= 0 || b &lt;= 0</code>.</p>
+<h3 id="cuantificadores">Cuantificadores<a class="headerlink" href="#cuantificadores" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Para todo:</strong> <span class="arithmatex">\(\forall x\;P(x)\)</span> afirma que <span class="arithmatex">\(P(x)\)</span> vale para cada <span class="arithmatex">\(x\)</span> del universo.</li>
+<li><strong>Existe:</strong> <span class="arithmatex">\(\exists x\;P(x)\)</span> afirma que hay <strong>al menos un</strong> <span class="arithmatex">\(x\)</span> para el que vale <span class="arithmatex">\(P(x)\)</span>.</li>
+</ul>
+<p>Su negación intercambia los cuantificadores:</p>
+<div class="arithmatex">\[\lnot\,\forall x\;P(x) \;\equiv\; \exists x\;\lnot P(x) \qquad\qquad \lnot\,\exists x\;P(x) \;\equiv\; \forall x\;\lnot P(x)\]</div>
+<p>Para refutar un "para todo" basta <strong>un contraejemplo</strong>. Para probar un "existe" basta <strong>un ejemplo</strong>. Los <code>for</code> que buscan algo (<code>any_of</code>, <code>all_of</code>) son cuantificadores hechos código.</p>
+<div class="admonition tip">
+<p class="admonition-title">Cuidado con el orden</p>
+<p><span class="arithmatex">\(\forall x\;\exists y\;(y &gt; x)\)</span> ("para cada número hay uno mayor") es verdadera. <span class="arithmatex">\(\exists y\;\forall x\;(y &gt; x)\)</span> ("hay un número mayor que todos") es falsa. Cambiar el orden de los cuantificadores <strong>cambia el significado</strong>.</p>
+</div>
+<h2 id="2-conjuntos">2. Conjuntos<a class="headerlink" href="#2-conjuntos" title="Permanent link">&para;</a></h2>
+<p>Un <strong>conjunto</strong> es una colección de elementos distintos, sin importar el orden. Se escribe <span class="arithmatex">\(A = \{1, 3, 5\}\)</span>, y <span class="arithmatex">\(x \in A\)</span> significa "<span class="arithmatex">\(x\)</span> pertenece a <span class="arithmatex">\(A\)</span>". El <strong>cardinal</strong> <span class="arithmatex">\(\lvert A \rvert\)</span> es la cantidad de elementos, y <span class="arithmatex">\(\varnothing\)</span> es el conjunto vacío.</p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Símbolo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unión</td>
+<td><span class="arithmatex">\(A \cup B\)</span></td>
+<td>Elementos que están en <span class="arithmatex">\(A\)</span> <strong>o</strong> en <span class="arithmatex">\(B\)</span></td>
+</tr>
+<tr>
+<td>Intersección</td>
+<td><span class="arithmatex">\(A \cap B\)</span></td>
+<td>Elementos que están en <span class="arithmatex">\(A\)</span> <strong>y</strong> en <span class="arithmatex">\(B\)</span></td>
+</tr>
+<tr>
+<td>Diferencia</td>
+<td><span class="arithmatex">\(A \setminus B\)</span></td>
+<td>Elementos de <span class="arithmatex">\(A\)</span> que no están en <span class="arithmatex">\(B\)</span></td>
+</tr>
+<tr>
+<td>Complemento</td>
+<td><span class="arithmatex">\(\overline{A}\)</span></td>
+<td>Elementos del universo <span class="arithmatex">\(U\)</span> que no están en <span class="arithmatex">\(A\)</span></td>
+</tr>
+<tr>
+<td>Subconjunto</td>
+<td><span class="arithmatex">\(A \subseteq B\)</span></td>
+<td>Todo elemento de <span class="arithmatex">\(A\)</span> está en <span class="arithmatex">\(B\)</span></td>
+</tr>
+<tr>
+<td>Producto cartesiano</td>
+<td><span class="arithmatex">\(A \times B\)</span></td>
+<td>Todos los pares <span class="arithmatex">\((a, b)\)</span> con <span class="arithmatex">\(a \in A\)</span> y <span class="arithmatex">\(b \in B\)</span></td>
+</tr>
+<tr>
+<td>Conjunto potencia</td>
+<td><span class="arithmatex">\(\mathcal{P}(A)\)</span></td>
+<td>El conjunto de <strong>todos los subconjuntos</strong> de <span class="arithmatex">\(A\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Cardinales que conviene recordar:</p>
+<ul>
+<li><span class="arithmatex">\(\lvert A \times B \rvert = \lvert A \rvert \cdot \lvert B \rvert\)</span>.</li>
+<li><span class="arithmatex">\(\lvert \mathcal{P}(A) \rvert = 2^{\lvert A \rvert}\)</span>: cada elemento se <strong>elige o no</strong>, y son <span class="arithmatex">\(\lvert A \rvert\)</span> decisiones independientes. Por eso las soluciones que recorren todos los subconjuntos son exponenciales, y sirven solo con <span class="arithmatex">\(n \le 20\)</span>.</li>
+</ul>
+<h3 id="leyes">Leyes<a class="headerlink" href="#leyes" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>De Morgan:</strong> <span class="arithmatex">\(\overline{A \cup B} = \overline{A} \cap \overline{B}\)</span> y <span class="arithmatex">\(\overline{A \cap B} = \overline{A} \cup \overline{B}\)</span>.</li>
+<li><strong>Distributiva:</strong> <span class="arithmatex">\(A \cap (B \cup C) = (A \cap B) \cup (A \cap C)\)</span>.</li>
+<li><strong>Inclusión-exclusión para dos conjuntos:</strong></li>
+</ul>
+<div class="arithmatex">\[\lvert A \cup B \rvert = \lvert A \rvert + \lvert B \rvert - \lvert A \cap B \rvert\]</div>
+<p>Se resta la intersección porque se contó dos veces. Para tres conjuntos se suma otra vez la intersección triple; el caso general está en <a href="../../ioi/nivel-2/conteo/">Conteo básico</a>.</p>
+<h3 id="conjuntos-en-codigo">Conjuntos en código<a class="headerlink" href="#conjuntos-en-codigo" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>set&lt;T&gt;</code> guarda un conjunto de cualquier tipo, con <span class="arithmatex">\(O(\log n)\)</span> por operación.</li>
+<li>Un subconjunto de <span class="arithmatex">\(\{0, 1, \dots, n-1\}\)</span> con <span class="arithmatex">\(n \le 30\)</span> cabe en un entero, donde el bit <span class="arithmatex">\(i\)</span> vale 1 si el elemento <span class="arithmatex">\(i\)</span> está. La unión es <code>|</code>, la intersección es <code>&amp;</code>, el complemento es <code>~</code> (acotado al universo) y el cardinal es <code>__builtin_popcount</code>.</li>
+</ul>
+<p>Este programa recorre <strong>todos</strong> los pares de subconjuntos de <span class="arithmatex">\(\{0, 1, 2, 3\}\)</span> y comprueba por fuerza bruta las leyes de De Morgan y la inclusión-exclusión:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">                           </span><span class="c1">// universo {0, 1, 2, 3}</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">U</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">                </span><span class="c1">// el universo completo, como máscara</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">subconjuntos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w">                 </span><span class="c1">// |P(U)| = 2^n</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">pares</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">U</span><span class="p">;</span><span class="w"> </span><span class="n">A</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">U</span><span class="p">;</span><span class="w"> </span><span class="n">B</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">            </span><span class="n">pares</span><span class="o">++</span><span class="p">;</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">uni</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">inter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">B</span><span class="p">;</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">cA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="n">A</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">U</span><span class="p">,</span><span class="w"> </span><span class="n">cB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span><span class="n">B</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">U</span><span class="p">;</span><span class="w">      </span><span class="c1">// complementos dentro del universo</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">            </span><span class="c1">// |A u B| = |A| + |B| - |A n B|</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">            </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">__builtin_popcount</span><span class="p">(</span><span class="n">uni</span><span class="p">)</span><span class="w"> </span><span class="o">==</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">                       </span><span class="n">__builtin_popcount</span><span class="p">(</span><span class="n">A</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">__builtin_popcount</span><span class="p">(</span><span class="n">B</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">__builtin_popcount</span><span class="p">(</span><span class="n">inter</span><span class="p">);</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">            </span><span class="c1">// De Morgan: complemento de (A u B) = cA n cB</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">            </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="o">~</span><span class="n">uni</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">U</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="n">cA</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">cB</span><span class="p">);</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">            </span><span class="c1">// De Morgan: complemento de (A n B) = cA u cB</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">            </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="o">~</span><span class="n">inter</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">U</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="n">cA</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">cB</span><span class="p">);</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">subconjuntos</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">pares</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">ok</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"ok"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"falla"</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="p">}</span>
+</code></pre></div>
+<p>Imprime <code>16 256 ok</code>: hay <span class="arithmatex">\(2^4 = 16\)</span> subconjuntos y <span class="arithmatex">\(16 \times 16 = 256\)</span> pares, y todas las identidades se cumplen. Fíjate en el "universo": el complemento de una máscara solo tiene sentido dentro de <span class="arithmatex">\(U\)</span>, por eso se hace <code>&amp; U</code>.</p>
+<h2 id="3-funciones">3. Funciones<a class="headerlink" href="#3-funciones" title="Permanent link">&para;</a></h2>
+<p>Una <strong>función</strong> <span class="arithmatex">\(f : A \to B\)</span> asigna a <strong>cada</strong> elemento de <span class="arithmatex">\(A\)</span> (el <strong>dominio</strong>) exactamente <strong>un</strong> elemento de <span class="arithmatex">\(B\)</span> (el <strong>codominio</strong>).</p>
+<ul>
+<li><strong>Inyectiva:</strong> elementos distintos tienen imágenes distintas. Nunca dos entradas dan la misma salida.</li>
+<li><strong>Sobreyectiva:</strong> todo elemento de <span class="arithmatex">\(B\)</span> es imagen de alguno de <span class="arithmatex">\(A\)</span>. No sobra nada en el codominio.</li>
+<li><strong>Biyectiva:</strong> inyectiva y sobreyectiva a la vez. Entonces existe la <strong>función inversa</strong> <span class="arithmatex">\(f^{-1} : B \to A\)</span>.</li>
+<li><strong>Composición:</strong> <span class="arithmatex">\((g \circ f)(x) = g(f(x))\)</span>.</li>
+</ul>
+<p>Conexiones con lo que ya programas:</p>
+<ul>
+<li>Un <strong>arreglo</strong> <code>a[0..n-1]</code> es una función de <span class="arithmatex">\(\{0, \dots, n-1\}\)</span> a los valores guardados. Un <code>map&lt;K, V&gt;</code> es una función de las claves a los valores.</li>
+<li>Una <strong>permutación</strong> de <span class="arithmatex">\(n\)</span> elementos es una función <strong>biyectiva</strong> de <span class="arithmatex">\(\{1, \dots, n\}\)</span> en sí mismo. Hay <span class="arithmatex">\(n!\)</span> de ellas.</li>
+<li><strong>Principio del palomar (versión de funciones):</strong> si <span class="arithmatex">\(\lvert A \rvert &gt; \lvert B \rvert\)</span>, ninguna función <span class="arithmatex">\(A \to B\)</span> es inyectiva. Se usa en <a href="../demostraciones/">Demostraciones</a>.</li>
+<li>Una función <strong>inyectiva</strong> entre conjuntos del mismo tamaño finito es también biyectiva. Sirve para demostrar que dos cantidades son iguales.</li>
+</ul>
+<h2 id="4-relaciones">4. Relaciones<a class="headerlink" href="#4-relaciones" title="Permanent link">&para;</a></h2>
+<p>Una <strong>relación</strong> <span class="arithmatex">\(R\)</span> sobre un conjunto <span class="arithmatex">\(A\)</span> es un subconjunto de <span class="arithmatex">\(A \times A\)</span>; se escribe <span class="arithmatex">\(a \mathrel{R} b\)</span> cuando el par <span class="arithmatex">\((a, b)\)</span> está. Ejemplos: "<span class="arithmatex">\(a \le b\)</span>", "<span class="arithmatex">\(a\)</span> divide a <span class="arithmatex">\(b\)</span>", "<span class="arithmatex">\(a\)</span> y <span class="arithmatex">\(b\)</span> están conectados en un grafo".</p>
+<p>Propiedades:</p>
+<table>
+<thead>
+<tr>
+<th>Propiedad</th>
+<th>Significa</th>
+<th>Ejemplo con <span class="arithmatex">\(\le\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reflexiva</strong></td>
+<td><span class="arithmatex">\(a \mathrel{R} a\)</span> para todo <span class="arithmatex">\(a\)</span></td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>Simétrica</strong></td>
+<td>si <span class="arithmatex">\(a \mathrel{R} b\)</span> entonces <span class="arithmatex">\(b \mathrel{R} a\)</span></td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Antisimétrica</strong></td>
+<td>si <span class="arithmatex">\(a \mathrel{R} b\)</span> y <span class="arithmatex">\(b \mathrel{R} a\)</span> entonces <span class="arithmatex">\(a = b\)</span></td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>Transitiva</strong></td>
+<td>si <span class="arithmatex">\(a \mathrel{R} b\)</span> y <span class="arithmatex">\(b \mathrel{R} c\)</span> entonces <span class="arithmatex">\(a \mathrel{R} c\)</span></td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table>
+<p>Dos tipos de relación aparecen constantemente:</p>
+<ul>
+<li><strong>Relación de equivalencia:</strong> reflexiva, simétrica y transitiva. Parte el conjunto en <strong>clases</strong> disjuntas de elementos "equivalentes". Ejemplos: "tener el mismo resto al dividir entre <span class="arithmatex">\(m\)</span>", "estar en la misma componente conexa de un grafo". La estructura <a href="../../ioi/nivel-2/dsu/">DSU</a> existe justamente para mantener estas clases mientras se van uniendo.</li>
+<li><strong>Orden:</strong> reflexivo, antisimétrico y transitivo. Es <strong>total</strong> si cualquier par de elementos se puede comparar, y <strong>parcial</strong> si no (en la divisibilidad, <span class="arithmatex">\(2\)</span> y <span class="arithmatex">\(3\)</span> no se comparan). El <strong>orden lexicográfico</strong> es el del diccionario, el que usa <code>string</code> y <code>pair</code> para comparar.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">El comparador de <code>sort</code> debe ser un orden estricto</p>
+<p><code>sort</code> necesita un comparador que sea <strong>irreflexivo</strong> (<code>comp(a, a)</code> es falso), <strong>transitivo</strong> y que trate bien los empates. Escribir <code>a &lt;= b</code> en vez de <code>a &lt; b</code> rompe la irreflexividad y produce errores de ejecución que parecen aleatorios. Mira <a href="../../ioi/nivel-1/ordenamiento/">Ordenamiento</a>.</p>
+</div>
+<h2 id="5-sumas-potencias-logaritmos-piso-y-techo">5. Sumas, potencias, logaritmos, piso y techo<a class="headerlink" href="#5-sumas-potencias-logaritmos-piso-y-techo" title="Permanent link">&para;</a></h2>
+<p>Esta es la "aritmética de supervivencia" para analizar algoritmos.</p>
+<h3 id="sumas-que-conviene-saber-de-memoria">Sumas que conviene saber de memoria<a class="headerlink" href="#sumas-que-conviene-saber-de-memoria" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[\sum_{i=1}^{n} i = \frac{n(n+1)}{2} \qquad\qquad \sum_{i=1}^{n} i^2 = \frac{n(n+1)(2n+1)}{6}\]</div>
+<div class="arithmatex">\[\sum_{i=0}^{n} r^i = \frac{r^{n+1} - 1}{r - 1} \quad (r \ne 1) \qquad\qquad \sum_{i=0}^{n} 2^i = 2^{n+1} - 1\]</div>
+<p>La suma <strong>aritmética</strong> (la primera) es cuadrática; la <strong>geométrica</strong> (la tercera) está dominada por su último término. Para <span class="arithmatex">\(n\)</span> grande, <span class="arithmatex">\(1 + 2 + 4 + \dots + 2^n\)</span> es casi <span class="arithmatex">\(2^{n+1}\)</span>, que es el truco detrás del análisis de <code>push_back</code> en <a href="../analisis-complejidad/">Análisis de complejidad</a>.</p>
+<h3 id="potencias-y-logaritmos">Potencias y logaritmos<a class="headerlink" href="#potencias-y-logaritmos" title="Permanent link">&para;</a></h3>
+<ul>
+<li><span class="arithmatex">\(a^{x} \cdot a^{y} = a^{x+y}\)</span> y <span class="arithmatex">\((a^x)^y = a^{xy}\)</span>.</li>
+<li><span class="arithmatex">\(\log_b x = y\)</span> significa <span class="arithmatex">\(b^y = x\)</span>: el logaritmo responde "¿a cuánto elevo <span class="arithmatex">\(b\)</span> para obtener <span class="arithmatex">\(x\)</span>?".</li>
+<li><span class="arithmatex">\(\log(xy) = \log x + \log y\)</span> y <span class="arithmatex">\(\log(x^k) = k \log x\)</span>.</li>
+<li><strong>Cambio de base:</strong> <span class="arithmatex">\(\log_a x = \dfrac{\log_b x}{\log_b a}\)</span>.</li>
+<li><span class="arithmatex">\(\log_2 n\)</span> es la cantidad de veces que puedes <strong>dividir <span class="arithmatex">\(n\)</span> entre 2</strong> hasta llegar a 1, y también la cantidad de bits de <span class="arithmatex">\(n\)</span>. Por eso aparece en la búsqueda binaria y en toda estructura que "parte a la mitad".</li>
+</ul>
+<h3 id="piso-y-techo">Piso y techo<a class="headerlink" href="#piso-y-techo" title="Permanent link">&para;</a></h3>
+<ul>
+<li><span class="arithmatex">\(\lfloor x \rfloor\)</span> es el mayor entero <span class="arithmatex">\(\le x\)</span>, y <span class="arithmatex">\(\lceil x \rceil\)</span> es el menor entero <span class="arithmatex">\(\ge x\)</span>.</li>
+<li>En C++, la división entera de <strong>positivos</strong> ya es el piso: <code>a / b</code> es <span class="arithmatex">\(\lfloor a/b \rfloor\)</span>.</li>
+<li>El <strong>techo de una división</strong> de enteros positivos se calcula como</li>
+</ul>
+<div class="arithmatex">\[\left\lceil \frac{a}{b} \right\rceil = \left\lfloor \frac{a + b - 1}{b} \right\rfloor\]</div>
+<p>es decir, <code>(a + b - 1) / b</code>. Es la fórmula más usada de todas.</p>
+<h3 id="sucesiones-definidas-recursivamente">Sucesiones definidas recursivamente<a class="headerlink" href="#sucesiones-definidas-recursivamente" title="Permanent link">&para;</a></h3>
+<p>Una definición <strong>recursiva</strong> da el primer término y una regla para obtener cada uno a partir de los anteriores: el factorial es <span class="arithmatex">\(0! = 1\)</span> y <span class="arithmatex">\(n! = n \cdot (n-1)!\)</span>; Fibonacci es <span class="arithmatex">\(F_0 = 0\)</span>, <span class="arithmatex">\(F_1 = 1\)</span> y <span class="arithmatex">\(F_n = F_{n-1} + F_{n-2}\)</span>. Son la base de la <a href="../../ioi/nivel-0/recursion/">recursión</a> y de la <a href="../../ioi/nivel-2/dp-intro/">DP</a>.</p>
+<h2 id="6-conteo">6. Conteo<a class="headerlink" href="#6-conteo" title="Permanent link">&para;</a></h2>
+<h3 id="las-dos-reglas">Las dos reglas<a class="headerlink" href="#las-dos-reglas" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Regla de la suma:</strong> si una tarea se hace de <span class="arithmatex">\(m\)</span> formas <strong>o</strong> de <span class="arithmatex">\(n\)</span> formas (y no hay formas en común), hay <span class="arithmatex">\(m + n\)</span> en total.</li>
+<li><strong>Regla del producto:</strong> si se hace una elección de <span class="arithmatex">\(m\)</span> formas <strong>y después</strong> otra de <span class="arithmatex">\(n\)</span> formas, hay <span class="arithmatex">\(m \cdot n\)</span>.</li>
+</ul>
+<h3 id="permutaciones-y-combinaciones">Permutaciones y combinaciones<a class="headerlink" href="#permutaciones-y-combinaciones" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Qué se cuenta</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordenar <span class="arithmatex">\(n\)</span> objetos distintos</td>
+<td><span class="arithmatex">\(n!\)</span></td>
+</tr>
+<tr>
+<td>Ordenar <span class="arithmatex">\(k\)</span> de <span class="arithmatex">\(n\)</span> objetos distintos (importa el orden)</td>
+<td><span class="arithmatex">\(\dfrac{n!}{(n-k)!}\)</span></td>
+</tr>
+<tr>
+<td>Elegir <span class="arithmatex">\(k\)</span> de <span class="arithmatex">\(n\)</span> (no importa el orden)</td>
+<td><span class="arithmatex">\(\dbinom{n}{k} = \dfrac{n!}{k!\,(n-k)!}\)</span></td>
+</tr>
+<tr>
+<td>Repartir <span class="arithmatex">\(n\)</span> objetos iguales en <span class="arithmatex">\(k\)</span> grupos (se permiten grupos vacíos)</td>
+<td><span class="arithmatex">\(\dbinom{n+k-1}{k-1}\)</span></td>
+</tr>
+<tr>
+<td>Subconjuntos de un conjunto de <span class="arithmatex">\(n\)</span> elementos</td>
+<td><span class="arithmatex">\(2^n\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>La última fila es consecuencia de <span class="arithmatex">\(\displaystyle\sum_{k=0}^{n} \binom{n}{k} = 2^n\)</span>: se cuentan los subconjuntos por tamaño.</p>
+<h3 id="identidades">Identidades<a class="headerlink" href="#identidades" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Simetría:</strong> <span class="arithmatex">\(\dbinom{n}{k} = \dbinom{n}{n-k}\)</span>. Elegir lo que entra es lo mismo que elegir lo que se queda fuera.</li>
+<li><strong>Pascal:</strong> <span class="arithmatex">\(\dbinom{n}{k} = \dbinom{n-1}{k-1} + \dbinom{n-1}{k}\)</span>.</li>
+<li><strong>Binomio:</strong> <span class="arithmatex">\((x + y)^n = \displaystyle\sum_{k=0}^{n} \binom{n}{k} x^k y^{n-k}\)</span>.</li>
+</ul>
+<h3 id="comprobar-una-formula-por-fuerza-bruta">Comprobar una fórmula por fuerza bruta<a class="headerlink" href="#comprobar-una-formula-por-fuerza-bruta" title="Permanent link">&para;</a></h3>
+<p>La fila "repartir objetos iguales" (<em>estrellas y barras</em>) se puede verificar contando a mano. ¿De cuántas formas se escribe <span class="arithmatex">\(5 = a + b + c\)</span> con <span class="arithmatex">\(a, b, c \ge 0\)</span>?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">fuerza</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">a</span><span class="o">++</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">b</span><span class="o">++</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">c</span><span class="o">++</span><span class="p">)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="n">fuerza</span><span class="o">++</span><span class="p">;</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="c1">// fórmula: C(n + k - 1, k - 1) con k = 3 grupos, o sea C(7, 2)</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">formula</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">K</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">formula</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">formula</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">fuerza</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">formula</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="p">}</span>
+</code></pre></div>
+<p>Imprime <code>21 21</code>: las dos formas coinciden. Este hábito (comprobar una fórmula con una fuerza bruta pequeña) es una de las mejores herramientas para no equivocarte. Más técnicas de conteo, como el triángulo de Pascal y la inclusión-exclusión, en <a href="../../ioi/nivel-2/conteo/">Conteo básico</a>.</p>
+<h2 id="7-aritmetica-entera">7. Aritmética entera<a class="headerlink" href="#7-aritmetica-entera" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Divisibilidad:</strong> <span class="arithmatex">\(a \mid b\)</span> significa que existe un entero <span class="arithmatex">\(k\)</span> con <span class="arithmatex">\(b = ak\)</span>. Si <span class="arithmatex">\(a \mid b\)</span> y <span class="arithmatex">\(a \mid c\)</span>, entonces <span class="arithmatex">\(a \mid (b + c)\)</span>.</li>
+<li><strong>División euclidiana:</strong> para <span class="arithmatex">\(b &gt; 0\)</span>, todo entero <span class="arithmatex">\(a\)</span> se escribe de forma <strong>única</strong> como <span class="arithmatex">\(a = qb + r\)</span> con <span class="arithmatex">\(0 \le r &lt; b\)</span>. Ese <span class="arithmatex">\(r\)</span> es <span class="arithmatex">\(a \bmod b\)</span>.</li>
+<li><strong>Paridad:</strong> par <span class="arithmatex">\(\times\)</span> cualquiera es par; impar <span class="arithmatex">\(\times\)</span> impar es impar. Los restos módulo 2 siguen estas reglas: <span class="arithmatex">\(\text{par} + \text{par} = \text{par}\)</span>, <span class="arithmatex">\(\text{impar} + \text{impar} = \text{par}\)</span>.</li>
+<li><strong>Congruencia:</strong> <span class="arithmatex">\(a \equiv b \pmod m\)</span> significa <span class="arithmatex">\(m \mid (a - b)\)</span>, o sea, que tienen el mismo resto. Se pueden sumar, restar y multiplicar congruencias: <a href="../../ioi/nivel-2/modular/">Aritmética modular</a>. La <strong>división no</strong>.</li>
+<li><strong>MCD:</strong> el máximo común divisor, que se calcula con el algoritmo de Euclides: <span class="arithmatex">\(\gcd(a, b) = \gcd(b, a \bmod b)\)</span>. Mira <a href="../../ioi/nivel-2/divisibilidad/">Divisibilidad, MCD y criba</a>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">El <code>%</code> de C++ con números negativos</p>
+<p>En C++, <code>-7 % 3</code> vale <code>-1</code>, no <code>2</code>. Si necesitas el resto matemático (siempre entre <span class="arithmatex">\(0\)</span> y <span class="arithmatex">\(m-1\)</span>), usa <code>((a % m) + m) % m</code>.</p>
+</div>
+<h2 id="8-grafos-y-arboles-el-vocabulario">8. Grafos y árboles: el vocabulario<a class="headerlink" href="#8-grafos-y-arboles-el-vocabulario" title="Permanent link">&para;</a></h2>
+<p>Un <strong>grafo</strong> es un conjunto de <strong>vértices</strong> (o nodos) y un conjunto de <strong>aristas</strong> que unen pares de vértices.</p>
+<ul>
+<li><strong>Dirigido</strong> si las aristas tienen sentido; <strong>no dirigido</strong> si no. <strong>Con pesos</strong> si cada arista tiene un costo.</li>
+<li><strong>Grado</strong> de un vértice: cuántas aristas lo tocan. En uno dirigido se distingue grado de <strong>entrada</strong> y de <strong>salida</strong>.</li>
+<li><strong>Camino:</strong> una sucesión de vértices donde cada par consecutivo está unido por una arista. <strong>Ciclo:</strong> un camino que vuelve a su inicio.</li>
+<li><strong>Conexo:</strong> hay camino entre cualquier par de vértices. Si no, el grafo se parte en <strong>componentes conexas</strong>.</li>
+<li><strong>Árbol:</strong> un grafo conexo <strong>sin ciclos</strong>. Con <span class="arithmatex">\(n\)</span> vértices tiene exactamente <span class="arithmatex">\(n - 1\)</span> aristas, y entre dos vértices hay <strong>un único camino</strong>.</li>
+<li><strong>Bipartito:</strong> los vértices se pueden pintar con dos colores sin que ninguna arista una dos del mismo color. Equivale a no tener ciclos de longitud impar.</li>
+<li><strong>DAG:</strong> grafo dirigido <strong>sin ciclos</strong> (<em>directed acyclic graph</em>). Son los que admiten <a href="../../ioi/nivel-2/orden-topologico/">orden topológico</a>.</li>
+</ul>
+<p><strong>Lema del apretón de manos.</strong> En todo grafo no dirigido, la suma de los grados es <span class="arithmatex">\(2m\)</span>, donde <span class="arithmatex">\(m\)</span> es la cantidad de aristas.</p>
+<p><em>Demostración.</em> Cada arista aporta 1 al grado de cada uno de sus dos extremos, o sea 2 a la suma de grados. <span class="arithmatex">\(\blacksquare\)</span></p>
+<p>Una consecuencia: <strong>la cantidad de vértices de grado impar siempre es par</strong>. Los algoritmos sobre grafos están en el <a href="../../ioi/nivel-2/">Nivel 2</a> y el <a href="../../ioi/nivel-3/">Nivel 3</a>.</p>
+<h2 id="9-probabilidad-discreta-lo-justo">9. Probabilidad discreta, lo justo<a class="headerlink" href="#9-probabilidad-discreta-lo-justo" title="Permanent link">&para;</a></h2>
+<p>Es un tema fuera de foco para la IOI, pero aparece en el ICPC y en los problemas de "valor esperado".</p>
+<ul>
+<li>Un <strong>espacio muestral</strong> <span class="arithmatex">\(\Omega\)</span> es el conjunto de resultados posibles, y un <strong>evento</strong> es un subconjunto de él. Si todos los resultados son <strong>igualmente probables</strong>:</li>
+</ul>
+<div class="arithmatex">\[P(E) = \frac{\lvert E \rvert}{\lvert \Omega \rvert}\]</div>
+<ul>
+<li><strong>Eventos independientes:</strong> <span class="arithmatex">\(P(A \cap B) = P(A) \cdot P(B)\)</span>.</li>
+<li><strong>Esperanza</strong> (valor esperado): <span class="arithmatex">\(E[X] = \displaystyle\sum_{x} x \cdot P(X = x)\)</span>. Para un dado, <span class="arithmatex">\(E = \dfrac{1 + 2 + \dots + 6}{6} = 3.5\)</span>.</li>
+<li><strong>Linealidad de la esperanza:</strong> <span class="arithmatex">\(E[X + Y] = E[X] + E[Y]\)</span>, <strong>aunque <span class="arithmatex">\(X\)</span> e <span class="arithmatex">\(Y\)</span> no sean independientes</strong>. Es la herramienta más poderosa del tema.</li>
+</ul>
+<p><strong>Ejemplo.</strong> Se lanzan <span class="arithmatex">\(n\)</span> monedas justas. ¿Cuántas caras salen en promedio? Sea <span class="arithmatex">\(X_i = 1\)</span> si la moneda <span class="arithmatex">\(i\)</span> sale cara y <span class="arithmatex">\(0\)</span> si no, con <span class="arithmatex">\(E[X_i] = \tfrac12\)</span>. Por linealidad,</p>
+<div class="arithmatex">\[E\!\left[\sum_{i=1}^{n} X_i\right] = \sum_{i=1}^{n} E[X_i] = \frac{n}{2}\]</div>
+<p>sin necesidad de calcular la distribución completa.</p>
+<h2 id="ejercicios">Ejercicios<a class="headerlink" href="#ejercicios" title="Permanent link">&para;</a></h2>
+<details class="question" open="open">
+<summary>Ejercicio 1</summary>
+<p>Escribe la negación de "para todo <span class="arithmatex">\(i\)</span> de <span class="arithmatex">\(1\)</span> a <span class="arithmatex">\(n\)</span>, <span class="arithmatex">\(a_i &gt; 0\)</span>" y dala en forma de <code>if</code>.</p>
+<details class="success">
+<summary>Respuesta</summary>
+<p>"Existe un <span class="arithmatex">\(i\)</span> con <span class="arithmatex">\(a_i \le 0\)</span>". En código: <code>if (any_of(a.begin(), a.end(), [](int x) { return x &lt;= 0; }))</code>.</p>
+</details>
+</details>
+<details class="question" open="open">
+<summary>Ejercicio 2</summary>
+<p>¿Cuántos subconjuntos de <span class="arithmatex">\(\{1, \dots, 10\}\)</span> tienen exactamente 3 elementos? ¿Y cuántos tienen tamaño par?</p>
+<details class="success">
+<summary>Respuesta</summary>
+<p><span class="arithmatex">\(\binom{10}{3} = 120\)</span>. Los de tamaño par son la mitad de los <span class="arithmatex">\(2^{10} = 1024\)</span>, o sea <span class="arithmatex">\(512\)</span> (para todo <span class="arithmatex">\(n \ge 1\)</span> hay tantos subconjuntos de tamaño par como de tamaño impar).</p>
+</details>
+</details>
+<details class="question" open="open">
+<summary>Ejercicio 3</summary>
+<p>Una relación sobre las personas de un grupo: "<span class="arithmatex">\(a\)</span> es amigo de <span class="arithmatex">\(b\)</span>". ¿Es de equivalencia?</p>
+<details class="success">
+<summary>Respuesta</summary>
+<p>Suele ser reflexiva (tú eres tu propio amigo, por convención) y simétrica, pero <strong>no transitiva</strong>: el amigo de mi amigo no tiene por qué ser mi amigo. Por eso "ser amigo" no es de equivalencia, y en cambio "estar conectado por cadenas de amistades" sí lo es.</p>
+</details>
+</details>
+<details class="question" open="open">
+<summary>Ejercicio 4</summary>
+<p>Calcula <span class="arithmatex">\(\lceil 17 / 5 \rceil\)</span> con enteros y compruébalo.</p>
+<details class="success">
+<summary>Respuesta</summary>
+<p><code>(17 + 5 - 1) / 5 = 21 / 5 = 4</code>, y en efecto <span class="arithmatex">\(17/5 = 3.4\)</span> y su techo es <span class="arithmatex">\(4\)</span>.</p>
+</details>
+</details>
+<details class="question" open="open">
+<summary>Ejercicio 5</summary>
+<p>¿Cuántas aristas tiene un grafo no dirigido de 6 vértices, todos de grado 3?</p>
+<details class="success">
+<summary>Respuesta</summary>
+<p>La suma de grados es <span class="arithmatex">\(6 \cdot 3 = 18\)</span>, así que <span class="arithmatex">\(m = 9\)</span> por el lema del apretón de manos.</p>
+</details>
+</details>
+<h2 id="problemas">Problemas<a class="headerlink" href="#problemas" title="Permanent link">&para;</a></h2>
+<p>Aquí todavía no se necesita ningún tema de los niveles: los problemas son fáciles, de matemática y razonamiento, y los de "Para pensar" son teóricos, sin escribir código. En Codeforces, <em>Dif.</em> es la calificación pública del problema; CSES no publica una (<code>n/d</code>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Hecho</th>
+<th>Problema</th>
+<th>Fuente</th>
+<th style="text-align: right;">Dif.</th>
+<th>Qué te enseña</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><input type="checkbox" disabled></td>
+<td><a href="https://codeforces.com/problemset/problem/9/A">Die Roll</a></td>
+<td>Codeforces 9A</td>
+<td style="text-align: right;">800</td>
+<td>una probabilidad como fracción irreducible: casos favorables entre casos posibles, y el máximo común divisor</td>
+</tr>
+<tr>
+<td style="text-align: center;"><input type="checkbox" disabled></td>
+<td><a href="https://codeforces.com/problemset/problem/1311/A">Add Odd or Subtract Even</a></td>
+<td>Codeforces 1311A</td>
+<td style="text-align: right;">800</td>
+<td>razonamiento por paridad: separa casos según la diferencia entre a y b</td>
+</tr>
+<tr>
+<td style="text-align: center;"><input type="checkbox" disabled></td>
+<td><a href="https://codeforces.com/problemset/problem/1328/A">Divisibility Problem</a></td>
+<td>Codeforces 1328A</td>
+<td style="text-align: right;">800</td>
+<td>división con techo: cuánto falta para llegar al siguiente múltiplo</td>
+</tr>
+<tr>
+<td style="text-align: center;"><input type="checkbox" disabled></td>
+<td><a href="https://codeforces.com/problemset/problem/1475/A">Odd Divisor</a></td>
+<td>Codeforces 1475A</td>
+<td style="text-align: right;">900</td>
+<td>divisibilidad y la forma de un número como potencia de 2 por un impar</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Para pensar</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> ¿cuántos enteros entre 1 y 1000 son divisibles por 3 o por 5? Resuélvelo con inclusión-exclusión.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> en un torneo donde cada equipo juega una vez contra todos los demás, ¿cuántos partidos hay con n equipos? Demuéstralo contando de dos formas distintas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> demuestra que en cualquier grupo de 6 personas hay 3 que se conocen entre sí o 3 que no se conocen entre sí.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> demuestra con el lema del apretón de manos que en una fiesta el número de personas que saludaron a una cantidad impar de personas es par.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> ¿cuántas cadenas binarias de longitud n no tienen dos 1 seguidos? Encuentra la recurrencia y reconoce la sucesión.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> calcula el número esperado de elementos que quedan en su posición original al mezclar una permutación al azar (pista: linealidad de la esperanza).</li>
+</ul>
+<h2 id="errores-comunes">Errores comunes<a class="headerlink" href="#errores-comunes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Confundir una implicación con su conversa.</li>
+<li>Negar mal una condición compuesta (olvidar De Morgan).</li>
+<li>Olvidar que la <strong>división entera</strong> redondea hacia cero, y que con números negativos <code>%</code> también se comporta distinto del resto matemático.</li>
+<li>Contar <span class="arithmatex">\(\binom{n}{k}\)</span> cuando importa el orden (o al revés).</li>
+<li>Confiar en que una relación es de equivalencia sin comprobar la <strong>transitividad</strong>.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../analisis-complejidad/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Análisis de complejidad (teoría)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Análisis de complejidad (teoría)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../demostraciones/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Demostraciones">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Demostraciones
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Pensada para competidores de Perú · Abierta a todos · Contenido gratuito
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy", "content.action.edit", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/firebase-config.js"></script>
+      
+        <script src="../../javascripts/progress.js"></script>
+      
+    
+  </body>
+</html>
