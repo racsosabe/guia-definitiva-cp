@@ -43,13 +43,6 @@ Perú participa en la IOI desde **2022**. Según la base oficial, son **5 años*
 | 2026 | Sebastián Estela | 73.85 | 311 | |
 | 2026 | Daniel Pocohuanca | 16.00 | 354 | |
 
-Algunas cosas que notamos al mirar la tabla:
-
-- **Rolly Mamani** hizo historia en 2022: fue la primera persona en ganar una medalla para Perú en la IOI, en la primera participación del país.
-- **Alejandro Pineda** es quien más veces ha representado a Perú en la IOI: **tres** años seguidos (2023, 2024 y 2025).
-- Con **dos** participaciones están **Angie Alcántara** (2022 y 2023), **Diana Huacasi** (2023 y 2024), **Rosangel Bullón** (2024 y 2025) y **Héctor Tenorio** (2025 y 2026).
-- **Héctor Medrano** hizo en 2026 el mejor puntaje de la historia de Perú en la IOI: 220.42 puntos, el más alto entre todos los resultados peruanos de la tabla.
-
 ### OII: las medallas iberoamericanas
 
 La OII se rinde en línea y de forma sincronizada. Estas son las medallas de Perú según los [resultados oficiales de la OII](https://www.iberoinformatica.org/results). Perú aparece en ellos desde **2016**, y en 2019 no hubo delegación, porque ese año no hubo olimpiada nacional.
@@ -67,14 +60,7 @@ La OII se rinde en línea y de forma sincronizada. Estas son las medallas de Per
 | 2025 | | Alejandro Pineda | Rosangel Bullón, Héctor Medrano, Héctor Tenorio, Juan Aracayo, Jhojhan Vilcanqui, Sebastián Estela |
 | 2026 | | Sebastián Estela | Héctor Medrano, Héctor Tenorio |
 
-En total, Perú suma **41 medallas**: 4 de oro, 9 de plata y 28 de bronce. Algunas cosas que notamos:
-
-- **2021** fue la primera edición con oro, plata y bronce para Perú a la vez. Antes solo había bronces.
-- **Rolly Mamani** ganó el **oro tres años seguidos** (2021, 2022 y 2023), y antes había sido bronce en 2020.
-- **Angie Alcántara** ganó la **plata cuatro años seguidos** (de 2021 a 2024).
-- **Alejandro Pineda** tiene cuatro medallas: bronce en 2022 y plata en 2023, 2024 y 2025.
-- **2023**, con 10 medallas, es la edición con más medallas peruanas, y **2022** le sigue con 9, entre ellas **dos oros**.
-- **Sebastián Estela** pasó del bronce de 2025 a la plata de 2026.
+En total, Perú suma **41 medallas**: 4 de oro, 9 de plata y 28 de bronce.
 
 ### OPI: los podios nacionales
 
@@ -94,13 +80,6 @@ La OPI es la olimpiada nacional que decide quién viaja. Antes se llamaba **CPIO
 | OPI 2026 | Héctor Medrano (157) | Héctor Tenorio (151) | Sebastián Estela (55) |
 
 Entre paréntesis va el puntaje. En 2017 y 2018 hubo empates en la cima y en 2021 también, y los desempates de la tabla los resuelven por tiempo. En la tabla de 2020 solo aparecen los usuarios, y a **Rolly Mamani** lo identificamos por el mismo usuario que usa en las otras ediciones.
-
-Algunas cosas que notamos:
-
-- **Rolly Mamani** estuvo en el podio **cuatro años seguidos** (2020, 2021, 2022 y 2022-2023), con dos primeros puestos.
-- **Angelo Torres** también estuvo en el podio esos mismos cuatro años, y fue **campeón de la edición 2022-2023**.
-- **Mario Pariona** fue campeón en 2021, con 400 puntos, los mismos de Rolly, aunque con mejor tiempo.
-- **Héctor Tenorio** es campeón en 2025 y subcampeón en 2026. **Alejandro Pineda** fue subcampeón en 2024 y 2025.
 
 ## ICPC World Finals
 
@@ -139,23 +118,14 @@ Esta tabla sale del Competitive Programming Hall of Fame e incluye el **World Fi
 | 2016 | UNI-FIIS | 1000KB | Diego Mansilla, Josué Julcarima, Victor Cueva | 102 de 128 | |
 | 2017 | PUCP-FCI | O(1) O(n) O(u(n)) | Jesús Espino, Paul Luyo, Rodrigo Horruitiner | 98 de 133 | |
 | 2018 | PUCP-FCI | O(1) O(n) O(u(n)) | Jesús Espino, Paul Luyo, Rodrigo Horruitiner | 66 de 140 | |
-| 2019 | UNI-FC | Gracias, Marco | Miguel Miní, Sergio Sánchez, Víctor Galván | 96 de 135 | |
-| 2020 | UNI-FC | Rating MiSeRable | Miguel Miní, Sergio Sánchez, Víctor Galván | Invitacional: 21 de 52 | *Honors* |
+| 2019 | UNI-FC | Gracias, Marco | Miguel Miní, Sergio Sánchez, Racsó Galván | 96 de 135 | |
+| 2020 | UNI-FC | Rating MiSeRable | Miguel Miní, Sergio Sánchez, Racsó Galván | Invitacional: 21 de 52 | *Honors* |
 | 2024 | UNI-FC | Rating is just a number | Emanuel Soto, Mijail Poccohuanca, Ricardo Ulloa | 114 de 141 | |
 | 2025 | UNI-FC | UnratedLegendaryGrandMasters | Emanuel Soto, Joel Chavez, Mijail Poccohuanca | 99 de 139 | 12.º puesto en el World Finals Challenge |
 | 2026 | UNI-FIIS | SaleEnODeUno | Rolly Mamani, Juan Terán, Ricardo Reyes | *Pendiente (postergada a 2027)* | Clasificado: puesto 9 de 40 en el Latin America Championship 2026 |
 
 !!! note "Falta completar parte de la UNI"
     Esta tabla suma **7** clasificaciones de la UNI (2012, 2013, 2016, 2019, el Invitational de 2020, 2024 y 2025), pero el conteo de arriba es **8**. La que falta no aparece en la página del Hall of Fame, y no la queremos inventar. Si tienes los años y los equipos, agrégalos con **Editar página**.
-
-Quienes fueron **más de una vez** a las World Finals con Perú:
-
-- **Daniel Soncco, Jesús Peña y Walter Erquínigo** (PUCP): 2011 y 2012.
-- **Jonathan Durand y Mario Ynocente** (UNI): 2012 y 2013.
-- **Aldo Culquicondor y Jainor Cárdenas** (UCSP): 2014 y 2015.
-- **Jesús Espino, Paul Luyo y Rodrigo Horruitiner** (PUCP): 2017 y 2018.
-- **Miguel Miní, Sergio Sánchez y Víctor Galván** (UNI): 2019 y el Invitational de 2020.
-- **Emanuel Soto y Mijail Poccohuanca** (UNI): 2024 y 2025.
 
 ## ICPC en Perú
 
@@ -183,6 +153,18 @@ Aunque el criterio del salón sea el World Finals, el camino hasta ahí se juega
 | 2024 a 2025 | UNI-FC |
 | 2025 a 2026 | UNI-FIIS |
 | 2026 a 2027 | UNSA |
+
+### Campeonatos nacionales por universidad
+
+Aquí contamos todas las facultades de una misma universidad juntas: la UNI incluye a UNI-FC, UNI-FIIS y las demás, y la PUCP incluye a PUCP-FCI.
+
+| Universidad | Campeonatos |
+|---|---|
+| UNI | 10 |
+| PUCP | 3 |
+| UNSA | 2 |
+| UCSP | 2 |
+| UTEC | 1 |
 
 ### Latin America Championship
 
