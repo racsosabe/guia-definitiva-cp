@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # KMP y algoritmo de Manacher
 
 !!! abstract "En una frase"
-    La **función prefijo** (KMP) encuentra, para cada prefijo, el borde más largo y con eso busca un patrón en $O(n + m)$; **Manacher** calcula todos los palíndromos centrados en cada posición en $O(n)$.
+    La **función prefijo** (KMP) encuentra, para cada prefijo, el borde más largo y con eso buscamos un patrón en $O(n + m)$; **Manacher** calcula todos los palíndromos centrados en cada posición en $O(n)$.
 
 ## Qué cubre
 
@@ -19,33 +19,33 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Buscar un patrón de largo $m$ en un texto de largo $n$ ingenuamente cuesta $O(nm)$. Cuando una comparación **falla**, ya sabes mucho sobre el texto (lo que coincidió): KMP reutiliza esa información en lugar de retroceder.
+Buscar un patrón de largo $m$ en un texto de largo $n$ ingenuamente cuesta $O(nm)$. Pero, cuando una comparación **falla**, ya sabemos mucho sobre el texto (lo que coincidió), y KMP reutiliza esa información en lugar de retroceder.
 
-Con los palíndromos pasa algo parecido: si ya conoces un palíndromo grande, **el espejo** de una posición dentro de él te dice cuánto vale al menos su radio.
+Con los palíndromos pasa algo parecido: si ya conocemos un palíndromo grande, **el espejo** de una posición dentro de él nos dice cuánto vale al menos su radio.
 
 ## Concepto
 
 ### Función prefijo
 
-$\pi[i]$ es el largo del **borde** más largo de $s[0..i]$: un prefijo propio que también es sufijo. Se calcula con la regla: si el borde de $s[0..i-1]$ tiene largo $k$ y $s[i] = s[k]$, el nuevo borde es $k + 1$; si no, se prueba con el borde del borde ($k \leftarrow \pi[k-1]$) hasta que coincida o llegue a $0$. Es $O(n)$ **amortizado** porque $k$ solo sube de a uno por carácter.
+$\pi[i]$ es el largo del **borde** más largo de $s[0..i]$: un prefijo propio que también es sufijo. Lo calculamos con esta regla: si el borde de $s[0..i-1]$ tiene largo $k$ y $s[i] = s[k]$, el nuevo borde es $k + 1$; si no, probamos con el borde del borde ($k \leftarrow \pi[k-1]$) hasta que coincida o llegue a $0$. Es $O(n)$ **amortizado** porque $k$ solo sube de a uno por carácter.
 
 **Usos.**
 
-- **Buscar** el patrón $P$ en el texto $T$: calcula $\pi$ de $P + \# + T$ (con `#` un símbolo que no está en ninguno). Hay una ocurrencia terminando en $i$ cuando $\pi[i] = |P|$.
+- **Buscar** el patrón $P$ en el texto $T$: calculamos $\pi$ de $P + \# + T$ (con `#` un símbolo que no está en ninguno). Hay una ocurrencia terminando en $i$ cuando $\pi[i] = |P|$.
 - **Período mínimo** de $s$: $p = n - \pi[n-1]$; si $p$ divide a $n$, la cadena es $p$ repetida; si no, el período "entero" es $n$.
 - **Todos los bordes** de $s$: $\pi[n-1], \pi[\pi[n-1]-1], \dots$
 
 ### Manacher
 
-Mantén el palíndromo $[l, r]$ que llega más a la derecha. Para una posición $i$ dentro de él, su espejo $l + r - i$ ya fue calculado, y $i$ tiene **al menos** su mismo radio (acotado por $r - i + 1$). Desde ahí se **extiende** comparando. El puntero $r$ solo avanza: $O(n)$.
+Mantenemos el palíndromo $[l, r]$ que llega más a la derecha. Para una posición $i$ dentro de él, su espejo $l + r - i$ ya fue calculado, y $i$ tiene **al menos** su mismo radio (acotado por $r - i + 1$). Desde ahí **extendemos** comparando. El puntero $r$ solo avanza: $O(n)$.
 
-Se calculan dos arreglos: `d1[i]` (palíndromos de largo impar con centro $i$) y `d2[i]` (de largo par, centrados entre $i - 1$ e $i$). La suma de todos los valores es la cantidad de **subcadenas palíndromas**.
+Calculamos dos arreglos: `d1[i]` (palíndromos de largo impar con centro $i$) y `d2[i]` (de largo par, centrados entre $i - 1$ e $i$). La suma de todos los valores es la cantidad de **subcadenas palíndromas**.
 
 ## Ejemplo resuelto
 
 ### Buscar un patrón y calcular el período
 
-**Problema.** Dado un texto y un patrón, imprimir cuántas veces aparece el patrón, sus posiciones y el menor período del patrón.
+**Problema.** Dado un texto y un patrón, imprima cuántas veces aparece el patrón, sus posiciones y el menor período del patrón.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -87,7 +87,7 @@ int main() {
 
 ### Palíndromos
 
-**Problema.** Dada una cadena, imprimir cuántas subcadenas son palíndromos y el palíndromo más largo.
+**Problema.** Dada una cadena, imprima cuántas subcadenas son palíndromos y el palíndromo más largo.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -128,7 +128,7 @@ Comprobé los dos programas contra una búsqueda ingenua en 500 cadenas aleatori
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -146,7 +146,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [String Compression](https://codeforces.com/problemset/problem/825/F) | Codeforces 825F | 2400 | DP, hashing, estructuras de sufijos, strings <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 

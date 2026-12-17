@@ -1,14 +1,14 @@
 # Nivel 0 · Fundamentos
 
-**Meta:** escribir programas cortos en C++ sin pelearte con el lenguaje y entender cuánto tarda un algoritmo.
+**Meta:** escribir programas cortos en C++ sin pelearnos con el lenguaje y entender cuánto tarda un algoritmo.
 
-**En el sílabo de la IOI:** PF1, PF3, PF4, AL1 y SE. Mira la [cobertura completa](../silabo.md).
+**En el sílabo de la IOI:** PF1, PF3, PF4, AL1 y SE. Podemos ver la [cobertura completa](../silabo.md).
 
 **Duración orientativa:** 1 a 2 meses, con 6 a 8 horas por semana.
 
 ## Temas de este nivel
 
-Síguelos en este orden. Cada tema termina con problemas para practicar.
+Sigamos estos temas en este orden. Cada uno termina con problemas para practicar.
 
 | # | Tema | Qué aprenderás |
 |---|---|---|

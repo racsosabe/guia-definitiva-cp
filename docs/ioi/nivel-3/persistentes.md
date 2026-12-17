@@ -9,7 +9,7 @@ silabo: "AL3b"
 # Estructuras persistentes
 
 !!! abstract "En una frase"
-    Una estructura persistente conserva **todas sus versiones anteriores**: cada modificación crea una versión nueva copiando solo lo que cambió, y cualquier versión se puede consultar después.
+    Una estructura persistente conserva **todas sus versiones anteriores**: cada modificación crea una versión nueva copiando solo lo que cambió, y cualquier versión la podemos consultar después.
 
 ## Qué cubre
 
@@ -20,7 +20,7 @@ silabo: "AL3b"
 
 ## Intuición
 
-Imagina un documento con "historial de versiones": puedes abrir cómo era hace cinco cambios sin haber guardado cinco copias completas. Guardar todo cada vez costaría $O(n)$ por cambio. La persistencia consigue guardar solo la **diferencia**.
+Imaginemos un documento con "historial de versiones": podemos abrir cómo era hace cinco cambios sin haber guardado cinco copias completas. Guardar todo cada vez costaría $O(n)$ por cambio, y la persistencia consigue guardar solo la **diferencia**.
 
 En un *segment tree*, cambiar una posición modifica únicamente los nodos del camino de la hoja a la raíz, que son $O(\log n)$. Todo lo demás queda igual. Entonces la versión nueva **comparte** con la anterior todos los nodos que no cambiaron, y solo crea los $O(\log n)$ del camino.
 
@@ -31,15 +31,15 @@ En un *segment tree*, cambiar una posición modifica únicamente los nodos del c
 
 Cada nodo guarda sus dos hijos por **índice** (no por posición fija). Una modificación:
 
-1. Crea un nodo **nuevo** para la raíz, copiando los índices de los hijos del nodo antiguo.
-2. Baja por el hijo que contiene la posición, y ahí repite el proceso, en vez de modificar el nodo antiguo.
-3. En la hoja, crea el valor nuevo.
+1. Creamos un nodo **nuevo** para la raíz, copiando los índices de los hijos del nodo antiguo.
+2. Bajamos por el hijo que contiene la posición, y ahí repetimos el proceso, en vez de modificar el nodo antiguo.
+3. En la hoja, creamos el valor nuevo.
 
 Cada versión tiene su propia raíz (`raiz[v]`), y las consultas parten de la raíz de la versión pedida, con el mismo código de siempre. Una modificación cuesta $O(\log n)$ tiempo y $O(\log n)$ nodos nuevos, de modo que $q$ modificaciones ocupan $O((n + q) \log n)$ en total.
 
 ## Ejemplo resuelto
 
-**Problema.** Un arreglo de $n$ enteros es la **versión 1**. Hay $q$ operaciones: `1 v i x` crea una versión nueva copiando la versión $v$ con $a_i = x$; `2 v l r` imprime la suma de $a_l \dots a_r$ **en la versión $v$**.
+**Problema.** Un arreglo de $n$ enteros es la **versión 1**. Hay $q$ operaciones: `1 v i x` crea una versión nueva copiando la versión $v$ con $a_i = x$; `2 v l r` pide imprimir la suma de $a_l \dots a_r$ **en la versión $v$**.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -109,9 +109,9 @@ Cada actualización crea solo unos 20 nodos, mientras que copiar el arreglo ente
 
 ## Ejemplo resuelto 2: el $k$-ésimo menor de un rango
 
-**Problema.** Dado un arreglo de $n$ enteros, responder $q$ consultas `l r k`: el $k$-ésimo menor valor entre $a_l \dots a_r$.
+**Problema.** Dado un arreglo de $n$ enteros, responda $q$ consultas `l r k`: el $k$-ésimo menor valor entre $a_l \dots a_r$.
 
-La idea es usar una versión **por cada prefijo**: la versión $i$ es un *segment tree* sobre los valores (comprimidos) que cuenta cuántas veces aparece cada valor en $a_1 \dots a_i$. La resta de las versiones $r$ y $l - 1$ cuenta los valores que aparecen en $a_l \dots a_r$, **sin construir ese árbol**. Para hallar el $k$-ésimo se baja por el árbol: si el hijo izquierdo (en la resta) tiene al menos $k$ elementos, se va a la izquierda; si no, se resta esa cantidad de $k$ y se va a la derecha.
+La idea es usar una versión **por cada prefijo**: la versión $i$ es un *segment tree* sobre los valores (comprimidos) que cuenta cuántas veces aparece cada valor en $a_1 \dots a_i$. La resta de las versiones $r$ y $l - 1$ cuenta los valores que aparecen en $a_l \dots a_r$, **sin construir ese árbol**. Para hallar el $k$-ésimo bajamos por el árbol: si el hijo izquierdo (en la resta) tiene al menos $k$ elementos, vamos a la izquierda; si no, restamos esa cantidad de $k$ y vamos a la derecha.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -170,7 +170,7 @@ Cada consulta cuesta $O(\log n)$, y el preproceso, $O(n \log n)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|

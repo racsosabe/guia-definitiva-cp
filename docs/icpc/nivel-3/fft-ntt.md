@@ -19,24 +19,24 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Un polinomio de grado $< n$ queda determinado por sus valores en $n$ puntos. El **producto** de dos polinomios, evaluado en cada punto, es el producto de los valores: $O(n)$. El trabajo difícil es **evaluar** y **reconstruir**; si los puntos son las **raíces $n$-ésimas de la unidad**, esas dos operaciones se hacen con divide y vencerás en $O(n \log n)$.
+Un polinomio de grado $< n$ queda determinado por sus valores en $n$ puntos. El **producto** de dos polinomios, evaluado en cada punto, es el producto de los valores: $O(n)$. El trabajo difícil es **evaluar** y **reconstruir**; pero si los puntos son las **raíces $n$-ésimas de la unidad**, esas dos operaciones las hacemos con divide y vencerás en $O(n \log n)$.
 
 ## Concepto
 
 ### La transformada
 
-Con $\omega$ una raíz primitiva $n$-ésima de la unidad, la transformada $\hat a_k = \sum_j a_j\,\omega^{jk}$ se calcula partiendo $a$ en posiciones pares e impares:
+Con $\omega$ una raíz primitiva $n$-ésima de la unidad, la transformada $\hat a_k = \sum_j a_j\,\omega^{jk}$ la calculamos partiendo $a$ en posiciones pares e impares:
 
 $$\hat a_k = \hat{a^{\text{par}}}_k + \omega^k\,\hat{a^{\text{impar}}}_k,\qquad \hat a_{k + n/2} = \hat{a^{\text{par}}}_k - \omega^k\,\hat{a^{\text{impar}}}_k$$
 
-La versión **iterativa** primero reordena el arreglo por inversión de bits y luego combina por niveles. La **inversa** usa $\omega^{-1}$ y divide entre $n$.
+La versión **iterativa** primero reordena el arreglo por inversión de bits y luego combina por niveles. Para la **inversa** usamos $\omega^{-1}$ y dividimos entre $n$.
 
 ### Multiplicar polinomios
 
-1. Rellena ambos con ceros hasta una potencia de dos $\ge$ el tamaño del producto.
-2. Transforma ambos.
-3. Multiplica punto a punto.
-4. Antitransforma.
+1. Rellenamos ambos con ceros hasta una potencia de dos $\ge$ el tamaño del producto.
+2. Transformamos ambos.
+3. Multiplicamos punto a punto.
+4. Antitransformamos.
 
 ### NTT o FFT compleja
 
@@ -57,7 +57,7 @@ La versión **iterativa** primero reordena el arreglo por inversión de bits y l
 
 ### NTT
 
-**Problema.** Multiplicar dos polinomios módulo $998\,244\,353$.
+**Problema.** Multiplique dos polinomios módulo $998\,244\,353$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -130,7 +130,7 @@ Comprobé el programa contra la multiplicación escolar en 200 casos con coefici
 
 ### FFT compleja: coincidencias entre cadenas
 
-**Problema.** Dadas dos cadenas $s$ y $t$ sobre $\{a, b\}$ con $|s| \le |t|$, imprimir para cada desplazamiento $d$ cuántas posiciones $i$ cumplen $s_i = t_{i+d}$.
+**Problema.** Dadas dos cadenas $s$ y $t$ sobre $\{a, b\}$ con $|s| \le |t|$, imprima para cada desplazamiento $d$ cuántas posiciones $i$ cumplen $s_i = t_{i+d}$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -205,7 +205,7 @@ Comprobé el programa contra el conteo directo en 300 casos; con $|s| = 10^5$ y 
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -223,13 +223,13 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Transforming Sequence](https://codeforces.com/problemset/problem/623/E) | Codeforces 623E | 3300 | combinatoria, DP, FFT, matemática |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Tamaño insuficiente**: la potencia de dos debe cubrir $|a| + |b| - 1$, o el resultado se pliega sobre sí mismo.
 - **Redondear mal** en la FFT compleja (`llround`, no truncar).
-- **Usar `double` con coeficientes grandes**: los errores superan 0,5; pasa a NTT o parte los coeficientes.
-- **Un módulo que no es de la forma $c \cdot 2^k + 1$**: la NTT no existe; usa dos o tres primos NTT y recombina con el teorema chino.
+- **Usar `double` con coeficientes grandes**: los errores superan 0,5; pasemos a NTT o partamos los coeficientes.
+- **Un módulo que no es de la forma $c \cdot 2^k + 1$**: la NTT no existe; usemos dos o tres primos NTT y recombinemos con el teorema chino.
 - **Olvidar dividir entre $n$** al invertir.
-- **No reservar vectores** en un bucle de muchas multiplicaciones pequeñas: usa Karatsuba o la multiplicación escolar para tamaños chicos.
+- **No reservar vectores** en un bucle de muchas multiplicaciones pequeñas: usemos Karatsuba o la multiplicación escolar para tamaños chicos.

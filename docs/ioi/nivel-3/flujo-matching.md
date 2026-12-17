@@ -20,21 +20,21 @@ silabo: "AL3a"
 
 ## Intuición
 
-Una red de tuberías: cada tubería aguanta una cantidad máxima. Quieres saber cuánta agua puede llegar a la ciudad (el **destino**) desde el embalse (el **origen**). Si encuentras **un camino con capacidad libre**, mandas agua por él. Repites hasta que no quede ninguno.
+Pensemos en una red de tuberías: cada tubería aguanta una cantidad máxima, y queremos saber cuánta agua puede llegar a la ciudad (el **destino**) desde el embalse (el **origen**). Si encontramos **un camino con capacidad libre**, mandamos agua por él, y repetimos hasta que no quede ninguno.
 
-La clave: a veces mandar agua por un camino **estorba** a otro mejor. Para poder arrepentirte, por cada tubería existe una **arista inversa** que permite "devolver" agua.
+La clave está en que a veces mandar agua por un camino **estorba** a otro mejor. Para poder arrepentirnos, por cada tubería existe una **arista inversa** que nos permite "devolver" agua.
 
 ## Concepto
 
 - Cada arista $u \to v$ tiene una **capacidad** $c$. El **flujo máximo** es la mayor cantidad que sale del origen $s$ y llega al destino $t$, sin pasar la capacidad de ninguna arista y conservando lo que entra y sale de cada nodo intermedio.
 - El **grafo residual** guarda, para cada arista, cuánta capacidad **queda** (hacia adelante) y cuánto flujo se puede **deshacer** (la arista inversa, que arranca en 0).
-- **Ford-Fulkerson:** mientras exista un camino de $s$ a $t$ con capacidad residual positiva, empújalo por la mínima capacidad del camino. Cuesta $O(\lvert\text{flujo}\rvert \cdot m)$, que puede ser lento si el flujo es grande. **Edmonds-Karp** elige el camino con el **menor número de aristas** (con un BFS) y cuesta $O(n \cdot m^2)$, sin depender del valor del flujo.
+- **Ford-Fulkerson:** mientras exista un camino de $s$ a $t$ con capacidad residual positiva, lo empujamos por la mínima capacidad del camino. Cuesta $O(\lvert\text{flujo}\rvert \cdot m)$, que puede ser lento si el flujo es grande. **Edmonds-Karp** elige el camino con el **menor número de aristas** (con un BFS) y cuesta $O(n \cdot m^2)$, sin depender del valor del flujo.
 - **Dualidad:** el flujo máximo es igual a la capacidad del **corte mínimo**: la menor suma de capacidades de aristas que, al quitarlas, separan $s$ de $t$.
-- **Emparejamiento bipartito:** si los nodos se dividen en dos grupos (izquierda y derecha) y las aristas solo van entre grupos, un **emparejamiento** es un conjunto de aristas sin nodos repetidos. El máximo se obtiene con caminos de aumento: $O(V \cdot E)$.
+- **Emparejamiento bipartito:** si los nodos se dividen en dos grupos (izquierda y derecha) y las aristas solo van entre grupos, un **emparejamiento** es un conjunto de aristas sin nodos repetidos. El máximo lo obtenemos con caminos de aumento: $O(V \cdot E)$.
 
 ## Ejemplo resuelto 1: flujo máximo (Edmonds-Karp)
 
-**Problema.** Hay $n$ nodos y $m$ aristas dirigidas con capacidad. ¿Cuál es el flujo máximo del nodo 1 al nodo $n$?
+**Problema.** Hay $n$ nodos y $m$ aristas dirigidas con capacidad. Calcule el flujo máximo del nodo 1 al nodo $n$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -106,9 +106,9 @@ Con `4 5` y las aristas `1 2 3`, `2 4 2`, `1 3 4`, `3 4 5`, `4 1 3` imprime `6` 
 
 ## Ejemplo resuelto 2: emparejamiento bipartito
 
-**Problema.** Hay $n$ chicos y $m$ chicas, y $k$ pares "el chico $a$ y la chica $b$ se pueden emparejar". ¿Cuál es el máximo número de parejas?
+**Problema.** Hay $n$ chicos y $m$ chicas, y $k$ pares "el chico $a$ y la chica $b$ se pueden emparejar". Halle el máximo número de parejas.
 
-**Idea (camino de aumento).** Para cada chico intenta emparejarlo con una chica libre. Si la chica que le gusta ya está con otro chico, intenta **reubicar a ese otro** con otra chica, de forma recursiva.
+**Idea (camino de aumento).** Para cada chico intentamos emparejarlo con una chica libre. Si la chica que le gusta ya está con otro chico, intentamos **reubicar a ese otro** con otra chica, de forma recursiva.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -158,7 +158,7 @@ Con `3 2 4` y los pares `1 1`, `1 2`, `2 1`, `3 1` imprime `2`: solo hay dos chi
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -177,7 +177,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Olvidar la **arista inversa** (sin ella no puedes "arrepentirte" y el flujo sale menor).
+- Olvidar la **arista inversa** (sin ella no podemos "arrepentirnos" y el flujo sale menor).
 - No actualizar la inversa al empujar flujo: `cap` directa baja y la inversa **sube**.
 - Usar `int` para las capacidades cuando pueden pasar de $2 \times 10^9$.
 - Usar Ford-Fulkerson con DFS y capacidades enormes: puede tardar mucho. Edmonds-Karp (BFS) es más seguro.

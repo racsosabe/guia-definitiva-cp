@@ -9,7 +9,7 @@ silabo: "NG, AL3a"
 # Divisibilidad, MCD y criba
 
 !!! abstract "En una frase"
-    Calcular máximo común divisor, encontrar números primos y factorizar de forma rápida.
+    Aprendemos a calcular el máximo común divisor, encontrar números primos y factorizar de forma rápida.
 
 ## Qué cubre
 
@@ -20,19 +20,19 @@ silabo: "NG, AL3a"
 
 ## Concepto
 
-**MCD y MCM.** En C++17 están en `<numeric>`: `gcd(a, b)` y `lcm(a, b)`. La relación `mcm(a, b) = a / mcd(a, b) * b` evita desbordar si haces la división primero.
+**MCD y MCM.** En C++17 están en `<numeric>`: `gcd(a, b)` y `lcm(a, b)`. La relación `mcm(a, b) = a / mcd(a, b) * b` evita el overflow si hacemos la división primero.
 
-**¿Es primo?** Prueba divisores hasta $\sqrt{n}$: $O(\sqrt{n})$ por número.
+**¿Es primo?** Probamos divisores hasta $\sqrt{n}$: $O(\sqrt{n})$ por número.
 
-**Criba de Eratóstenes.** Para muchos números a la vez, tacha los múltiplos de cada primo. Para $N = 10^6$ es prácticamente instantáneo ($O(N \log \log N)$).
+**Criba de Eratóstenes.** Para muchos números a la vez, tachamos los múltiplos de cada primo. Para $N = 10^6$ es prácticamente instantáneo ($O(N \log \log N)$).
 
-**Criba con el menor factor primo (`spf`).** Guarda, para cada número, su menor factor primo. Así factorizas cualquier $x \le N$ en $O(\log x)$: vas dividiendo entre `spf[x]`.
+**Criba con el menor factor primo (`spf`).** Guardamos, para cada número, su menor factor primo. Así podemos factorizar cualquier $x \le N$ en $O(\log x)$: vamos dividiendo entre `spf[x]`.
 
 ## Ejemplo resuelto
 
-**Problema.** Hay $q$ consultas; cada una da un número $x \le 10^6$. Imprimir cuántos divisores tiene.
+**Problema.** Hay $q$ consultas; cada una da un número $x \le 10^6$. Imprima cuántos divisores tiene.
 
-**Idea.** Si $x = p_1^{e_1} \cdot p_2^{e_2} \cdots$, la cantidad de divisores es $(e_1+1)(e_2+1)\cdots$. Con la criba `spf` factorizas rápido.
+**Idea.** Si $x = p_1^{e_1} \cdot p_2^{e_2} \cdots$, la cantidad de divisores es $(e_1+1)(e_2+1)\cdots$. Con la criba `spf` factorizamos rápido.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -70,7 +70,7 @@ La criba cuesta $O(N \log \log N)$ una sola vez; cada consulta, $O(\log x)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -90,6 +90,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 ## Errores comunes
 
 - Probar divisores hasta $n$ en vez de hasta $\sqrt{n}$.
-- Escribir `i * i <= n` con $i$ entero y $n$ grande: se desborda. Usa `long long`.
-- Calcular `a * b / gcd(a, b)`: el producto puede desbordar. Usa `a / gcd(a, b) * b`.
+- Escribir `i * i <= n` con $i$ entero y $n$ grande: hay overflow. Usa `long long`.
+- Calcular `a * b / gcd(a, b)`: el producto puede desbordar. Mejor usemos `a / gcd(a, b) * b`.
 - Olvidar que 1 no es primo.

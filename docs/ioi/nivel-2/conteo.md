@@ -9,7 +9,7 @@ silabo: "DS4"
 # Conteo básico: Pascal e inclusión-exclusión
 
 !!! abstract "En una frase"
-    Contar de cuántas formas se puede elegir u ordenar algo, usando solo sumas y productos: el triángulo de Pascal y el principio de inclusión-exclusión.
+    Contamos de cuántas formas se puede elegir u ordenar algo, usando solo sumas y productos: con el triángulo de Pascal y el principio de inclusión-exclusión.
 
 ## Qué cubre
 
@@ -30,19 +30,19 @@ silabo: "DS4"
 | Identidad de Pascal | $\dbinom{n}{k} = \dbinom{n-1}{k-1} + \dbinom{n-1}{k}$ |
 | Teorema del binomio | $(x + y)^n = \displaystyle\sum_{k=0}^{n} \dbinom{n}{k} x^k y^{n-k}$ |
 
-**Triángulo de Pascal.** La identidad de Pascal se lee así: para elegir $k$ de $n$ elementos, fijas uno de ellos: o lo eliges (te falta elegir $k-1$ de los otros $n-1$) o no lo eliges (te falta elegir $k$ de los otros $n-1$). Con eso llenas una tabla `C[n][k]` usando **solo sumas**, que se pueden hacer módulo $p$ sin problema. Cuesta $O(N^2)$ para todos los valores hasta $N$.
+**Triángulo de Pascal.** La identidad de Pascal se lee así: para elegir $k$ de $n$ elementos, fijamos uno de ellos: o lo elegimos (nos falta elegir $k-1$ de los otros $n-1$) o no lo elegimos (nos falta elegir $k$ de los otros $n-1$). Con eso llenamos una tabla `C[n][k]` usando **solo sumas**, que podemos hacer módulo $p$ sin problema. Cuesta $O(N^2)$ para todos los valores hasta $N$.
 
-**Inclusión-exclusión.** Para contar los elementos que están en **al menos uno** de varios conjuntos $A_1, \dots, A_k$, sumas los tamaños de uno en uno, restas las intersecciones de dos en dos, sumas las de tres en tres, y así:
+**Inclusión-exclusión.** Para contar los elementos que están en **al menos uno** de varios conjuntos $A_1, \dots, A_k$, sumamos los tamaños de uno en uno, restamos las intersecciones de dos en dos, sumamos las de tres en tres, y así sucesivamente:
 
 $$\left|\bigcup_{i} A_i\right| = \sum \lvert A_i \rvert - \sum \lvert A_i \cap A_j \rvert + \sum \lvert A_i \cap A_j \cap A_l \rvert - \cdots$$
 
-Con $k$ conjuntos hay $2^k - 1$ términos, que se recorren con una máscara de bits (ver [DP con máscaras de bits](../nivel-3/dp-bitmask.md)). El signo depende de cuántos conjuntos tiene la máscara: positivo si son impares y negativo si son pares.
+Con $k$ conjuntos hay $2^k - 1$ términos, que recorremos con una máscara de bits (ver [DP con máscaras de bits](../nivel-3/dp-bitmask.md)). El signo depende de cuántos conjuntos tiene la máscara: positivo si son impares y negativo si son pares.
 
-**Palomar.** Si metes más de $k$ objetos en $k$ cajas, alguna caja tiene al menos dos. Parece trivial, pero sirve para demostrar que **cierto caso siempre existe**.
+**Palomar.** Si metemos más de $k$ objetos en $k$ cajas, alguna caja tiene al menos dos. Parece trivial, pero nos sirve para demostrar que **cierto caso siempre existe**.
 
 ## Ejemplo resuelto 1: Pascal
 
-**Problema.** Responder $q$ consultas "$\binom{n}{k} \bmod (10^9 + 7)$", con $n \le 1000$.
+**Problema.** Responda $q$ consultas "$\binom{n}{k} \bmod (10^9 + 7)$", con $n \le 1000$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -74,11 +74,11 @@ int main() {
 }
 ```
 
-Para `5 2` imprime `10`; para `10 3`, `120`. Preparación: $O(N^2)$; cada consulta: $O(1)$.
+Para `5 2`, el programa imprime `10`; para `10 3`, `120`. Preparación: $O(N^2)$; cada consulta: $O(1)$.
 
 ## Ejemplo resuelto 2: inclusión-exclusión
 
-**Problema.** Dados $n$ y $k$ números primos distintos, contar cuántos enteros entre 1 y $n$ **no** son divisibles por ninguno de ellos. ($k \le 15$)
+**Problema.** Dados $n$ y $k$ números primos distintos, cuente cuántos enteros entre 1 y $n$ **no** son divisibles por ninguno de ellos. ($k \le 15$)
 
 **Idea.** Contamos los que **sí** son divisibles por al menos un primo con inclusión-exclusión: para cada subconjunto de primos, los números divisibles por **todos** ellos son $\lfloor n / \text{producto} \rfloor$. Al total $n$ le restamos eso.
 
@@ -116,11 +116,11 @@ int main() {
 }
 ```
 
-Para `100` y los primos `2 3 5` imprime `26`. Complejidad: $O(2^k \cdot k)$.
+Para `100` y los primos `2 3 5`, el programa imprime `26`. Complejidad: $O(2^k \cdot k)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -145,7 +145,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Calcular $n!$ sin módulo y desbordar (a partir de $n = 21$ ya no cabe en `long long`).
+- Calcular $n!$ sin módulo y desbordar (a partir de $n = 21$ ya no cabe en `long long`): ten cuidado con el overflow.
 - Llenar `C[n][k]` con $k > n$ y leer basura: la tabla solo es válida para $k \le n$.
 - En inclusión-exclusión, olvidar el signo alterno o contar el subconjunto vacío.
-- Multiplicar los primos del subconjunto y desbordar: por eso se corta cuando `prod > n / p[i]`.
+- Multiplicar los primos del subconjunto y desbordar: por eso cortamos cuando `prod > n / p[i]`.

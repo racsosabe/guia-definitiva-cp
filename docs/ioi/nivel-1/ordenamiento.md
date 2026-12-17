@@ -21,11 +21,11 @@ silabo: "AL3a"
 
 ## Intuición
 
-Pregunta clave: *¿qué hace difícil este problema cuando los datos están desordenados?* Si la respuesta es "tengo que comparar todos con todos", ordenar casi siempre ayuda: en un arreglo ordenado, los candidatos a ser parejas quedan **adyacentes**.
+Preguntémonos: *¿qué hace difícil este problema cuando los datos están desordenados?* Si la respuesta es "tengo que comparar todos con todos", ordenar casi siempre ayuda, ya que en un arreglo ordenado los candidatos a ser parejas quedan **adyacentes**.
 
 ## Concepto
 
-`sort` cuesta $O(n \log n)$. Un comparador es una función que dice si $a$ va antes que $b$. Debe ser un orden estricto: `comp(a, a)` es falso, y si `comp(a, b)` es verdadero, `comp(b, a)` debe ser falso.
+`sort` cuesta $O(n \log n)$. Un comparador es una función que dice si $a$ va antes que $b$. Notemos que debe ser un orden estricto: `comp(a, a)` es falso, y si `comp(a, b)` es verdadero, `comp(b, a)` debe ser falso.
 
 ```cpp
 // Ordenar de mayor a menor
@@ -45,11 +45,11 @@ sort(idx.begin(), idx.end(), [&](int i, int j) { return a[i] < a[j]; });
 
 ## Ejemplo resuelto
 
-**Problema.** Dados $n \ge 2$ números, hallar la menor diferencia entre dos de ellos. ($n \le 2 \times 10^5$)
+**Problema.** Dados $n \ge 2$ números, halle la menor diferencia entre dos de ellos. ($n \le 2 \times 10^5$)
 
-**Fuerza bruta.** Probar todos los pares: $O(n^2)$, demasiado lento.
+**Fuerza bruta.** Si probamos todos los pares, es $O(n^2)$: demasiado lento.
 
-**Idea.** Si ordenas, la menor diferencia siempre está entre dos elementos **vecinos**. Basta mirar `a[i] - a[i-1]`.
+**Idea.** Si ordenamos, la menor diferencia siempre está entre dos elementos **vecinos**, por lo que nos basta mirar `a[i] - a[i-1]`.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -76,16 +76,16 @@ Complejidad: $O(n \log n)$ por el `sort`.
 
 ## Otros ordenamientos: *heap sort* y conteo
 
-`sort` basta casi siempre, pero el sílabo de la IOI menciona dos ideas más.
+`sort` nos basta casi siempre, pero el sílabo de la IOI menciona dos ideas más.
 
 ### *Heap sort*
 
-Usa un **montículo máximo** (ver [pilas, colas y *heaps*](pilas-colas-heaps.md)) guardado en el propio arreglo: el hijo izquierdo de la posición $i$ está en $2i + 1$ y el derecho en $2i + 2$. Tiene dos fases:
+Usamos un **montículo máximo** (ver [pilas, colas y *heaps*](pilas-colas-heaps.md)) guardado en el propio arreglo: el hijo izquierdo de la posición $i$ está en $2i + 1$ y el derecho en $2i + 2$. Tiene dos fases:
 
-1. **Construir** el montículo en $O(n)$: se "baja" cada nodo interno hasta su lugar, de abajo hacia arriba.
-2. **Sacar el mayor** $n$ veces: se intercambia la raíz con el último elemento del montículo (que así queda en su posición final) y se repara el montículo restante, en $O(\log n)$ cada vez.
+1. **Construir** el montículo en $O(n)$: "bajamos" cada nodo interno hasta su lugar, de abajo hacia arriba.
+2. **Sacar el mayor** $n$ veces: intercambiamos la raíz con el último elemento del montículo (que así queda en su posición final) y reparamos el montículo restante, en $O(\log n)$ cada vez.
 
-El total es $O(n \log n)$ **en el peor caso**, y usa $O(1)$ de memoria extra. En la práctica es más lento que `sort`, así que se estudia por su garantía y por cómo funciona el montículo:
+El total es $O(n \log n)$ **en el peor caso**, y usa $O(1)$ de memoria extra. En la práctica es más lento que `sort`, así que lo estudiamos por su garantía y por cómo funciona el montículo:
 
 ```cpp
 #include <bits/stdc++.h>
@@ -126,7 +126,7 @@ int main() {
 
 ### Ordenar por conteo
 
-Si los valores son enteros **pequeños** (de $0$ a $K - 1$), no hace falta comparar: se cuenta cuántas veces aparece cada valor (un **histograma**) y se escribe cada valor tantas veces como apareció. Cuesta $O(n + K)$, que es mejor que $O(n \log n)$ cuando $K$ es del orden de $n$ o menor.
+Si los valores son enteros **pequeños** (de $0$ a $K - 1$), no hace falta comparar: contamos cuántas veces aparece cada valor (un **histograma**) y escribimos cada valor tantas veces como apareció. Cuesta $O(n + K)$, que es mejor que $O(n \log n)$ cuando $K$ es del orden de $n$ o menor.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -148,11 +148,11 @@ int main() {
 }
 ```
 
-Con `K` muy grande (por ejemplo $10^9$), la tabla no cabe en memoria y hay que volver a `sort`. El mismo histograma sirve también para responder "¿cuántas veces aparece $v$?" en $O(1)$.
+Con `K` muy grande (por ejemplo $10^9$), la tabla no cabe en memoria y tenemos que volver a `sort`. El mismo histograma sirve también para responder "¿cuántas veces aparece $v$?" en $O(1)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -171,6 +171,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Un comparador con `<=`: puede dar error de ejecución o resultados raros. Usa siempre `<` o `>`.
-- Ordenar y luego necesitar la posición original: guarda los índices antes (ver arriba).
-- Olvidar que `sort` modifica el arreglo.
+- Un comparador con `<=`: puede dar error de ejecución o resultados raros. Usemos siempre `<` o `>`.
+- Ordenar y luego necesitar la posición original: tenemos que guardar los índices antes (ver arriba).
+- Olvidar que `sort` modifica el arreglo; ten cuidado si todavía necesitas el orden original.

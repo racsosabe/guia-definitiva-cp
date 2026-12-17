@@ -5,7 +5,7 @@
 **Estado del nivel:** 46 temas disponibles, 0 parciales y 0 por escribir.
 
 !!! info "Los temas que se repiten con el track IOI"
-    Si un tema también está en el [track IOI](../../ioi/index.md), aquí se muestra el mismo texto (una sola fuente), así que no hay dos versiones que se desactualicen.
+    Si un tema también está en el [track IOI](../../ioi/index.md), aquí mostramos el mismo texto (una sola fuente), así no hay dos versiones que se desactualicen.
 
 Leyenda: :material-check-circle: Disponible · :material-progress-check: Parcial · :material-circle-outline: Por escribir.
 

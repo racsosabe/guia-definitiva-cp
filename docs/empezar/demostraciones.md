@@ -9,7 +9,7 @@ silabo: "DS3, AL1, SE10"
 # Demostraciones
 
 !!! abstract "En una frase"
-    Una demostración es un argumento que convence de que algo es verdadero **siempre**, no solo en los ejemplos que probaste. En programación competitiva sirve para saber que tu algoritmo es correcto antes de escribirlo.
+    Una demostración es un argumento que convence de que algo es verdadero **siempre**, no solo en los ejemplos que probamos. En programación competitiva nos sirve para saber que nuestro algoritmo es correcto antes de escribirlo.
 
 ## Qué cubre
 
@@ -20,13 +20,13 @@ silabo: "DS3, AL1, SE10"
 - Cómo escribir una demostración, y los errores más comunes.
 
 !!! info "Antes de empezar"
-    Esta página usa el vocabulario de [Matemática discreta básica](matematica-discreta.md): implicación, contrapositiva, cuantificadores, funciones. Si alguno te suena raro, empieza por ahí. Para el análisis de algoritmos, el teorema maestro y el análisis amortizado, mira [Análisis de complejidad](analisis-complejidad.md).
+    Esta página usa el vocabulario de [Matemática discreta básica](matematica-discreta.md): implicación, contrapositiva, cuantificadores, funciones. Si alguno te suena raro, empecemos por ahí. Para el análisis de algoritmos, el teorema maestro y el análisis amortizado, podemos ver [Análisis de complejidad](analisis-complejidad.md).
 
 ## 1. Para qué sirve demostrar
 
 - **Saber que un algoritmo voraz funciona.** El error más caro en un concurso es escribir un voraz que parece correcto y falla en un caso. Una demostración de dos líneas lo evita.
-- **Encontrar el invariante** de un bucle o de una estructura de datos, que es lo que hace que el código sea correcto y que te dice dónde buscar cuando no lo es.
-- **Entender por qué** una fórmula o una técnica funciona, en vez de memorizarla. Eso te permite adaptarla cuando el enunciado cambia un detalle.
+- **Encontrar el invariante** de un bucle o de una estructura de datos, que es lo que hace que el código sea correcto y que nos dice dónde buscar cuando no lo es.
+- **Entender por qué** una fórmula o una técnica funciona, en vez de memorizarla. Eso nos permite adaptarla cuando el enunciado cambia un detalle.
 - **Descartar ideas falsas** rápido, con un contraejemplo.
 
 ## 2. Un ejemplo no es una demostración
@@ -62,10 +62,10 @@ int main() {
 }
 ```
 
-Imprime `40 1681`: la fórmula acierta 40 veces seguidas y falla en la 41, porque $40^2 + 40 + 41 = 41^2$. Si hubieras "comprobado" hasta $n = 39$, habrías creído que era cierta.
+Imprime `40 1681`: la fórmula acierta 40 veces seguidas y falla en la 41, porque $40^2 + 40 + 41 = 41^2$. Si hubiéramos "comprobado" hasta $n = 39$, habríamos creído que era cierta.
 
 !!! tip "Comprobar sí sirve, pero para refutar"
-    Un programa que prueba muchos casos (un *stress test*) no demuestra que tu solución es correcta, pero **un solo fallo sí demuestra que es incorrecta**. Úsalo para encontrar errores y las demostraciones para estar seguro.
+    Un programa que prueba muchos casos (un *stress test*) no demuestra que nuestra solución es correcta, pero **un solo fallo sí demuestra que es incorrecta**. Usémoslo para encontrar errores, y las demostraciones para estar seguros.
 
 ## 3. Técnicas básicas
 
@@ -91,7 +91,7 @@ Se divide el problema en casos que cubran **todas** las posibilidades y se prueb
 
 *Demostración.* Si $n$ es par, $n = 2k$ y $n(n+1) = 2k(n+1)$ es par. Si $n$ es impar, $n + 1$ es par, $n + 1 = 2k$, y $n(n+1) = 2kn$ es par. $\blacksquare$
 
-El error típico es olvidar un caso: comprueba que los casos cubren todo.
+El error típico es olvidar un caso, así que comprobemos que los casos cubren todo.
 
 ### Por contrapositiva
 
@@ -113,7 +113,7 @@ $$N = p_1 \cdot p_2 \cdots p_k + 1$$
 
 Todo entero mayor que 1 tiene algún divisor primo, así que $N$ tiene un primo $p_i$ que lo divide. Pero $p_i$ también divide al producto $p_1 \cdots p_k$, y por tanto divide a la diferencia $N - p_1 \cdots p_k = 1$, lo cual es imposible. Contradicción: no puede haber finitos primos. $\blacksquare$
 
-Observa que **no** se dijo que $N$ fuera primo, solo que tiene un divisor primo que no está en la lista.
+Notemos que **no** dijimos que $N$ fuera primo, solo que tiene un divisor primo que no está en la lista.
 
 ### Contraejemplo
 
@@ -121,7 +121,7 @@ Para refutar un "para todo" basta **un** caso donde falle.
 
 **Afirmación:** "si $a^2 \equiv b^2 \pmod m$, entonces $a \equiv b \pmod m$". **Falsa:** con $m = 8$, $a = 1$ y $b = 3$ se tiene $1 \equiv 9 \pmod 8$, pero $1 \not\equiv 3 \pmod 8$.
 
-Los contraejemplos son tu mejor herramienta para descartar un algoritmo voraz.
+Los contraejemplos son nuestra mejor herramienta para descartar un algoritmo voraz.
 
 ### Principio del palomar
 
@@ -134,7 +134,7 @@ Es simple y sirve para demostrar que algo **existe** sin construirlo.
 
 *Demostración.* Sean las sumas de prefijos $P_0 = 0$ y $P_i = a_1 + \dots + a_i$. Son $n + 1$ valores. Sus restos módulo $n$ solo pueden tomar $n$ valores distintos ($0, 1, \dots, n-1$), así que, por el palomar, dos prefijos $P_i$ y $P_j$ con $i < j$ tienen el mismo resto. Entonces $P_j - P_i = a_{i+1} + \dots + a_j$ es divisible por $n$. $\blacksquare$
 
-La demostración es un algoritmo: guarda el primer índice en que apareció cada resto, y en cuanto se repita uno, tienes el bloque.
+La demostración es un algoritmo: guardamos el primer índice en que apareció cada resto, y en cuanto se repita uno, tenemos el bloque.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -232,7 +232,7 @@ Un **invariante** es una afirmación sobre las variables que es **verdadera cada
 
 Al inicio, `lo = 0` y `hi = n`, y ambas partes están vacías. En cada paso, si `a[mid] < x`, entonces todo lo anterior a `mid` es menor, y se hace `lo = mid + 1`; si no, `a[mid]` y todo lo posterior es mayor o igual, y se hace `hi = mid`. Cuando `lo == hi`, la frontera entre las dos partes es exactamente la respuesta.
 
-Puedes comprobar el invariante **dentro del código** durante las pruebas. Con `-DLOCAL`, el programa verifica la afirmación en cada vuelta y se detiene con un error si alguna vez es falsa:
+Podemos comprobar el invariante **dentro del código** durante las pruebas. Con `-DLOCAL`, el programa verifica la afirmación en cada vuelta y se detiene con un error si alguna vez es falsa:
 
 ```cpp
 #include <bits/stdc++.h>
@@ -272,7 +272,7 @@ int main() {
 }
 ```
 
-Con `6 5` y `1 3 5 5 8 9` imprime `2`: la primera posición cuyo valor es al menos 5. Esta técnica de **afirmaciones** (`assert`) te ahorra horas de depuración; en el envío al juez se quitan (aquí con `#ifdef LOCAL`) porque ralentizan.
+Con `6 5` y `1 3 5 5 8 9` imprime `2`: la primera posición cuyo valor es al menos 5. Esta técnica de **afirmaciones** (`assert`) nos ahorra horas de depuración; en el envío al juez se quitan (aquí con `#ifdef LOCAL`) porque ralentizan.
 
 ### Terminación
 
@@ -294,35 +294,35 @@ Un algoritmo **voraz** elige en cada paso lo que parece mejor. Para demostrar qu
 
 *Demostración.* Sea $g_1$ la actividad que termina primero, y sea $O = (o_1, o_2, \dots)$ una solución óptima, ordenada por hora de fin. Como $g_1$ termina no más tarde que $o_1$, y $o_2$ empieza después de que termina $o_1$, también empieza después de que termina $g_1$. Entonces $(g_1, o_2, o_3, \dots)$ es una solución válida y con **el mismo tamaño** que $O$: hay una solución óptima que contiene a $g_1$. Descartando $g_1$ y todas las actividades que se solapan con ella, el problema que queda es del mismo tipo y más pequeño, y se repite el argumento (por inducción sobre la cantidad de actividades). $\blacksquare$
 
-Compara con un voraz **incorrecto**: "elegir la actividad más corta" falla con un contraejemplo claro (una corta en medio de dos largas compatibles entre sí que se solapa con ambas). Mira más en [Voraz](../ioi/nivel-1/voraz.md).
+Comparemos con un voraz **incorrecto**: "elegir la actividad más corta" falla con un contraejemplo claro (una corta en medio de dos largas compatibles entre sí que se solapa con ambas). Podemos ver más en [Voraz](../ioi/nivel-1/voraz.md).
 
 ## 6. Cómo escribir una demostración
 
-1. **Entiende qué se pide.** Escribe el enunciado con cuantificadores: ¿es un "para todo"?, ¿un "existe"?, ¿una implicación?
-2. **Prueba con ejemplos pequeños** para intuir por qué es cierto (o para encontrar un contraejemplo).
-3. **Elige la técnica:** ¿hay algo que cuenta? (palomar, inducción). ¿Hay una estructura que se puede reducir? (inducción). ¿Es una negación? (contradicción). ¿Son las dos direcciones de un "si y solo si"? (demuestra **ambas**).
-4. **Escribe con claridad:** "Sea...", "Supongamos...", "Entonces...", "Como...". Cada afirmación debe apoyarse en algo.
-5. **Revisa los casos borde:** el vacío, $n = 0$, $n = 1$, valores repetidos.
-6. **Cierra** diciendo qué quedó demostrado.
+1. **Entendamos qué se pide.** Escribamos el enunciado con cuantificadores: ¿es un "para todo"?, ¿un "existe"?, ¿una implicación?
+2. **Probemos con ejemplos pequeños** para intuir por qué es cierto (o para encontrar un contraejemplo).
+3. **Elijamos la técnica:** ¿hay algo que cuenta? (palomar, inducción). ¿Hay una estructura que se puede reducir? (inducción). ¿Es una negación? (contradicción). ¿Son las dos direcciones de un "si y solo si"? (demostremos **ambas**).
+4. **Escribamos con claridad:** "Sea...", "Supongamos...", "Entonces...", "Como...". Cada afirmación debe apoyarse en algo.
+5. **Revisemos los casos borde:** el vacío, $n = 0$, $n = 1$, valores repetidos.
+6. **Cerremos** diciendo qué quedó demostrado.
 
 ## Ejercicios
 
 ???+ question "Ejercicio 1"
-    Demuestra que la suma de un número par y uno impar es impar.
+    Demuestre que la suma de un número par y uno impar es impar.
 
     ??? success "Respuesta"
 
         Sean $2a$ y $2b + 1$. Su suma es $2a + 2b + 1 = 2(a + b) + 1$, que tiene la forma de un impar. $\blacksquare$
 
 ???+ question "Ejercicio 2"
-    Demuestra por contrapositiva: si $ab$ es impar, entonces $a$ y $b$ son impares.
+    Demuestre por contrapositiva: si $ab$ es impar, entonces $a$ y $b$ son impares.
 
     ??? success "Respuesta"
 
         La contrapositiva es "si $a$ o $b$ es par, entonces $ab$ es par". Si $a = 2k$, entonces $ab = 2(kb)$ es par; el caso de $b$ par es simétrico. $\blacksquare$
 
 ???+ question "Ejercicio 3"
-    Demuestra por inducción que $1 + 3 + 5 + \dots + (2n - 1) = n^2$.
+    Demuestre por inducción que $1 + 3 + 5 + \dots + (2n - 1) = n^2$.
 
     ??? success "Respuesta"
 
@@ -336,21 +336,21 @@ Compara con un voraz **incorrecto**: "elegir la actividad más corta" falla con 
         Con $n = 11$, $2^{11} - 1 = 2047 = 23 \cdot 89$ no es primo.
 
 ???+ question "Ejercicio 5"
-    En un grupo de 13 personas, demuestra que hay dos que cumplen años el mismo mes.
+    En un grupo de 13 personas, demuestre que hay dos que cumplen años el mismo mes.
 
     ??? success "Respuesta"
 
         Son 13 personas (objetos) y 12 meses (cajas). Por el palomar, algún mes tiene al menos dos personas. $\blacksquare$
 
 ???+ question "Ejercicio 6"
-    Encuentra el error en esta "demostración" de que $1 = 2$. Sean $a = b$. Entonces $a^2 = ab$, así que $a^2 - b^2 = ab - b^2$, o sea $(a - b)(a + b) = b(a - b)$. Dividiendo entre $(a - b)$ queda $a + b = b$, y como $a = b$, $2b = b$, es decir, $2 = 1$.
+    Encuentre el error en esta "demostración" de que $1 = 2$. Sean $a = b$. Entonces $a^2 = ab$, así que $a^2 - b^2 = ab - b^2$, o sea $(a - b)(a + b) = b(a - b)$. Dividiendo entre $(a - b)$ queda $a + b = b$, y como $a = b$, $2b = b$, es decir, $2 = 1$.
 
     ??? success "Respuesta"
 
         Se divide entre $a - b$, que vale **cero** porque $a = b$. Dividir entre cero no está permitido.
 
 ???+ question "Ejercicio 7"
-    Escribe el invariante del siguiente bucle que calcula el máximo: `m = a[0]; for (i = 1; i < n; i++) m = max(m, a[i]);`
+    Escriba el invariante del siguiente bucle que calcula el máximo: `m = a[0]; for (i = 1; i < n; i++) m = max(m, a[i]);`
 
     ??? success "Respuesta"
 
@@ -384,6 +384,6 @@ Aquí todavía no se necesita ningún tema de los niveles: los problemas son fá
 - **Dividir entre algo que puede ser cero** (como en el ejercicio 6).
 - **Poner pocos casos base** en inducción, o ninguno. Una "demostración" clásica y falsa dice que todos los caballos son del mismo color: el paso inductivo supone que dos grupos de $k$ caballos se solapan, y eso falla justo al pasar de 1 a 2 caballos, donde no hay solapamiento.
 - **Demostrar solo una dirección** de un "si y solo si".
-- **Cambiar el orden de los cuantificadores** sin darte cuenta.
+- **Cambiar el orden de los cuantificadores** sin darnos cuenta.
 - **Olvidar los casos borde:** el arreglo vacío, $n = 1$, todos los elementos iguales.
 - **No distinguir la hipótesis inductiva de lo que se quiere probar** en el paso inductivo.

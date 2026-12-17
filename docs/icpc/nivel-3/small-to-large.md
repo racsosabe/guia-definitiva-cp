@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # *Small-to-large* y unión de conjuntos
 
 !!! abstract "En una frase"
-    Al unir conjuntos, **vaciar siempre el pequeño dentro del grande** hace que cada elemento se mueva a lo sumo $O(\log n)$ veces (cada movimiento al menos duplica el tamaño de su conjunto), con un total de $O(n \log n)$ movimientos.
+    Al unir conjuntos, si **vaciamos siempre el pequeño dentro del grande**, cada elemento se mueve a lo sumo $O(\log n)$ veces (cada movimiento al menos duplica el tamaño de su conjunto), con un total de $O(n \log n)$ movimientos.
 
 ## Qué cubre
 
@@ -19,30 +19,30 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Si cada vez que unes dos conjuntos copias **el menor** en el mayor, un elemento solo se copia cuando está en el conjunto menor, y el resultado tiene **al menos el doble** de tamaño que su conjunto anterior. Eso puede pasar a lo sumo $\log_2 n$ veces por elemento.
+Si cada vez que unimos dos conjuntos copiamos **el menor** en el mayor, notemos que un elemento solo se copia cuando está en el conjunto menor, y el resultado tiene **al menos el doble** de tamaño que su conjunto anterior. Eso puede pasar a lo sumo $\log_2 n$ veces por elemento.
 
 ## Concepto
 
 **Esquema en un árbol.** Para cada vértice $v$ en orden de **hijos antes que padres**:
 
-1. Parte de un conjunto con el valor del vértice.
-2. Une los conjuntos de los hijos, siempre copiando el **menor** en el **mayor** (intercambia los contenedores con `swap`, que es $O(1)$).
-3. Responde las consultas del subárbol con el conjunto resultante.
+1. Partimos de un conjunto con el valor del vértice.
+2. Unimos los conjuntos de los hijos, siempre copiando el **menor** en el **mayor** (intercambiamos los contenedores con `swap`, que es $O(1)$).
+3. Respondemos las consultas del subárbol con el conjunto resultante.
 
 Con `set` el costo es $O(n \log^2 n)$; con `unordered_map` o un arreglo de conteo, $O(n \log n)$.
 
 **Variantes relacionadas.**
 
-- ***DSU on tree* (Sack)**: se conserva el hijo **pesado** (con más descendientes) y se agregan los demás por el recorrido de Euler. Misma complejidad, sin copiar estructuras.
+- ***DSU on tree* (Sack)**: conservamos el hijo **pesado** (con más descendientes) y agregamos los demás por el recorrido de Euler. Misma complejidad, sin copiar estructuras.
 - **Unir listas en un DSU**: el elemento se actualiza solo si cambia de componente; si cada unión recorre la lista de la menor, el total es $O(n \log n)$.
 - **Mantener una estructura "mergeable"**: *segment trees* dinámicos con fusión, cuyo costo total también es $O(n \log n)$.
 
 !!! warning "Sin recursión"
-    Con $n = 2 \cdot 10^5$ en una cadena, la recursión desborda la pila de Windows. Procesa los vértices en el **orden inverso de un BFS**.
+    Con $n = 2 \cdot 10^5$ en una cadena, la recursión desborda la pila de Windows. Procesemos los vértices en el **orden inverso de un BFS**.
 
 ## Ejemplo resuelto
 
-**Problema.** Un árbol con raíz en el vértice 1 y un color por vértice. Para cada vértice, imprimir cuántos colores distintos hay en su subárbol.
+**Problema.** Un árbol con raíz en el vértice 1 y un color por vértice. Para cada vértice, imprima cuántos colores distintos hay en su subárbol.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -88,7 +88,7 @@ Comprobé el programa contra el cálculo recursivo directo en 300 árboles aleat
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -106,11 +106,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Graph and Queries](https://codeforces.com/problemset/problem/1416/D) | Codeforces 1416D | 2600 | estructuras de datos, DSU, grafos, implementación, árboles <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Copiar el grande dentro del pequeño**: pierdes la garantía del $\log n$.
+- **Copiar el grande dentro del pequeño**: perdemos la garantía del $\log n$.
 - **Olvidar vaciar el conjunto del hijo** después de unirlo: la memoria se dispara y se cuentan elementos repetidos.
 - **Usar recursión** en árboles profundos.
 - **Resolver la consulta antes de unir a todos los hijos**.

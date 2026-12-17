@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # DP con *convex hull trick* y árbol de Li Chao
 
 !!! abstract "En una frase"
-    Si una DP se puede escribir como el mínimo de **rectas** evaluadas en un punto, el *convex hull trick* (CHT) la resuelve en $O(n)$ si las pendientes llegan ordenadas, y el **árbol de Li Chao** en $O(n \log C)$ aunque lleguen en cualquier orden.
+    Si una DP se puede escribir como el mínimo de **rectas** evaluadas en un punto, el *convex hull trick* (CHT) la resuelve en $O(n)$ si las pendientes llegan ordenadas, y con el **árbol de Li Chao** lo hacemos en $O(n \log C)$ aunque lleguen en cualquier orden.
 
 ## Qué cubre
 
@@ -19,26 +19,26 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Considera la DP
+Consideremos la DP
 
 $$dp[i] = \min_{j<i}\,\bigl(dp[j] + (h_i - h_j)^2 + C\bigr)$$
 
-Al expandir el cuadrado: $dp[j] + h_j^2 - 2 h_j\, h_i + h_i^2 + C$. Separando lo que depende de $i$ de lo que depende de $j$, cada $j$ aporta **una recta** $y = m_j x + b_j$ con $m_j = -2h_j$ y $b_j = dp[j] + h_j^2$, evaluada en $x = h_i$. La transición es "el mínimo de las rectas en $x = h_i$", y sobrevive solo la **envolvente inferior**.
+Al expandir el cuadrado obtenemos $dp[j] + h_j^2 - 2 h_j\, h_i + h_i^2 + C$. Si separamos lo que depende de $i$ de lo que depende de $j$, vemos que cada $j$ aporta **una recta** $y = m_j x + b_j$ con $m_j = -2h_j$ y $b_j = dp[j] + h_j^2$, evaluada en $x = h_i$. La transición es "el mínimo de las rectas en $x = h_i$", y sobrevive solo la **envolvente inferior**.
 
 ## Concepto
 
 ### CHT con cola doble
 
-Si las **pendientes** se agregan en orden monótono y las **consultas** $x$ también, se mantiene la envolvente en una cola doble:
+Si las **pendientes** se agregan en orden monótono y las **consultas** $x$ también, mantenemos la envolvente en una cola doble:
 
-- **Consultar**: mientras la segunda recta sea mejor en $x$ que la primera, descarta la primera.
-- **Agregar** la recta nueva: mientras la última recta quede **por debajo** de la intersección de la penúltima con la nueva (es innecesaria), descártala.
+- **Consultar**: mientras la segunda recta sea mejor en $x$ que la primera, descartamos la primera.
+- **Agregar** la recta nueva: mientras la última recta quede **por debajo** de la intersección de la penúltima con la nueva (es innecesaria), la descartamos.
 
-Cada recta entra y sale una vez: $O(n)$. La comprobación "sobra" se hace con productos cruzados (con `__int128` si los números son grandes), sin dividir.
+Cada recta entra y sale una vez: $O(n)$. La comprobación "sobra" la hacemos con productos cruzados (con `__int128` si los números son grandes), sin dividir.
 
 ### Árbol de Li Chao
 
-Si las rectas llegan en **cualquier orden**, o los $x$ no son monótonos, se usa un árbol sobre el **dominio de $x$**. Cada nodo guarda **una** recta. Al insertar una nueva:
+Si las rectas llegan en **cualquier orden**, o los $x$ no son monótonos, usamos un árbol sobre el **dominio de $x$**. Cada nodo guarda **una** recta. Al insertar una nueva:
 
 1. En el punto medio del nodo, se queda la mejor de las dos.
 2. La perdedora puede ganar a lo sumo en **una** de las mitades (dos rectas se cruzan una sola vez): se baja allí.
@@ -46,13 +46,13 @@ Si las rectas llegan en **cualquier orden**, o los $x$ no son monótonos, se usa
 Insertar y consultar cuestan $O(\log C)$, con $C$ el tamaño del dominio.
 
 !!! note "Máximos y otras variantes"
-    Para **máximos**, cambia el signo de las rectas. Para segmentos (rectas válidas solo en un intervalo), se insertan en $O(\log^2 C)$. Si las restricciones del DP incluyen "$j \ge i - w$", se combina con una ventana (por ejemplo, un árbol de Li Chao sobre un *segment tree* de tiempo).
+    Para **máximos**, cambiamos el signo de las rectas. Para segmentos (rectas válidas solo en un intervalo), los insertamos en $O(\log^2 C)$. Si las restricciones del DP incluyen "$j \ge i - w$", lo combinamos con una ventana (por ejemplo, un árbol de Li Chao sobre un *segment tree* de tiempo).
 
 ## Ejemplo resuelto
 
 ### CHT monótono
 
-**Problema.** $n$ posiciones $h$ crecientes. Saltando de $j$ a $i > j$ se paga $(h_i - h_j)^2 + C$. Minimizar el costo de llegar de la primera a la última.
+**Problema.** $n$ posiciones $h$ crecientes. Saltando de $j$ a $i > j$ se paga $(h_i - h_j)^2 + C$. Minimice el costo de llegar de la primera a la última.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -155,7 +155,7 @@ Comprobé el programa contra una evaluación directa de todas las rectas en 100 
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -173,12 +173,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Escape Through Leaf](https://codeforces.com/problemset/problem/932/F) | Codeforces 932F | 2700 | estructuras de datos, DP, geometría |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Pendientes iguales**: el chequeo de "sobra" debe manejarlas (se queda la de menor $b$).
-- **Divisiones en la intersección**: evítalas con productos cruzados; con `double` se pierde exactitud.
+- **Divisiones en la intersección**: evitémoslas con productos cruzados; con `double` se pierde exactitud.
 - **Usar la cola doble cuando las consultas no son monótonas**: hace falta búsqueda binaria sobre la envolvente o un Li Chao.
-- **Desbordamiento al evaluar $m x + b$**: con valores grandes usa `__int128` o `long double` con cuidado.
+- **Desbordamiento al evaluar $m x + b$**: con valores grandes usemos `__int128` o `long double` con cuidado.
 - **No inicializar el Li Chao** con una recta "infinita": las consultas devuelven basura.

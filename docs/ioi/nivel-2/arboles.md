@@ -20,20 +20,20 @@ silabo: "DS5, AL3a"
 
 ## Intuición
 
-Un árbol es la estructura de un organigrama: hay un jefe supremo (la raíz), y cada persona tiene un único jefe directo (su padre). Un **subárbol** es una persona con todos los que están debajo de ella.
+Pensemos en un organigrama: hay un jefe supremo (la raíz), y cada persona tiene un único jefe directo (su padre). Un **subárbol** es una persona con todos los que están debajo de ella.
 
 ## Concepto
 
 - Un árbol de $n$ nodos tiene $n - 1$ aristas, y entre dos nodos hay **un único camino**.
 - **Profundidad** de un nodo: cuántas aristas hay hasta la raíz. **Hoja:** nodo sin hijos.
-- **Preorden:** visitas el nodo y luego sus hijos. **Postorden:** visitas primero los hijos y luego el nodo. El postorden es el orden natural para calcular cosas de un subárbol: cuando llegas al nodo, ya tienes lo de sus hijos.
-- **Diámetro:** la mayor distancia entre dos nodos. **Truco de las dos búsquedas:** haz un BFS desde cualquier nodo y toma el más lejano, $u$. Haz otro BFS desde $u$: la distancia al nodo más lejano es el diámetro.
+- **Preorden:** visitamos el nodo y luego sus hijos. **Postorden:** visitamos primero los hijos y luego el nodo. El postorden es el orden natural para calcular cosas de un subárbol: cuando llegamos al nodo, ya tenemos lo de sus hijos.
+- **Diámetro:** la mayor distancia entre dos nodos. **Truco de las dos búsquedas:** hacemos un BFS desde cualquier nodo y tomamos el más lejano, $u$. Luego hacemos otro BFS desde $u$: la distancia al nodo más lejano es el diámetro.
 
-Para evitar la recursión profunda (un árbol puede ser una cadena de $2 \times 10^5$ nodos), se puede hacer todo con un BFS: guardas el **orden en que se visitan** los nodos, y para el postorden basta recorrer ese orden **al revés**.
+Para evitar la recursión profunda (un árbol puede ser una cadena de $2 \times 10^5$ nodos), podemos hacer todo con un BFS: guardamos el **orden en que se visitan** los nodos, y para el postorden nos basta recorrer ese orden **al revés**.
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un árbol de $n$ nodos con raíz en el nodo 1, imprimir (1) el tamaño del subárbol de cada nodo y (2) el diámetro del árbol. ($n \le 2 \times 10^5$)
+**Problema.** Dado un árbol de $n$ nodos con raíz en el nodo 1, imprima (1) el tamaño del subárbol de cada nodo y (2) el diámetro del árbol. ($n \le 2 \times 10^5$)
 
 ```cpp
 #include <bits/stdc++.h>
@@ -96,11 +96,11 @@ int main() {
 }
 ```
 
-Para `5` nodos y las aristas `1 2`, `1 3`, `3 4`, `3 5` imprime `5 1 3 1 1` y luego `3` (el camino $2 - 1 - 3 - 4$ tiene 3 aristas). Complejidad: $O(n)$.
+Para `5` nodos y las aristas `1 2`, `1 3`, `3 4`, `3 5`, el programa imprime `5 1 3 1 1` y luego `3` (el camino $2 - 1 - 3 - 4$ tiene 3 aristas). Complejidad: $O(n)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -120,6 +120,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 ## Errores comunes
 
 - Usar DFS recursivo en un árbol con forma de cadena de $2 \times 10^5$ nodos: puede desbordar la pila.
-- Confundir "padre" con "vecino": en un árbol sin dirección, al recorrer los vecinos de $u$ hay que **ignorar al padre**.
-- Olvidar que el diámetro se mide en **aristas** (si el problema lo pide en nodos, suma 1).
+- Confundir "padre" con "vecino": en un árbol sin dirección, al recorrer los vecinos de $u$ tenemos que **ignorar al padre**.
+- Olvidar que el diámetro se mide en **aristas** (si el problema lo pide en nodos, sumemos 1).
 - Contar $n$ aristas en vez de $n - 1$ al leer la entrada.

@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Teorema de Kirchhoff
 
 !!! abstract "En una frase"
-    El número de **árboles generadores** de un grafo es el **determinante** de cualquier menor principal de su **matriz laplaciana** $L = D - A$; se calcula con eliminación gaussiana en $O(n^3)$.
+    El número de **árboles generadores** de un grafo es el **determinante** de cualquier menor principal de su **matriz laplaciana** $L = D - A$; lo calculamos con eliminación gaussiana en $O(n^3)$.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Contar subgrafos de un tipo especial (los árboles generadores) parece un problema combinatorio. Kirchhoff lo convierte en **álgebra lineal**: el determinante de una matriz que describe los grados y las adyacencias da exactamente esa cantidad. Es el mismo [determinante por Gauss](../nivel-2/gauss.md) que ya conoces.
+Contar subgrafos de un tipo especial (los árboles generadores) parece un problema combinatorio. Kirchhoff lo convierte en **álgebra lineal**: el determinante de una matriz que describe los grados y las adyacencias da exactamente esa cantidad. Es el mismo [determinante por Gauss](../nivel-2/gauss.md) que ya vimos.
 
 ## Concepto
 
@@ -29,13 +29,13 @@ Para un grafo con $n$ vértices:
 - $A$ es la matriz de **adyacencias** (con $A_{ij}$ = número de aristas entre $i$ y $j$),
 - $L = D - A$ es la **laplaciana**.
 
-**Teorema.** Si eliminas una fila y una columna cualquiera (la misma) de $L$, el determinante del resultado es el número de árboles generadores.
+**Teorema.** Si eliminamos una fila y una columna cualquiera (la misma) de $L$, el determinante del resultado es el número de árboles generadores.
 
 - **Multigrafos**: las aristas paralelas suman en $A_{ij}$ y en los grados; cada una cuenta como un árbol distinto.
 - **Lazos**: se ignoran.
 - **No conexo**: el determinante es 0.
 - **Con pesos**: si cada arista tiene un peso, el determinante da la **suma, sobre los árboles, del producto de los pesos**.
-- **Módulo un primo**: usa el determinante con eliminación gaussiana modular (y un cambio de signo por cada intercambio de filas).
+- **Módulo un primo**: usamos el determinante con eliminación gaussiana modular (y un cambio de signo por cada intercambio de filas).
 
 **Casos conocidos.**
 
@@ -48,7 +48,7 @@ Para un grafo con $n$ vértices:
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un multigrafo, imprimir el número de árboles generadores módulo $998\,244\,353$.
+**Problema.** Dado un multigrafo, imprima el número de árboles generadores módulo $998\,244\,353$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -110,7 +110,7 @@ Comprobé el programa contra el conteo de subconjuntos de $n - 1$ aristas que fo
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -128,12 +128,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Lust](https://codeforces.com/problemset/problem/891/E) | Codeforces 891E | 3000 | combinatoria, matemática, matrices <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **No eliminar una fila y columna**: la laplaciana es singular (su determinante es siempre 0).
 - **Contar lazos** en los grados: rompen la fórmula.
 - **Olvidar el signo** al intercambiar filas en el determinante.
-- **Módulo no primo**: la eliminación con inversos no funciona; usa el algoritmo tipo MCD (Euclides sobre filas).
+- **Módulo no primo**: la eliminación con inversos no funciona; mejor usemos el algoritmo tipo MCD (Euclides sobre filas).
 - **Grafos con $n$ grande y aristas densas**: $O(n^3)$ limita a $n \approx 500$ en un segundo.

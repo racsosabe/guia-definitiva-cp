@@ -9,7 +9,7 @@ silabo: "AL3a"
 # Caminos mínimos: Dijkstra
 
 !!! abstract "En una frase"
-    Encontrar la distancia más corta desde un nodo a todos los demás cuando las aristas tienen pesos no negativos.
+    Con Dijkstra encontramos la distancia más corta desde un nodo a todos los demás cuando las aristas tienen pesos no negativos.
 
 ## Qué cubre
 
@@ -19,23 +19,23 @@ silabo: "AL3a"
 
 ## Intuición
 
-BFS cuenta aristas, no pesos. Dijkstra siempre procesa el nodo **todavía no cerrado con menor distancia conocida**; como los pesos no son negativos, esa distancia ya no puede mejorar, así que queda definitiva.
+BFS cuenta aristas, no pesos, así que no nos sirve cuando cada arista cuesta distinto. Dijkstra, en cambio, siempre procesa el nodo **todavía no cerrado con menor distancia conocida**; como los pesos no son negativos, esa distancia ya no puede mejorar y queda definitiva.
 
 ## Concepto
 
 1. `dist[origen] = 0`, el resto es "infinito".
-2. Saca de la cola de prioridad el nodo $u$ con menor distancia.
-3. Si esa distancia es mayor a la guardada, es una entrada vieja: ignórala.
-4. Para cada arista `u → v` de peso $w$, si `dist[u] + w < dist[v]`, actualiza y mete $v$ en la cola.
+2. Sacamos de la cola de prioridad el nodo $u$ con menor distancia.
+3. Si esa distancia es mayor a la guardada, es una entrada vieja, así que la ignoramos.
+4. Para cada arista `u → v` de peso $w$, si `dist[u] + w < dist[v]`, actualizamos y metemos $v$ en la cola.
 
 Complejidad: $O((n + m) \log n)$.
 
 !!! warning "Pesos negativos"
-    Dijkstra **no** funciona con aristas negativas. Para eso existen Bellman-Ford y otras variantes que verás más adelante.
+    Dijkstra **no** funciona con aristas negativas. Para eso existen Bellman-Ford y otras variantes que veremos más adelante.
 
 ## Ejemplo resuelto
 
-**Problema.** Hay $n$ ciudades y $m$ vuelos dirigidos con costo. Calcular el costo mínimo de ir de la ciudad 1 a cada ciudad.
+**Problema.** Hay $n$ ciudades y $m$ vuelos dirigidos con costo. Calcule el costo mínimo de ir de la ciudad 1 a cada ciudad.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -77,11 +77,11 @@ int main() {
 }
 ```
 
-Para reconstruir el camino, guarda `padre[v] = u` cada vez que mejoras `dist[v]`, y retrocede desde el destino.
+Para reconstruir el camino, guardamos `padre[v] = u` cada vez que mejoramos `dist[v]`, y retrocedemos desde el destino.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -100,7 +100,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Usar `int` en las distancias: los costos acumulados pueden pasar de $2 \times 10^9$.
-- Usar `INT_MAX` como infinito y desbordar al sumar. Usa `LLONG_MAX / 4`.
+- Usar `int` en las distancias: los costos acumulados pueden pasar de $2 \times 10^9$, así que ten cuidado con el overflow.
+- Usar `INT_MAX` como infinito y desbordar al sumar. Mejor usemos `LLONG_MAX / 4`.
 - No descartar las entradas viejas de la cola: el algoritmo sigue correcto pero se vuelve lento.
 - Olvidar que el grafo es **dirigido** y añadir la arista de vuelta.

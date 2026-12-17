@@ -9,7 +9,7 @@ silabo: "AL3a"
 # Sumas de prefijos
 
 !!! abstract "En una frase"
-    Precalcular las sumas acumuladas una vez para responder cualquier suma de un tramo en $O(1)$.
+    Precalculamos las sumas acumuladas una vez para responder cualquier suma de un tramo en $O(1)$.
 
 ## Qué cubre
 
@@ -19,11 +19,11 @@ silabo: "AL3a"
 
 ## Intuición
 
-La suma de los elementos de $l$ a $r$ es "todo hasta $r$" menos "todo hasta $l - 1$". Si ya tienes guardado "todo hasta $i$" para cada $i$, la respuesta sale con una sola resta.
+La suma de los elementos de $l$ a $r$ es "todo hasta $r$" menos "todo hasta $l - 1$". Entonces, si ya tenemos guardado "todo hasta $i$" para cada $i$, la respuesta sale con una sola resta.
 
 ## Concepto
 
-Define `pre[0] = 0` y `pre[i] = a[1] + … + a[i]` (índices desde 1). Entonces:
+Definimos `pre[0] = 0` y `pre[i] = a[1] + … + a[i]` (índices desde 1). Entonces:
 
 ```text
 suma(l, r) = pre[r] - pre[l - 1]
@@ -39,11 +39,11 @@ pre[i][j] = a[i][j] + pre[i-1][j] + pre[i][j-1] - pre[i-1][j-1];
 pre[x2][y2] - pre[x1-1][y2] - pre[x2][y1-1] + pre[x1-1][y1-1];
 ```
 
-**Arreglo de diferencias** (el "inverso"): para sumar $v$ a todo el rango `[l, r]` en $O(1)$, haz `d[l] += v; d[r + 1] -= v`. Al final, la suma acumulada de $d$ da el arreglo resultante.
+**Arreglo de diferencias** (el "inverso"): para sumar $v$ a todo el rango `[l, r]` en $O(1)$, hacemos `d[l] += v; d[r + 1] -= v`. Al final, la suma acumulada de $d$ nos da el arreglo resultante.
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un arreglo de $n$ enteros y $q$ consultas `(l, r)`, responder la suma de cada tramo. ($n, q \le 2 \times 10^5$)
+**Problema.** Dado un arreglo de $n$ enteros y $q$ consultas `(l, r)`, responda la suma de cada tramo. ($n, q \le 2 \times 10^5$)
 
 ```cpp
 #include <bits/stdc++.h>
@@ -74,7 +74,7 @@ Con $n = 5$, `a = 3 2 4 5 1` y la consulta `2 4`, la respuesta es `2 + 4 + 5 = 1
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -93,7 +93,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Indexar desde 0 y desde 1 a la vez: usa `pre[0] = 0` y trabaja desde 1.
-- Usar `int` en `pre`: las sumas acumuladas crecen rápido; usa `long long`.
+- Indexar desde 0 y desde 1 a la vez: usemos `pre[0] = 0` y trabajemos desde 1.
+- Usar `int` en `pre`: las sumas acumuladas crecen rápido, así que usemos `long long`.
 - En 2D, olvidar sumar o restar uno de los cuatro términos del rectángulo.
-- Si hay **actualizaciones** entre consultas, los prefijos no bastan: necesitas un [Fenwick tree](../nivel-3/fenwick.md).
+- Si hay **actualizaciones** entre consultas, los prefijos no bastan: necesitamos un [Fenwick tree](../nivel-3/fenwick.md).

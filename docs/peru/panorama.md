@@ -1,7 +1,7 @@
 # Panorama del circuito peruano
 
 !!! info "¿No compites desde Perú?"
-    Esta sección es el ejemplo concreto de cómo se conecta el entrenamiento con un circuito nacional. Si estás en otro país, puedes saltártela: los tracks y los temas técnicos sirven igual. Si quieres aportar la página equivalente de tu país, mira [cómo contribuir](../contribuir.md).
+    Esta sección es el ejemplo concreto de cómo se conecta el entrenamiento con un circuito nacional. Si estás en otro país, puedes saltártela: los tracks y los temas técnicos sirven igual. Y si quieres aportar la página equivalente de tu país, mira [cómo contribuir](../contribuir.md).
 
 !!! warning "Verifica en la fuente oficial"
     Esta página resume información pública revisada en diciembre de 2026. Fechas, requisitos y cupos cambian cada año. Los enlaces a las fuentes están al final de cada sección.
@@ -26,7 +26,7 @@ flowchart TD
     class REG,LAC,WF icpc
 ```
 
-Cómo leerlo: la OPI es el filtro de los escolares y de ella salen los clasificados a la OII y a la IOI. El regional de la PUCP es la puerta de entrada de los universitarios. Las fases de la OPI están en [OPI, IOI y OII](opi.md).
+Para leerlo, notemos que la OPI es el filtro de los escolares y de ella salen los clasificados a la OII y a la IOI. El regional de la PUCP es la puerta de entrada de los universitarios. Las fases de la OPI están en [OPI, IOI y OII](opi.md).
 
 ## Quién organiza qué
 
@@ -51,6 +51,7 @@ Cómo leerlo: la OPI es el filtro de los escolares y de ella salen los clasifica
 
 - Escolar → [OPI, IOI y OII](opi.md) y luego el [track IOI](../ioi/index.md).
 - Universitario → [ICPC desde Perú](icpc-peru.md) y luego el [track ICPC](../icpc/index.md).
+- Para ver quiénes ya llegaron a la IOI y a las World Finals, pasemos por el [Salón de la fama](salon-de-la-fama.md).
 
 ## Fuentes
 

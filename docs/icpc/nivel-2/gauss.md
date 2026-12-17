@@ -19,29 +19,29 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Para resolver el sistema, se elige una ecuación, se usa para **eliminar** una incógnita de las demás, y se repite. Al final queda una incógnita por ecuación (o se descubre una contradicción $0 = c$).
+Para resolver el sistema, elegimos una ecuación, la usamos para **eliminar** una incógnita de las demás, y repetimos. Al final queda una incógnita por ecuación (o descubrimos una contradicción $0 = c$).
 
 ## Concepto
 
-Se trabaja sobre la matriz aumentada $[A \mid b]$ con tres operaciones: **intercambiar** filas, **multiplicar** una fila por un escalar no nulo y **sumar** un múltiplo de una fila a otra. Ninguna cambia el conjunto de soluciones.
+Trabajamos sobre la matriz aumentada $[A \mid b]$ con tres operaciones: **intercambiar** filas, **multiplicar** una fila por un escalar no nulo y **sumar** un múltiplo de una fila a otra. Ninguna cambia el conjunto de soluciones.
 
-Por cada columna: elige un **pivote** (una fila con valor no nulo), normalízala y elimina esa columna del resto. Si en una columna no hay pivote, la incógnita es **libre**.
+Por cada columna, elegimos un **pivote** (una fila con valor no nulo), la normalizamos y eliminamos esa columna del resto. Si en una columna no hay pivote, la incógnita es **libre**.
 
 - **Rango**: número de pivotes.
 - **Incompatible**: una fila queda $0 = c$ con $c \ne 0$.
 - **Infinitas soluciones**: compatible y rango $<$ número de incógnitas; las libres pueden valer cualquier cosa. Módulo $p$, hay $p^{\text{libres}}$ soluciones.
 - **Determinante**: producto de los pivotes, con cambio de signo por cada intercambio de filas; $0$ si falta un pivote.
 
-**Reales.** Con `double`, elige como pivote la fila de **mayor valor absoluto** de la columna (pivote parcial): evita dividir por números casi nulos y reduce el error. Un valor "cero" se compara con una tolerancia (`1e-9`).
+**Reales.** Con `double`, elegimos como pivote la fila de **mayor valor absoluto** de la columna (pivote parcial): así evitamos dividir por números casi nulos y reducimos el error. Un valor "cero" lo comparamos con una tolerancia (`1e-9`).
 
-**Módulo un primo $p$.** No hay errores de redondeo: "distinto de cero" es exacto, y la división es multiplicar por el inverso (Fermat). Sirve para contar y para **determinantes enteros módulo $p$** (con el que se cuentan, por ejemplo, árboles de expansión: ver [Kirchhoff](../nivel-3/kirchhoff.md)).
+**Módulo un primo $p$.** No hay errores de redondeo: "distinto de cero" es exacto, y la división es multiplicar por el inverso (Fermat). Nos sirve para contar y para **determinantes enteros módulo $p$** (con los que contamos, por ejemplo, árboles de expansión: ver [Kirchhoff](../nivel-3/kirchhoff.md)).
 
 !!! note "Sistemas con XOR"
     Los sistemas sobre $\mathbb{F}_2$ (cada ecuación es un XOR) se resuelven igual con `bitset`: la operación "sumar filas" es un XOR de bits, y cuesta $O(n^3 / 64)$.
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un sistema de $n$ ecuaciones con $m$ incógnitas módulo $998\,244\,353$, imprimir el rango, el determinante (si es cuadrado) y una solución; o `INCOMPATIBLE`. Además, una versión con reales.
+**Problema.** Dado un sistema de $n$ ecuaciones con $m$ incógnitas módulo $998\,244\,353$, imprima el rango, el determinante (si es cuadrado) y una solución; o `INCOMPATIBLE`. Además, una versión con reales.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -138,7 +138,7 @@ La versión modular deja las variables libres en $0$. La de reales usa pivote pa
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -156,14 +156,14 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Xum](https://codeforces.com/problemset/problem/1427/E) | Codeforces 1427E | 2500 | máscaras de bits, constructivo, matemática, matrices, teoría de números <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 Pocos problemas fáciles usan eliminación gaussiana de forma directa; las primeras filas practican álgebra con tablas.
 
 ## Errores comunes
 
-- **Elegir el primer valor distinto de cero en reales**: da resultados muy imprecisos; usa el mayor valor absoluto.
+- **Elegir el primer valor distinto de cero en reales**: da resultados muy imprecisos; mejor usemos el mayor valor absoluto.
 - **Usar `==` para comparar un `double` con cero.**
 - **No normalizar los restos negativos** en el caso modular.
 - **Confundir "incompatible" con "múltiples soluciones"**: la primera exige una fila $0 = c$ con $c \ne 0$; la segunda, rango menor que el número de incógnitas.
-- **Determinante de una matriz grande con reales**: se desborda o pierde precisión; usa el caso modular si la respuesta es un entero módulo $p$.
+- **Determinante de una matriz grande con reales**: se desborda o pierde precisión; usemos el caso modular si la respuesta es un entero módulo $p$.

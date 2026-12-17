@@ -9,7 +9,7 @@ silabo: "PF5"
 # Formatos de la IOI: subtareas, interactivos y más
 
 !!! abstract "En una frase"
-    La IOI no solo pide resolver un problema: cambia el **formato** de varias maneras, y conocerlas de antemano evita perder puntos por detalles técnicos.
+    La IOI no solo pide resolver un problema: cambia el **formato** de varias maneras, y conocerlas de antemano nos evita perder puntos por detalles técnicos.
 
 ## Qué cubre
 
@@ -21,20 +21,20 @@ silabo: "PF5"
 
 ## Subtareas y puntaje parcial
 
-Cada problema se divide en **subtareas**: casos con límites más chicos o con condiciones especiales (por ejemplo, "el grafo es un árbol" o "$n \le 20$"). Se obtiene el puntaje de la subtarea solo si **todos** sus casos pasan.
+Cada problema se divide en **subtareas**: casos con límites más chicos o con condiciones especiales (por ejemplo, "el grafo es un árbol" o "$n \le 20$"). Obtenemos el puntaje de la subtarea solo si **todos** sus casos pasan.
 
 Estrategia:
 
-1. Lee todas las subtareas antes de pensar.
-2. Escribe primero la fuerza bruta (suele dar la primera subtarea).
-3. Para cada subtarea siguiente, pregúntate qué restricción extra te permite una solución más rápida.
-4. Mantén las soluciones parciales funcionando; la versión final debe incluir lo que ya pasaba.
+1. Leamos todas las subtareas antes de pensar.
+2. Escribamos primero la fuerza bruta (suele dar la primera subtarea).
+3. Para cada subtarea siguiente, preguntémonos qué restricción extra nos permite una solución más rápida.
+4. Mantengamos las soluciones parciales funcionando; la versión final debe incluir lo que ya pasaba.
 
 ## Problemas interactivos
 
-Tu programa **conversa** con el juez: tú haces una pregunta, el juez responde, y así hasta que adivinas. La regla de oro: después de cada pregunta, **vacía la salida** (`endl` o `cout.flush()`); si no, el juez nunca la recibe y el programa se cuelga.
+Nuestro programa **conversa** con el juez: hacemos una pregunta, el juez responde, y así hasta que adivinamos. La regla de oro es que, después de cada pregunta, **vaciemos la salida** (`endl` o `cout.flush()`); si no, el juez nunca la recibe y el programa se cuelga.
 
-Ejemplo: el juez piensa un número $s$ entre 1 y $n$. Puedes preguntar `? x`; responde `SI` si $s \le x$ y `NO` en caso contrario. Cuando lo sepas, imprime `! s`. Es una búsqueda binaria con a lo sumo $\log_2 n$ preguntas.
+Ejemplo: el juez piensa un número $s$ entre 1 y $n$. Podemos preguntar `? x`, y el juez responde `SI` si $s \le x$ y `NO` en caso contrario. Cuando lo sepamos, imprimimos `! s`. Es una búsqueda binaria con a lo sumo $\log_2 n$ preguntas.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -71,18 +71,18 @@ int main() {
 }
 ```
 
-Compílalo con `-DLOCAL` para probar el algoritmo sin juez, e imprimirá `! 731`.
+Si lo compilamos con `-DLOCAL`, probamos el algoritmo sin juez e imprime `! 731`.
 
 !!! warning "En un problema interactivo"
-    No imprimas nada que no sea parte del protocolo (mensajes de depuración van a `cerr`, no a `cout`), y no leas más de lo que el juez enviará.
+    No imprimamos nada que no sea parte del protocolo (los mensajes de depuración van a `cerr`, no a `cout`), y no leamos más de lo que el juez enviará.
 
 ## Problemas de solo salida (*output-only*)
 
-Te dan los archivos de entrada y tú envías **los archivos de salida**, sin código. Puedes usar cualquier método para obtenerlos: programas locales, heurísticas, cálculo a mano. Suele haber puntaje según qué tan buena sea la respuesta. Ahí importa tanto escribir pequeños programas auxiliares como razonar.
+Nos dan los archivos de entrada y enviamos **los archivos de salida**, sin código. Podemos usar cualquier método para obtenerlos: programas locales, heurísticas, cálculo a mano. Suele haber puntaje según qué tan buena sea la respuesta, y ahí importa tanto escribir pequeños programas auxiliares como razonar.
 
 ## Problemas de comunicación
 
-Hay **dos programas** que cooperan con un canal limitado (por ejemplo, el primero ve los datos y envía pocos bits al segundo, que debe reconstruir algo). Son los más difíciles de entender al principio: lee el enunciado dos veces y dibuja el protocolo.
+Hay **dos programas** que cooperan con un canal limitado (por ejemplo, el primero ve los datos y envía pocos bits al segundo, que debe reconstruir algo). Son los más difíciles de entender al principio, así que leamos el enunciado dos veces y dibujemos el protocolo.
 
 ## Cómo practicarlos
 

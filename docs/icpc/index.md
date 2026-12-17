@@ -4,15 +4,15 @@ Para universitarios que quieren competir en equipo, desde el regional latinoamer
 
 ## Cómo se diferencia del IOI
 
-| ICPC | Qué significa para tu entrenamiento |
+| ICPC | Qué significa para nuestro entrenamiento |
 |---|---|
-| **Equipo de 3, una computadora** | Entrenas coordinación, no solo habilidad individual |
+| **Equipo de 3, una computadora** | Entrenamos coordinación, no solo habilidad individual |
 | **Sin puntaje parcial** | Un problema está bien o mal. Importa cuántos resuelves y cuánto tardas |
 | **10 a 15 problemas en 5 horas** | La velocidad y la lectura rápida pesan mucho |
-| **Penalidad por envíos incorrectos** | Prueba bien antes de enviar |
-| **Notebook de equipo** | Llevas código impreso de referencia (ver [Notebook](notebook.md)) |
+| **Penalidad por envíos incorrectos** | Probemos bien antes de enviar |
+| **Notebook de equipo** | Llevamos código impreso de referencia (ver [Notebook](notebook.md)) |
 
-Los temas de base coinciden en parte con los del IOI: en esos casos la página del ICPC muestra **el mismo texto** (hay una sola fuente por tema). Mira también el [catálogo de temas](../temas.md). Si todavía no programas en C++, empieza por [Setup](../empezar/setup.md).
+Los temas de base coinciden en parte con los del IOI: en esos casos la página del ICPC muestra **el mismo texto** (hay una sola fuente por tema). Podemos ver también el [catálogo de temas](../temas.md). Y si todavía no programamos en C++, empecemos por [Setup](../empezar/setup.md).
 
 ## Quién puede formar un equipo { #quien-puede }
 
@@ -52,11 +52,11 @@ Estos datos cambian por temporada: confirma siempre en las reglas vigentes y en 
 | Después del regional | Revisar todos los problemas; planear el siguiente ciclo |
 
 !!! warning "Fechas de inscripción"
-    Las fechas cambian cada año. Mira [ICPC desde Perú](../peru/icpc-peru.md) y confirma en la fuente oficial.
+    Las fechas cambian cada año. Veamos [ICPC desde Perú](../peru/icpc-peru.md) y confirmemos en la fuente oficial.
 
 ## Cómo conseguir equipo si no tienes
 
 - Recuerda que **el equipo oficial sale de tu universidad**: los tres deben estar matriculados en ella.
 - Pregunta en tu universidad por clubes, grupos de estudio o docentes que entrenen equipos. Un docente puede ser tu entrenador.
 - Las redes y grupos de la comunidad peruana de programación competitiva sirven para **entrenar** con gente de otras universidades, pero no para formar el equipo oficial.
-- Empieza con una persona más: se entrena igual de dos.
+- Empecemos con una persona más: se entrena igual de dos.

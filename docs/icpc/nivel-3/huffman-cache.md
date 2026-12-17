@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Código de Huffman y caché óptimo
 
 !!! abstract "En una frase"
-    Dos voraces clásicos con prueba por intercambio: **Huffman** construye el código de prefijos de menor costo juntando siempre los dos símbolos menos frecuentes, y **Bélády** (caché óptimo) expulsa siempre la página cuyo próximo uso está más lejos.
+    Dos voraces clásicos con prueba por intercambio: con **Huffman** construimos el código de prefijos de menor costo juntando siempre los dos símbolos menos frecuentes, y con **Bélády** (caché óptimo) expulsamos siempre la página cuyo próximo uso está más lejos.
 
 ## Qué cubre
 
@@ -19,9 +19,9 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-**Huffman.** Para comprimir un texto, se asigna a cada símbolo una cadena de bits. Si ningún código es prefijo de otro (**código de prefijos**), el mensaje se decodifica sin ambigüedad. Los símbolos frecuentes deberían tener códigos **cortos**.
+**Huffman.** Para comprimir un texto, asignamos a cada símbolo una cadena de bits. Si ningún código es prefijo de otro (**código de prefijos**), el mensaje se decodifica sin ambigüedad. Y lo ideal es que los símbolos frecuentes tengan códigos **cortos**.
 
-**Caché.** Tienes un caché de $k$ páginas y una secuencia **conocida** de peticiones. Cada vez que pides una página que no está, hay un *fallo* y debes cargar la página (y sacar otra si está lleno). ¿Cómo minimizar los fallos?
+**Caché.** Tenemos un caché de $k$ páginas y una secuencia **conocida** de peticiones. Cada vez que pedimos una página que no está, hay un *fallo* y debemos cargarla (y sacar otra si está lleno). ¿Cómo minimizamos los fallos?
 
 ## Concepto
 
@@ -29,25 +29,25 @@ silabo: "Fuera del sílabo"
 
 Un código de prefijos es un árbol binario donde los símbolos son hojas y el código es el camino desde la raíz. El costo total es $\sum f_i \cdot \text{profundidad}_i$.
 
-**Algoritmo.** Mientras haya más de un nodo: saca los **dos de menor frecuencia**, únelos en un nodo nuevo con la suma, y vuelve a insertarlo. Cada unión suma $f_a + f_b$ al costo, porque todos los símbolos que cuelgan de ese nodo ganan un bit. El costo total es la suma de todas las uniones. Con una cola de prioridad es $O(n \log n)$.
+**Algoritmo.** Mientras haya más de un nodo: sacamos los **dos de menor frecuencia**, los unimos en un nodo nuevo con la suma, y lo volvemos a insertar. Cada unión suma $f_a + f_b$ al costo, porque todos los símbolos que cuelgan de ese nodo ganan un bit. El costo total es la suma de todas las uniones. Con una cola de prioridad es $O(n \log n)$.
 
-**Por qué funciona.** En un árbol óptimo, los dos símbolos menos frecuentes se pueden poner como **hermanos en el nivel más profundo** (intercambiando con quien esté ahí no empeora el costo). Entonces se pueden fusionar y el problema queda con un símbolo menos.
+**Por qué funciona.** En un árbol óptimo, podemos poner los dos símbolos menos frecuentes como **hermanos en el nivel más profundo** (intercambiando con quien esté ahí no empeora el costo). Entonces los fusionamos y el problema queda con un símbolo menos.
 
 Este mismo esquema resuelve "unir $n$ cuerdas con costo la suma de sus largos" y "unir archivos ordenados": son Huffman sin código.
 
 ### Optimal Caching (Bélády)
 
-**Regla.** En un fallo con el caché lleno, expulsa la página que **tardará más en volver a pedirse** (o que nunca se pedirá). 
+**Regla.** En un fallo con el caché lleno, expulsamos la página que **tardará más en volver a pedirse** (o que nunca se pedirá). 
 
-**Por qué funciona (intercambio).** Toma cualquier estrategia óptima que, en un fallo, expulsa una página $q$ distinta de la que Bélády expulsaría ($p$, con uso más lejano). Cámbiala para que expulse $p$: hasta la siguiente petición de $q$ ambos cachés difieren solo en una página; como $p$ se pide **después** que $q$, la estrategia nueva no tiene más fallos.
+**Por qué funciona (intercambio).** Tomemos cualquier estrategia óptima que, en un fallo, expulsa una página $q$ distinta de la que Bélády expulsaría ($p$, con uso más lejano). Si la cambiamos para que expulse $p$, hasta la siguiente petición de $q$ ambos cachés difieren solo en una página; y como $p$ se pide **después** que $q$, la estrategia nueva no tiene más fallos.
 
-Se implementa precalculando para cada petición cuándo se vuelve a pedir esa página, y manteniendo un `set` ordenado por próximo uso.
+Lo implementamos precalculando para cada petición cuándo se vuelve a pedir esa página, y manteniendo un `set` ordenado por próximo uso.
 
 ## Ejemplo resuelto
 
 ### Huffman
 
-**Problema.** Dadas las frecuencias de $n$ símbolos, imprimir el costo del código óptimo y un código por símbolo.
+**Problema.** Dadas las frecuencias de $n$ símbolos, imprima el costo del código óptimo y un código por símbolo.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -94,7 +94,7 @@ Comprobé el costo contra la fuerza bruta (probar todas las formas de fusionar) 
 
 ### Caché óptimo
 
-**Problema.** Con un caché de capacidad $k$ y una secuencia de $n$ peticiones, imprimir el mínimo de fallos.
+**Problema.** Con un caché de capacidad $k$ y una secuencia de $n$ peticiones, imprima el mínimo de fallos.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -141,7 +141,7 @@ Verifiqué el programa contra una búsqueda exhaustiva de todas las políticas d
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -159,11 +159,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Frequency Problem (Easy Version)](https://codeforces.com/problemset/problem/1446/D1) | Codeforces 1446D1 | 2600 | estructuras de datos, voraz <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Usar Huffman para un solo símbolo**: el árbol queda sin aristas; asigna el código `0` a mano.
+- **Usar Huffman para un solo símbolo**: el árbol queda sin aristas; asignemos el código `0` a mano.
 - **Confundir con una política online** (LRU, FIFO): Bélády **necesita conocer el futuro**; solo es óptima cuando la secuencia está dada.
 - **Elegir al expulsar la página usada hace menos** en lugar de la que se usa más tarde: eso es LRU, que no es óptima.
 - **No actualizar el próximo uso en un acierto**: la página sigue en el caché con su siguiente distancia.

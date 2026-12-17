@@ -9,7 +9,7 @@ silabo: "AL3a"
 # Árbol de expansión mínima (MST)
 
 !!! abstract "En una frase"
-    Conectar todos los nodos de un grafo con el menor costo total posible, usando exactamente $n - 1$ aristas.
+    Conectamos todos los nodos de un grafo con el menor costo total posible, usando exactamente $n - 1$ aristas.
 
 ## Qué cubre
 
@@ -19,21 +19,21 @@ silabo: "AL3a"
 
 ## Intuición
 
-Quieres tender cables entre $n$ casas gastando lo mínimo, de modo que todas queden conectadas (directa o indirectamente). Sobran las aristas que cierran ciclos, y conviene empezar por las más baratas.
+Pensemos que queremos tender cables entre $n$ casas gastando lo mínimo, de modo que todas queden conectadas (directa o indirectamente). Notemos que sobran las aristas que cierran ciclos, y que conviene empezar por las más baratas.
 
 ## Concepto
 
 **Kruskal** es voraz:
 
-1. Ordena las aristas por peso, de menor a mayor.
-2. Recórrelas. Si la arista une dos grupos distintos (lo compruebas con un [DSU](dsu.md)), la tomas y unes los grupos. Si no, la descartas (cerraría un ciclo).
-3. Al final, si tomaste $n - 1$ aristas, el grafo es conexo y tienes el MST. Si no, **no se puede conectar**.
+1. Ordenamos las aristas por peso, de menor a mayor.
+2. Las recorremos. Si la arista une dos grupos distintos (lo comprobamos con un [DSU](dsu.md)), la tomamos y unimos los grupos. Si no, la descartamos (cerraría un ciclo).
+3. Al final, si tomamos $n - 1$ aristas, el grafo es conexo y tenemos el MST. Si no, **no se puede conectar**.
 
 Complejidad: $O(m \log m)$, dominado por el ordenamiento.
 
 ## Ejemplo resuelto
 
-**Problema.** Hay $n$ ciudades y $m$ posibles caminos con su costo. Imprimir el costo mínimo para conectar todas las ciudades, o `IMPOSSIBLE`.
+**Problema.** Hay $n$ ciudades y $m$ posibles caminos con su costo. Imprima el costo mínimo para conectar todas las ciudades, o `IMPOSSIBLE`.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -83,7 +83,7 @@ int main() {
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -104,4 +104,4 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 - Olvidar la comprobación final de $n - 1$ aristas cuando el grafo puede no ser conexo.
 - Usar `int` para el costo total (puede pasar de $2 \times 10^9$).
-- Ordenar por el nodo en lugar de por el peso: pon el peso primero en la tupla.
+- Ordenar por el nodo en lugar de por el peso: pongamos el peso primero en la tupla.

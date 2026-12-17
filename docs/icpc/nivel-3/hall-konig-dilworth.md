@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Hall, König y Dilworth
 
 !!! abstract "En una frase"
-    Tres teoremas conectan el emparejamiento máximo con **otras cantidades**: **Hall** dice cuándo se puede emparejar un lado completo, **König** iguala el emparejamiento máximo con la cobertura mínima de vértices (y da el conjunto independiente máximo), y **Dilworth** iguala la anticadena máxima de un orden parcial con el mínimo de cadenas que lo cubren.
+    Tres teoremas conectan el emparejamiento máximo con **otras cantidades**: **Hall** nos dice cuándo se puede emparejar un lado completo, **König** iguala el emparejamiento máximo con la cobertura mínima de vértices (y nos da el conjunto independiente máximo), y **Dilworth** iguala la anticadena máxima de un orden parcial con el mínimo de cadenas que lo cubren.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Muchos problemas de "elige el mayor conjunto sin conflictos" o "cubre todo con la menor cantidad de piezas" son **el mismo problema visto de dos formas**. Los teoremas dicen que los dos valores coinciden, así que calculas uno con emparejamiento y obtienes el otro.
+Muchos problemas de "elegir el mayor conjunto sin conflictos" o "cubrir todo con la menor cantidad de piezas" son **el mismo problema visto de dos formas**. Los teoremas nos dicen que los dos valores coinciden, así que calculamos uno con emparejamiento y obtenemos el otro.
 
 ## Concepto
 
@@ -40,7 +40,7 @@ En un grafo bipartito:
 
 **Construcción de la cobertura** a partir de un emparejamiento máximo:
 
-1. Parte de los vértices **libres** de $L$ y recorre caminos **alternantes** (arista fuera del emparejamiento de $L$ a $R$; arista del emparejamiento de $R$ a $L$). Sea $Z$ el conjunto alcanzado.
+1. Partimos de los vértices **libres** de $L$ y recorremos caminos **alternantes** (arista fuera del emparejamiento de $L$ a $R$; arista del emparejamiento de $R$ a $L$). Sea $Z$ el conjunto alcanzado.
 2. La cobertura mínima es $(L \setminus Z) \cup (R \cap Z)$. El independiente máximo es su complemento.
 
 ### Dilworth
@@ -51,18 +51,18 @@ En un orden parcial de $n$ elementos:
 - **Cadena** = conjunto totalmente ordenado.
 - **Dilworth**: tamaño de la **anticadena máxima** $=$ **mínimo de cadenas** que cubren todos los elementos.
 
-Reducción: construye el grafo bipartito con una arista $i \to j$ por cada relación $i < j$ (**cerradura transitiva**). Entonces
+Reducción: construimos el grafo bipartito con una arista $i \to j$ por cada relación $i < j$ (**cerradura transitiva**). Entonces
 
 $$\text{cadenas mínimas} = n - \text{emparejamiento máximo}.$$
 
-Con la cobertura mínima de König, la anticadena máxima se obtiene como los elementos cuyas **dos copias** (la izquierda y la derecha) quedan fuera de la cobertura.
+Con la cobertura mínima de König, la anticadena máxima la obtenemos como los elementos cuyas **dos copias** (la izquierda y la derecha) quedan fuera de la cobertura.
 
 !!! note "Variantes"
-    Si las cadenas deben ser caminos **disjuntos en vértices** de un DAG (sin cerradura transitiva), la respuesta es $n - $ emparejamiento. Si pueden **compartir** vértices, usa la cerradura transitiva.
+    Si las cadenas deben ser caminos **disjuntos en vértices** de un DAG (sin cerradura transitiva), la respuesta es $n - $ emparejamiento. Si pueden **compartir** vértices, usamos la cerradura transitiva.
 
 ## Ejemplo resuelto
 
-**Problema.** Un orden parcial de $n$ elementos dado por relaciones $a < b$. Imprimir el mínimo de cadenas que lo cubren (igual al tamaño de la anticadena máxima) y una anticadena máxima.
+**Problema.** Un orden parcial de $n$ elementos dado por relaciones $a < b$. Imprima el mínimo de cadenas que lo cubren (igual al tamaño de la anticadena máxima) y una anticadena máxima.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -142,7 +142,7 @@ Comprobé el programa contra una enumeración de todas las anticadenas en 400 ó
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -160,7 +160,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Best Subsequence](https://codeforces.com/problemset/problem/2026/E) | Codeforces 2026E | 2500 | máscaras de bits, DFS, flujos, emparejamientos, grafos <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 

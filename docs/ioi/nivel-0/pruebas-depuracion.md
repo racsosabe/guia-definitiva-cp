@@ -9,29 +9,29 @@ silabo: "SE, PF2"
 # Pruebas y depuración
 
 !!! abstract "En una frase"
-    Cuando una solución falla, no la releas esperando ver el error: arma casos pequeños, compárala con una solución lenta pero correcta y deja que la computadora encuentre el contraejemplo.
+    Cuando una solución falla, no la releamos esperando ver el error: armemos casos pequeños, comparémosla con una solución lenta pero correcta y dejemos que la computadora encuentre el contraejemplo.
 
 ## Qué cubre
 
 - Qué mirar antes de depurar y qué casos de borde probar siempre.
-- Imprimir valores sin ensuciar tu envío (`#ifdef LOCAL`).
+- Imprimir valores sin ensuciar nuestro envío (`#ifdef LOCAL`).
 - `assert`, advertencias del compilador y el modo de depuración de la STL.
 - El método del **stress testing**: generador, fuerza bruta y comparación automática.
 - Qué hacer cuando el caso que falla es grande, y qué señal da cada veredicto.
 
 ## Intuición
 
-En la OPI y en la IOI no ves los datos de prueba: el juez solo dice "incorrecto". Si tu solución falla en un caso de 100 000 números, nadie puede seguirlo a mano. Pero casi siempre existe **otro caso, de 3 o 4 números, que falla por la misma razón**, y ese sí se puede rastrear con lápiz y papel.
+En la OPI y en la IOI no vemos los datos de prueba: el juez solo dice "incorrecto". Si nuestra solución falla en un caso de 100 000 números, nadie puede seguirlo a mano. Pero casi siempre existe **otro caso, de 3 o 4 números, que falla por la misma razón**, y ese sí lo podemos rastrear con lápiz y papel.
 
-Buscar ese caso pequeño es un trabajo mecánico, y por eso conviene dejárselo a la computadora: se generan miles de casos pequeños al azar y se comparan las respuestas de tu solución con las de una **fuerza bruta** que es lenta, pero tan simple que casi no puede estar mal.
+Buscar ese caso pequeño es un trabajo mecánico, y por eso conviene dejárselo a la computadora: generamos miles de casos pequeños al azar y comparamos las respuestas de nuestra solución con las de una **fuerza bruta** que es lenta, pero tan simple que casi no puede estar mal.
 
 ## Concepto
 
 ### Antes de tocar el código
 
-1. Relee el enunciado buscando lo que no usaste: los límites de $n$ y de los valores, si hay números negativos o repetidos, si el resultado puede ser vacío.
-2. Prueba **a mano** los ejemplos del enunciado y un caso propio muy pequeño.
-3. Revisa los casos de borde:
+1. Releamos el enunciado buscando lo que no usamos: los límites de $n$ y de los valores, si hay números negativos o repetidos, si el resultado puede ser vacío.
+2. Probemos **a mano** los ejemplos del enunciado y un caso propio muy pequeño.
+3. Revisemos los casos de borde:
 
 | Caso | Qué suele romper |
 |---|---|
@@ -44,7 +44,7 @@ Buscar ese caso pequeño es un trabajo mecánico, y por eso conviene dejárselo 
 
 ### Imprimir sin arruinar el envío
 
-Imprime a `cerr` (no a `cout`) y envuelve esas líneas para que desaparezcan en el juez. Compilas en tu computadora con `-DLOCAL` y el juez, que no lo define, no las ve:
+Imprimimos a `cerr` (no a `cout`) y envolvemos esas líneas para que desaparezcan en el juez. Compilamos en nuestra computadora con `-DLOCAL` y el juez, que no lo define, no las ve:
 
 ```cpp
 #ifdef LOCAL
@@ -54,33 +54,33 @@ Imprime a `cerr` (no a `cout`) y envuelve esas líneas para que desaparezcan en 
 #endif
 ```
 
-Así puedes escribir `dbg(suma);` en tu código y dejarlo ahí. Desde la terminal, agrega `-DLOCAL` al comando `g++`. En CLion, agrega la línea `add_compile_definitions(LOCAL)` al `CMakeLists.txt` del [proyecto de práctica](../../empezar/setup.md) y usa **File → Reload CMake Project**. En los ejemplos de [invariantes](../../empezar/demostraciones.md) y de [problemas interactivos](../nivel-3/formatos-ioi.md) también se usa `LOCAL`.
+Así podemos escribir `dbg(suma);` en nuestro código y dejarlo ahí. Desde la terminal, agregamos `-DLOCAL` al comando `g++`. En CLion, agregamos la línea `add_compile_definitions(LOCAL)` al `CMakeLists.txt` del [proyecto de práctica](../../empezar/setup.md) y usamos **File → Reload CMake Project**. En los ejemplos de [invariantes](../../empezar/demostraciones.md) y de [problemas interactivos](../nivel-3/formatos-ioi.md) también se usa `LOCAL`.
 
 ### Que el programa se queje solo
 
-- **`-Wall -Wextra`:** el compilador avisa de variables sin inicializar, comparaciones entre `int` y `unsigned` y mucho más. **Léelas todas**: es el chequeo más barato que existe.
-- **`assert(condicion);`:** detiene el programa con un mensaje si la condición falsa. Úsalo para escribir tus suposiciones ("aquí `i` está dentro del arreglo").
-- **`-D_GLIBCXX_DEBUG`:** hace que `vector[i]` fuera de rango y otros errores de la STL aborten el programa con un mensaje claro, en vez de leer basura en silencio. Úsalo solo para depurar: vuelve el programa más lento.
+- **`-Wall -Wextra`:** el compilador avisa de variables sin inicializar, comparaciones entre `int` y `unsigned` y mucho más. **Leámoslas todas**: es el chequeo más barato que existe.
+- **`assert(condicion);`:** detiene el programa con un mensaje si la condición falsa. Lo usamos para escribir nuestras suposiciones ("aquí `i` está dentro del arreglo").
+- **`-D_GLIBCXX_DEBUG`:** hace que `vector[i]` fuera de rango y otros errores de la STL aborten el programa con un mensaje claro, en vez de leer basura en silencio. Lo usamos solo para depurar, porque vuelve el programa más lento.
 - **`-fsanitize=address,undefined`:** detecta accesos fuera de memoria, desbordamientos de enteros con signo y más. Funciona en Linux, macOS y WSL.
 
 !!! warning "En Windows con el compilador de CLion"
-    El MinGW que trae CLion **no incluye** los *sanitizers* (el enlazador responde `cannot find -lasan`). `-D_GLIBCXX_DEBUG` sí funciona. Si usas PowerShell, escribe la opción entre comillas, porque la coma separa argumentos: `g++ "-fsanitize=address,undefined" ...`.
+    El MinGW que trae CLion **no incluye** los *sanitizers* (el enlazador responde `cannot find -lasan`). `-D_GLIBCXX_DEBUG` sí funciona. Si usamos PowerShell, escribamos la opción entre comillas, porque la coma separa argumentos: `g++ "-fsanitize=address,undefined" ...`.
 
 ## El stress testing, paso a paso
 
-Se necesitan tres programas:
+Necesitamos tres programas:
 
-1. **`sol.cpp`**: tu solución, la que falla.
+1. **`sol.cpp`**: nuestra solución, la que falla.
 2. **`brute.cpp`**: una solución lenta y obviamente correcta (probar todo).
 3. **`gen.cpp`**: un generador de casos pequeños al azar, que recibe la semilla como argumento.
 
-Después, un *script* que repite: generar, ejecutar las dos soluciones y comparar. Al primer desacuerdo se detiene y deja el caso en `in.txt`.
+Después, un *script* que repite lo siguiente: generar, ejecutar las dos soluciones y comparar. Al primer desacuerdo se detiene y deja el caso en `in.txt`.
 
 ### Ejemplo resuelto
 
-**Problema.** Dado un arreglo de $n$ enteros, imprimir la mayor suma de un tramo **no vacío** de elementos consecutivos.
+**Problema.** Dado un arreglo de $n$ enteros, imprima la mayor suma de un tramo **no vacío** de elementos consecutivos.
 
-Tu solución (la de Kadane) pasa los ejemplos del enunciado, pero el juez dice "respuesta incorrecta":
+Nuestra solución (la de Kadane) pasa los ejemplos del enunciado, pero el juez dice "respuesta incorrecta":
 
 ```cpp
 #include <bits/stdc++.h>
@@ -175,7 +175,7 @@ El *script* se detiene con la semilla 10. En `in.txt` queda:
 -4 -3 -3 -1 -2 -1
 ```
 
-Tu solución imprime `0` y la fuerza bruta imprime `-1`. Ya no hay misterio: si **todos** son negativos, la mejor suma es la del elemento menos malo, pero la solución inicializó `mejor = 0`, que equivale a admitir el tramo vacío. La corrección es empezar con el primer elemento:
+Nuestra solución imprime `0` y la fuerza bruta imprime `-1`. Ya no hay misterio: si **todos** son negativos, la mejor suma es la del elemento menos malo, pero la solución inicializó `mejor = 0`, que equivale a admitir el tramo vacío. La corrección es empezar con el primer elemento:
 
 ```cpp
 #include <bits/stdc++.h>
@@ -197,10 +197,10 @@ int main() {
 }
 ```
 
-Vuelve a correr el *script*: ahora termina las 500 vueltas sin diferencias.
+Volvamos a correr el *script*: ahora termina las 500 vueltas sin diferencias.
 
-!!! tip "Si el caso es grande, achícalo"
-    A veces el primer caso que falla tiene 6 elementos y otras veces no lo puedes reducir. Aun así, puedes **recortarlo a mano**: borra la mitad del caso y comprueba si sigue fallando; repite hasta que no puedas borrar nada más.
+!!! tip "Si el caso es grande, achiquémoslo"
+    A veces el primer caso que falla tiene 6 elementos y otras veces no lo podemos reducir. Aun así, podemos **recortarlo a mano**: borramos la mitad del caso y comprobamos si sigue fallando, y repetimos hasta que no podamos borrar nada más.
 
 ## ¿Qué indica cada veredicto?
 
@@ -208,13 +208,13 @@ Vuelve a correr el *script*: ahora termina las 500 vueltas sin diferencias.
 |---|---|
 | Respuesta incorrecta (WA) solo en casos grandes | Desbordamiento de `int`, o un caso de borde que el caso pequeño no tenía |
 | Respuesta incorrecta con varios casos por archivo | Una variable global que no se reinicia entre casos |
-| Distintas respuestas en dos ejecuciones iguales | Una variable sin inicializar (revisa las advertencias de `-Wall`) |
+| Distintas respuestas en dos ejecuciones iguales | Una variable sin inicializar (revisemos las advertencias de `-Wall`) |
 | Error de ejecución (RE) | Índice fuera de rango, división entre cero, recursión demasiado profunda |
 | Tiempo excedido (TLE) | La complejidad: compárala con los límites (ver [análisis de complejidad](../../empezar/analisis-complejidad.md#8-estimar-con-las-restricciones)) |
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -236,6 +236,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 - Cambiar el código al azar "a ver si funciona" en vez de buscar un caso que falle.
 - Probar solo con los ejemplos del enunciado: casi siempre pasan.
-- Una fuerza bruta que **comparte el mismo error** que la solución: escríbela sin mirar tu solución, de la forma más ingenua posible.
-- Un generador que solo produce casos grandes o muy parecidos entre sí: usa rangos pequeños para que aparezcan repeticiones y bordes.
-- Dejar los `cerr` activos en el envío: usa `#ifdef LOCAL`.
+- Una fuerza bruta que **comparte el mismo error** que la solución: escribámosla sin mirar nuestra solución, de la forma más ingenua posible.
+- Un generador que solo produce casos grandes o muy parecidos entre sí: usemos rangos pequeños para que aparezcan repeticiones y bordes.
+- Dejar los `cerr` activos en el envío: mejor usemos `#ifdef LOCAL`.

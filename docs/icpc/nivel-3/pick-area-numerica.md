@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Teorema de Pick y área numérica
 
 !!! abstract "En una frase"
-    El **teorema de Pick** relaciona el área de un polígono de vértices enteros con sus puntos enteros interiores y de frontera; y cuando el área no tiene fórmula cerrada, la **integración numérica** (regla de Simpson adaptativa) la aproxima con la precisión que se pida.
+    El **teorema de Pick** relaciona el área de un polígono de vértices enteros con sus puntos enteros interiores y de frontera; y cuando el área no tiene fórmula cerrada, la **integración numérica** (regla de Simpson adaptativa) la aproxima con la precisión que pidamos.
 
 ## Qué cubre
 
@@ -19,8 +19,8 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-- **Pick**: contar puntos enteros dentro de un polígono parece requerir recorrer una grilla. Pick lo reduce a **dos números fáciles**: el área (producto cruzado) y los puntos de la frontera (MCD por arista).
-- **Área numérica**: si el área es la integral de una función $f(x)$ ("cuánta longitud vertical ocupa la figura en $x$"), y $f$ se puede **evaluar** aunque no integrar, basta una regla numérica.
+- **Pick**: contar puntos enteros dentro de un polígono parece requerir recorrer una grilla, pero Pick lo reduce a **dos números fáciles**: el área (producto cruzado) y los puntos de la frontera (MCD por arista).
+- **Área numérica**: si el área es la integral de una función $f(x)$ ("cuánta longitud vertical ocupa la figura en $x$"), y $f$ se puede **evaluar** aunque no integrar, nos basta una regla numérica.
 
 ## Concepto
 
@@ -30,7 +30,7 @@ Para un polígono simple con vértices enteros:
 
 $$A = I + \frac{B}{2} - 1 \quad\Longrightarrow\quad I = \frac{2A - B + 2}{2}$$
 
-- $2A$ se calcula como la suma $\sum (x_i y_{i+1} - x_{i+1} y_i)$ en valor absoluto, entero.
+- $2A$ lo calculamos como la suma $\sum (x_i y_{i+1} - x_{i+1} y_i)$ en valor absoluto, entero.
 - $B = \sum \gcd(|\Delta x|, |\Delta y|)$ sobre las aristas: una arista aporta tantos puntos enteros (sin contar el inicial) como ese MCD.
 
 ### Regla de Simpson
@@ -42,17 +42,17 @@ $$\int_a^b f \approx \frac{b - a}{6}\,\bigl(f(a) + 4 f(m) + f(b)\bigr)$$
 La versión **adaptativa** parte el intervalo en dos, compara la suma de las dos mitades con el cálculo del intervalo entero, y solo sigue dividiendo donde la diferencia es grande. Una extrapolación de Richardson mejora la precisión.
 
 !!! warning "Funciones no suaves"
-    Simpson supone una $f$ suave. Si hay esquinas (donde cambia qué figuras se solapan), parte primero el rango en tramos, o agrega los puntos de quiebre como límites de integración.
+    Simpson supone una $f$ suave. Si hay esquinas (donde cambia qué figuras se solapan), partamos primero el rango en tramos, o agreguemos los puntos de quiebre como límites de integración.
 
 ### Unión de figuras
 
-El área de la unión de círculos, elipses o polígonos se puede escribir como $\int L(x)\,dx$, donde $L(x)$ es la longitud **de la unión de los intervalos verticales** que las figuras ocupan en $x$. $L$ se evalúa en $O(n \log n)$ ordenando los intervalos.
+El área de la unión de círculos, elipses o polígonos se puede escribir como $\int L(x)\,dx$, donde $L(x)$ es la longitud **de la unión de los intervalos verticales** que las figuras ocupan en $x$. $L$ la evaluamos en $O(n \log n)$ ordenando los intervalos.
 
 ## Ejemplo resuelto
 
 ### Pick
 
-**Problema.** Dado un polígono simple de vértices enteros, imprimir $2A$, los puntos de la frontera y los puntos enteros del interior.
+**Problema.** Dado un polígono simple de vértices enteros, imprima $2A$, los puntos de la frontera y los puntos enteros del interior.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -83,7 +83,7 @@ Comprobé el programa contra un conteo directo en una grilla (con un criterio de
 
 ### Simpson
 
-**Problema.** Imprimir el área del semicírculo unitario (que debe dar $\pi/2$) y el área de la unión de $n$ círculos dados.
+**Problema.** Imprima el área del semicírculo unitario (que debe dar $\pi/2$) y el área de la unión de $n$ círculos dados.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -146,7 +146,7 @@ El área del semicírculo sale como $1{,}57079633$, y la unión de círculos coi
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -164,12 +164,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Kuroni and the Punishment](https://codeforces.com/problemset/problem/1305/F) | Codeforces 1305F | 2500 | matemática, teoría de números, probabilidades <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Pick con polígonos no simples o con huecos**: la fórmula solo vale para polígonos simples sin huecos.
 - **Olvidar el valor absoluto del área con signo**.
-- **Usar `abs` sobre `long long` con la versión de enteros**: usa `llabs`.
-- **Simpson con una tolerancia demasiado pequeña** o profundidad ilimitada: el tiempo explota; fija un máximo de profundidad.
+- **Usar `abs` sobre `long long` con la versión de enteros**: usemos `llabs`.
+- **Simpson con una tolerancia demasiado pequeña** o profundidad ilimitada: el tiempo explota; fijemos un máximo de profundidad.
 - **Integrar sobre un rango con puntos de quiebre sin partirlo**: el error no converge.

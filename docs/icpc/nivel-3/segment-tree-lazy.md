@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # *Segment tree* con propagación perezosa
 
 !!! abstract "En una frase"
-    Para actualizar **rangos completos** (sumar a todos, asignar un valor) en $O(\log n)$, cada nodo guarda una **marca pendiente** que se aplica a sus hijos solo cuando hace falta bajar.
+    Para actualizar **rangos completos** (sumar a todos, asignar un valor) en $O(\log n)$, cada nodo guarda una **marca pendiente** que aplicamos a sus hijos solo cuando hace falta bajar.
 
 ## Qué cubre
 
@@ -19,15 +19,15 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Un [*segment tree*](../nivel-2/segment-tree.md) normal actualiza **un** punto. Si te piden "suma 5 a todos los elementos de $[l, r]$", actualizar uno por uno cuesta $O(n)$. La idea: si un nodo queda **completamente cubierto** por el rango, no hace falta visitar a sus hijos. Basta anotar "a todo este nodo le deben sumar 5" y seguir.
+Un [*segment tree*](../nivel-2/segment-tree.md) normal actualiza **un** punto. Si nos piden "suma 5 a todos los elementos de $[l, r]$", actualizar uno por uno cuesta $O(n)$. Pero, ¿y si un nodo queda **completamente cubierto** por el rango? Entonces no hace falta visitar a sus hijos: nos basta anotar "a todo este nodo le deben sumar 5" y seguir.
 
 ## Concepto
 
 Cada nodo guarda el **valor ya correcto** de su rango (suma, mínimo) y una marca `pendiente`: "esto aún no lo han recibido mis hijos". Reglas:
 
-1. **Aplicar** una operación a un nodo: actualiza su valor y acumula la marca. Para "sumar $x$": `suma += x * largo`, `minimo += x`, `pendiente += x`.
-2. **Bajar** (`push`): antes de entrar a los hijos de un nodo, pasa su marca a ambos y límpiala.
-3. **Subir** (`pull`): después de actualizar los hijos, recalcula el nodo.
+1. **Aplicar** una operación a un nodo: actualizamos su valor y acumulamos la marca. Para "sumar $x$": `suma += x * largo`, `minimo += x`, `pendiente += x`.
+2. **Bajar** (`push`): antes de entrar a los hijos de un nodo, pasamos su marca a ambos y la limpiamos.
+3. **Subir** (`pull`): después de actualizar los hijos, recalculamos el nodo.
 
 Todas las operaciones siguen el recorrido habitual: $O(\log n)$.
 
@@ -128,7 +128,7 @@ Probé el programa contra una versión directa en 300 casos aleatorios con rango
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -146,12 +146,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Ciel and Gondolas](https://codeforces.com/problemset/problem/321/E) | Codeforces 321E | 2600 | estructuras de datos, divide y vencerás, DP <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **No bajar la marca antes de entrar a los hijos**: los hijos ven valores obsoletos.
 - **Olvidar multiplicar por el largo** al aplicar una suma al nodo.
 - **Orden de composición en asignación + suma**: una asignación posterior borra una suma pendiente; una suma posterior se aplica sobre la asignación.
-- **Marca "ninguna" mal representada**: con asignaciones, el 0 es un valor válido; usa un indicador aparte.
-- **Memoria**: reserva $4n$ nodos.
+- **Marca "ninguna" mal representada**: con asignaciones, el 0 es un valor válido; mejor usemos un indicador aparte.
+- **Memoria**: reservemos $4n$ nodos.

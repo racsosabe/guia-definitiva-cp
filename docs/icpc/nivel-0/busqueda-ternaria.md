@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Búsqueda ternaria
 
 !!! abstract "En una frase"
-    Para encontrar el máximo (o mínimo) de una función que **sube y luego baja** (unimodal), se comparan dos puntos del intervalo y se descarta un tercio que no puede contener el óptimo.
+    Con la búsqueda ternaria podemos encontrar el máximo (o el mínimo) de una función que **sube y luego baja** (unimodal): comparamos dos puntos del intervalo y descartamos un tercio en el que el óptimo no puede estar.
 
 ## Qué cubre
 
@@ -19,20 +19,20 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-La búsqueda binaria necesita una condición monótona: "falso, falso, ..., verdadero". Pero hay problemas donde la función **sube y luego baja**, como la altura de una pelota lanzada. Ahí el óptimo está en la cima.
+En la búsqueda binaria necesitamos una condición monótona: "falso, falso, ..., verdadero". Pero, ¿qué hacemos cuando la función **sube y luego baja**? Pensemos en la altura de una pelota lanzada hacia arriba: lo que nos interesa es la cima, que es donde está el óptimo.
 
-Si tomas dos puntos $m_1 < m_2$ y comparas $f(m_1)$ con $f(m_2)$, descubres de qué lado **no puede estar** la cima:
+Notemos que con un solo punto no podemos saber de qué lado está la cima. Por eso tomamos dos puntos $m_1 < m_2$ y comparamos $f(m_1)$ con $f(m_2)$, lo que nos dice de qué lado **no puede estar** la cima:
 
-- Si $f(m_1) < f(m_2)$, la cima **no** está a la izquierda de $m_1$ (todavía se estaba subiendo).
-- Si $f(m_1) > f(m_2)$, la cima **no** está a la derecha de $m_2$.
+- Si $f(m_1) < f(m_2)$, todavía se estaba subiendo, por lo que la cima **no** está a la izquierda de $m_1$.
+- Si $f(m_1) > f(m_2)$, ya se estaba bajando, por lo que la cima **no** está a la derecha de $m_2$.
 
-Cada paso descarta un tercio del intervalo, así que bastan $O(\log n)$ pasos, con base $3/2$.
+Con esto concluimos que cada paso descarta un tercio del intervalo, así que bastan $O(\log n)$ pasos, con base $3/2$.
 
 ## Concepto
 
-Condición: $f$ debe ser **estrictamente** creciente hasta el óptimo y estrictamente decreciente después (o convexa, para mínimos). Si hay **mesetas** (valores iguales) antes del óptimo, comparar $f(m_1)$ con $f(m_2)$ puede dar empate sin dar información, y el método falla. En ese caso hace falta otra idea; por ejemplo, la búsqueda binaria sobre la **diferencia** $f(i+1) - f(i)$ si esa diferencia sí es monótona.
+La condición es que $f$ sea **estrictamente** creciente hasta el óptimo y estrictamente decreciente después (o convexa, si buscamos un mínimo). Si hay **mesetas** (valores iguales) antes del óptimo, al comparar $f(m_1)$ con $f(m_2)$ podemos obtener un empate que no nos dice nada, y el método falla. En ese caso necesitamos otra idea; por ejemplo, una búsqueda binaria sobre la **diferencia** $f(i+1) - f(i)$, si esa diferencia sí es monótona.
 
-Para números reales no hay un final natural: se repite un número fijo de veces (100 iteraciones bastan casi siempre) en lugar de comparar con una tolerancia.
+Para números reales no hay un final natural, así que repetimos un número fijo de veces (con 100 iteraciones basta casi siempre) en lugar de comparar con una tolerancia.
 
 ## Ejemplo resuelto
 
@@ -83,11 +83,13 @@ int main() {
 }
 ```
 
-La función `mejor_x` busca el punto que minimiza la **mayor** distancia a un conjunto de puntos. $\max_i |x - p_i|$ es convexa (el máximo de funciones convexas es convexa), así que sirve la búsqueda ternaria. Si el resultado final es el punto medio entre el menor y el mayor, la búsqueda ternaria lo confirma.
+En `cima` aplicamos la idea tal cual: comparamos `a[m1]` con `a[m2]` y descartamos un tercio. Cuando quedan tres posiciones o menos, las revisamos todas a mano.
+
+La función `mejor_x` busca el punto que minimiza la **mayor** distancia a un conjunto de puntos. Notemos que $\max_i |x - p_i|$ es convexa, ya que es el máximo de funciones convexas (probarlo queda como ejercicio para el lector), por lo que podemos usar la búsqueda ternaria. Además, podemos corroborar el resultado fácilmente: el óptimo es el punto medio entre el menor y el mayor, que para el ejemplo del código es $5.5$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -105,11 +107,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Nezuko in the Clearing](https://codeforces.com/problemset/problem/2149/F) | Codeforces 2149F | 1900 | búsqueda binaria, matemática, búsqueda ternaria <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Mesetas.** Un arreglo como `1 3 3 3 2` rompe la comparación `a[m1] < a[m2]`. Si hay empates en el óptimo, está bien; si hay en las laderas, no.
-- **Parar con `hi - lo > 2` en enteros y no revisar el resto.** Con tres posiciones o menos, revísalas todas a mano.
-- **Iterar con una tolerancia en reales (`while (hi - lo > 1e-9)`)** y quedarse en un bucle infinito por errores de redondeo con valores grandes. Usa un número fijo de iteraciones.
-- **Pensar que sirve para cualquier función.** Si la función tiene varios máximos locales, el método converge a uno de ellos, no necesariamente al mejor.
+- **Mesetas.** Un arreglo como `1 3 3 3 2` rompe la comparación `a[m1] < a[m2]`. Si los empates están en el óptimo no hay problema, pero si están en las laderas, el método falla.
+- **Parar con `hi - lo > 2` en enteros y no revisar el resto.** Con tres posiciones o menos, tenemos que revisarlas todas a mano.
+- **Iterar con una tolerancia en reales (`while (hi - lo > 1e-9)`).** Con valores grandes, el redondeo puede dejarnos en un bucle infinito. Ten cuidado y usa un número fijo de iteraciones.
+- **Pensar que sirve para cualquier función.** Si la función tiene varios máximos locales, el método converge a uno de ellos, pero no necesariamente al mejor.

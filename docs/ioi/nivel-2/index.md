@@ -2,7 +2,7 @@
 
 **Meta:** modelar problemas como grafos y como estados de programación dinámica.
 
-**En el sílabo de la IOI:** DS4, DS5, NG, AL2 y AL3a. Mira la [cobertura completa](../silabo.md).
+**En el sílabo de la IOI:** DS4, DS5, NG, AL2 y AL3a. Podemos ver la [cobertura completa](../silabo.md).
 
 **Duración orientativa:** 3 a 4 meses, con 6 a 8 horas por semana.
 

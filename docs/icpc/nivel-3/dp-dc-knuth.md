@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Optimizaciones de DP: divide y vencerás y Knuth
 
 !!! abstract "En una frase"
-    Cuando el mejor punto de corte de una DP es **monótono** (nunca retrocede), no hace falta probar todos los cortes: *divide y vencerás* baja una fila de la DP de $O(n^2)$ a $O(n \log n)$, y la optimización de Knuth baja una DP de intervalos de $O(n^3)$ a $O(n^2)$.
+    Cuando el mejor punto de corte de una DP es **monótono** (nunca retrocede), no hace falta probar todos los cortes: con *divide y vencerás* bajamos una fila de la DP de $O(n^2)$ a $O(n \log n)$, y con la optimización de Knuth bajamos una DP de intervalos de $O(n^3)$ a $O(n^2)$.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Una DP típica es $dp[j] = \min_{k < j}\,(dp[k] + c(k, j))$. Si el **mejor $k$ crece con $j$** (llámalo $\text{opt}(j)$, no decreciente), al calcular $dp[m]$ para el $m$ del medio y encontrar su $\text{opt}(m)$, los $j < m$ solo necesitan mirar $k \le \text{opt}(m)$, y los $j > m$, $k \ge \text{opt}(m)$. Eso reparte el trabajo igual que *merge sort*.
+Una DP típica es $dp[j] = \min_{k < j}\,(dp[k] + c(k, j))$. Si el **mejor $k$ crece con $j$** (llamémoslo $\text{opt}(j)$, no decreciente), al calcular $dp[m]$ para el $m$ del medio y encontrar su $\text{opt}(m)$, notemos que los $j < m$ solo necesitan mirar $k \le \text{opt}(m)$, y los $j > m$, $k \ge \text{opt}(m)$. Así repartimos el trabajo igual que en *merge sort*.
 
 ## Concepto
 
@@ -29,7 +29,7 @@ El costo $c$ cumple la **desigualdad del cuadrilátero** (es "de Monge") si para
 
 $$c(a, c) + c(b, d) \le c(a, d) + c(b, c)$$
 
-Eso garantiza que $\text{opt}(j)$ sea monótono. En la práctica, se comprueba **a ojo** que el costo "premia agrupar cosas parecidas" (por ejemplo, el cuadrado de una suma de un grupo) y se valida contra la DP lenta con casos aleatorios.
+Eso garantiza que $\text{opt}(j)$ sea monótono. En la práctica, comprobamos **a ojo** que el costo "premia agrupar cosas parecidas" (por ejemplo, el cuadrado de una suma de un grupo) y lo validamos contra la DP lenta con casos aleatorios.
 
 ### *Divide and Conquer Optimization*
 
@@ -43,21 +43,21 @@ calcular(l, r, optl, optr):
     calcular(m+1, r, opt(m), optr)
 ```
 
-En cada nivel de la recursión los rangos de $k$ suman $O(n)$, y hay $\log n$ niveles: $O(n \log n)$ por fila, $O(K\,n \log n)$ en total. Hace falta evaluar $c(k, j)$ en $O(1)$ (por ejemplo, con sumas de prefijos).
+En cada nivel de la recursión los rangos de $k$ suman $O(n)$, y hay $\log n$ niveles: $O(n \log n)$ por fila, $O(K\,n \log n)$ en total. Necesitamos evaluar $c(k, j)$ en $O(1)$ (por ejemplo, con sumas de prefijos).
 
 ### Optimización de Knuth
 
-Para $dp[l][r] = \min_{l \le k < r} dp[l][k] + dp[k+1][r] + w(l, r)$ con $w$ de Monge y monótono, se cumple
+Para $dp[l][r] = \min_{l \le k < r} dp[l][k] + dp[k+1][r] + w(l, r)$ con $w$ de Monge y monótono, se cumple que
 
 $$\text{opt}[l][r-1] \le \text{opt}[l][r] \le \text{opt}[l+1][r]$$
 
-así que para cada $(l, r)$ solo se recorren los $k$ de ese rango. Sumando a lo largo de cada diagonal, el trabajo total baja a $O(n^2)$. Es el caso del "ordenar la fusión de $n$ bloques" y de la **partición óptima de un árbol binario de búsqueda**.
+así que para cada $(l, r)$ solo recorremos los $k$ de ese rango. Sumando a lo largo de cada diagonal, el trabajo total baja a $O(n^2)$. Es el caso del "ordenar la fusión de $n$ bloques" y de la **partición óptima de un árbol binario de búsqueda**.
 
 ## Ejemplo resuelto
 
 ### Partir en $K$ grupos con costo cuadrático
 
-**Problema.** Partir un arreglo en $K$ grupos de elementos contiguos para minimizar la suma de los **cuadrados de las sumas** de cada grupo.
+**Problema.** Parta un arreglo en $K$ grupos de elementos contiguos para minimizar la suma de los **cuadrados de las sumas** de cada grupo.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -115,7 +115,7 @@ Comprobé el programa contra la DP cúbica en 300 casos pequeños; con $n = 2 \c
 
 ### Unir bloques con Knuth
 
-**Problema.** Dados $n$ bloques en fila con costos, fusionar bloques **adyacentes** de a dos, pagando la suma de ambos, hasta tener uno solo. Minimizar el costo total.
+**Problema.** Dados $n$ bloques en fila con costos, fusione bloques **adyacentes** de a dos, pagando la suma de ambos, hasta tener uno solo. Minimice el costo total.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -155,7 +155,7 @@ Comprobé el programa contra la DP $O(n^3)$ (300 casos), y con $n = 3000$ corre 
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -173,12 +173,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Yet Another Minimization Problem](https://codeforces.com/problemset/problem/868/F) | Codeforces 868F | 2500 | divide y vencerás, DP |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Aplicar la técnica sin verificar la monotonía**: da respuestas incorrectas sin avisar. Prueba siempre contra la DP lenta.
+- **Aplicar la técnica sin verificar la monotonía**: da respuestas incorrectas sin avisar. Probemos siempre contra la DP lenta.
 - **Rangos de $k$ inconsistentes** al combinar con $k < j$: el límite superior es $\min(m - 1, \text{optr})$.
-- **Olvidar que el costo debe evaluarse en $O(1)$**; si es $O(n)$, pierdes la ventaja.
+- **Olvidar que el costo debe evaluarse en $O(1)$**; si es $O(n)$, perdemos la ventaja.
 - **En Knuth, inicializar mal `opt[i][i]`** (debe ser $i$): rompe la cota para los intervalos de largo 2.
 - **Confundir con CHT**: la optimización de divide y vencerás sirve cuando $c(k, j)$ es una función **cualquiera** con monotonía; el CHT, cuando el costo se factoriza en rectas.

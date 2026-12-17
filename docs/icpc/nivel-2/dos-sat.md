@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Decisiones de sí/no con restricciones por **pares**: "si Ana va, Beto no va"; "al menos uno de los dos debe ir". Cada restricción "$a$ o $b$" dice: **si $a$ es falso, $b$ tiene que ser verdadero**, y simétricamente. Eso es un grafo.
+Decisiones de sí/no con restricciones por **pares**: "si Ana va, Beto no va"; "al menos uno de los dos debe ir". Cada restricción "$a$ o $b$" nos dice: **si $a$ es falso, $b$ tiene que ser verdadero**, y simétricamente. ¿Notamos algo? Eso es un grafo.
 
 ## Concepto
 
@@ -30,9 +30,9 @@ $$\lnot a \rightarrow b \qquad \lnot b \rightarrow a$$
 Una arista $u \to v$ significa "si $u$ es verdadero, $v$ debe serlo".
 
 - **No hay solución** si $x$ y $\lnot x$ están en la misma componente fuertemente conexa: $x \Rightarrow \lnot x$ y $\lnot x \Rightarrow x$ es contradictorio.
-- **Si no ocurre**, hay solución, y se construye así: calcula las SCC, ordénalas topológicamente, y haz verdadero el literal cuya componente aparece **más tarde** en el orden topológico ($x$ es verdadero si $\text{comp}[x]$ viene después que $\text{comp}[\lnot x]$).
+- **Si no ocurre**, hay solución, y la construimos así: calculamos las SCC, las ordenamos topológicamente, y hacemos verdadero el literal cuya componente aparece **más tarde** en el orden topológico ($x$ es verdadero si $\text{comp}[x]$ viene después que $\text{comp}[\lnot x]$).
 
-Con Kosaraju, las componentes se numeran en un orden topológico del grafo original, así que "más tarde" es "número mayor". Todo cuesta $O(n + m)$.
+Con Kosaraju, las componentes se numeran en un orden topológico del grafo original, así que "más tarde" es "número mayor". En total, todo cuesta $O(n + m)$.
 
 **Casos habituales de modelado.**
 
@@ -47,7 +47,7 @@ Con Kosaraju, las componentes se numeran en un orden topológico del grafo origi
 
 ## Ejemplo resuelto
 
-**Problema.** $n$ variables y $m$ cláusulas $(a \lor b)$, donde un entero negativo es la variable negada. Decir si hay solución e imprimir una asignación (`+i` si la variable $i$ es verdadera, `-i` si es falsa).
+**Problema.** $n$ variables y $m$ cláusulas $(a \lor b)$, donde un entero negativo es la variable negada. Diga si hay solución e imprima una asignación (`+i` si la variable $i$ es verdadera, `-i` si es falsa).
 
 ```cpp
 #include <bits/stdc++.h>
@@ -118,11 +118,11 @@ int main() {
 }
 ```
 
-El Kosaraju es **iterativo** para evitar el desbordamiento de pila con $n = 10^5$ variables. Comprobé el programa contra una búsqueda exhaustiva en 500 instancias pequeñas, verificando que cada asignación cumple todas las cláusulas.
+El Kosaraju es **iterativo** para evitar desbordar la pila con $n = 10^5$ variables. Comprobé el programa contra una búsqueda exhaustiva en 500 instancias pequeñas, verificando que cada asignación cumple todas las cláusulas.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -140,11 +140,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Catowice City](https://codeforces.com/problemset/problem/1239/D) | Codeforces 1239D | 2400 | 2-SAT, DFS, emparejamientos, grafos <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Olvidar la arista simétrica.** Cada cláusula agrega **dos** aristas; con una sola, la respuesta es incorrecta.
-- **Asignar al revés.** Si usas Tarjan, las componentes salen en orden topológico **inverso**: la regla de elegir "la más tardía" se invierte.
+- **Asignar al revés.** Si usamos Tarjan, las componentes salen en orden topológico **inverso**, así que la regla de elegir "la más tardía" se invierte.
 - **Cláusulas de un literal.** $(a)$ se escribe $(a \lor a)$.
-- **Restricciones con tres literales**: eso es 3-SAT, que es NP-completo; hay que reformular el problema.
+- **Restricciones con tres literales**: eso es 3-SAT, que es NP-completo; tenemos que reformular el problema.

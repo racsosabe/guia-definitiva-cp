@@ -9,7 +9,7 @@ silabo: "AL3b"
 # *Tries*
 
 !!! abstract "En una frase"
-    Un árbol que guarda un conjunto de palabras compartiendo los prefijos, para responder en $O(\text{largo de la palabra})$ si una palabra o un prefijo está.
+    Con este árbol guardamos un conjunto de palabras compartiendo los prefijos, y respondemos en $O(\text{largo de la palabra})$ si una palabra o un prefijo está.
 
 ## Qué cubre
 
@@ -19,19 +19,19 @@ silabo: "AL3b"
 
 ## Intuición
 
-Piensa en el autocompletado del teléfono. Al escribir "ca", aparecen "casa", "cama" y "cantar". Las tres comparten el camino `c → a`, y recién después se separan. Un *trie* guarda las palabras como **caminos** de un árbol, donde cada arista es una letra.
+Pensemos en el autocompletado del teléfono. Al escribir "ca", aparecen "casa", "cama" y "cantar". Las tres comparten el camino `c → a`, y recién después se separan. Un *trie* guarda las palabras como **caminos** de un árbol, donde cada arista es una letra.
 
 ## Concepto
 
 - La **raíz** representa la palabra vacía. Cada nodo tiene hasta 26 hijos (uno por letra).
-- Para **insertar** una palabra, bajas por el árbol letra por letra, creando los nodos que falten.
+- Para **insertar** una palabra, bajamos por el árbol letra por letra, creando los nodos que falten.
 - Cada nodo guarda cuántas palabras **pasan** por él, y cuántas **terminan** en él.
 - Buscar una palabra o contar las que empiezan con un prefijo cuesta $O(L)$, con $L$ el largo, **sin importar cuántas palabras** hay guardadas.
-- Memoria: hasta $26 \times$ (suma de los largos de las palabras) enteros. Si el alfabeto es grande, se usa un `map` por nodo.
+- Memoria: hasta $26 \times$ (suma de los largos de las palabras) enteros. Si el alfabeto es grande, usamos un `map` por nodo.
 
 ## Ejemplo resuelto
 
-**Problema.** Se dan $n$ palabras y $q$ prefijos. Para cada prefijo, imprimir cuántas palabras empiezan con él.
+**Problema.** Se dan $n$ palabras y $q$ prefijos. Para cada prefijo, imprima cuántas palabras empiezan con él.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -99,11 +99,11 @@ int main() {
 Con las 5 palabras `apple`, `app`, `apply`, `bat` y `bath`, los prefijos `app`, `ba`, `c` y `bath` dan `3`, `2`, `0` y `1`. Complejidad: $O(\text{suma de los largos})$ para construir y $O(L)$ por consulta.
 
 !!! note "Por qué `int v = nuevo();` antes de asignar"
-    `nuevo()` agrega un elemento a `hijo` y puede mover el vector en memoria. Si escribieras `hijo[u][c] = nuevo();`, el compilador podría calcular la dirección de `hijo[u][c]` **antes** de la llamada, y escribirías en memoria ya liberada. Guardar el resultado en `v` primero lo evita.
+    `nuevo()` agrega un elemento a `hijo` y puede mover el vector en memoria. Si escribiéramos `hijo[u][c] = nuevo();`, el compilador podría calcular la dirección de `hijo[u][c]` **antes** de la llamada, y escribiríamos en memoria ya liberada. Guardar el resultado en `v` primero lo evita.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -129,6 +129,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 ## Errores comunes
 
 - Recorrer un hijo `-1` sin comprobar: acceso fuera de rango.
-- Tratar de buscar una palabra y devolver "sí" solo porque el camino existe: puede ser solo un **prefijo** de otra palabra. Para palabras completas, guarda también cuántas **terminan** en cada nodo.
+- Tratar de buscar una palabra y devolver "sí" solo porque el camino existe: puede ser solo un **prefijo** de otra palabra. Para palabras completas, guardemos también cuántas **terminan** en cada nodo.
 - Usar un alfabeto de 26 letras con mayúsculas o dígitos en la entrada.
-- Gastar demasiada memoria: con $10^6$ caracteres en total, $26$ enteros por nodo son unos 100 MB. Si hace falta, usa `map` por nodo.
+- Gastar demasiada memoria: con $10^6$ caracteres en total, $26$ enteros por nodo son unos 100 MB. Si hace falta, usemos `map` por nodo.

@@ -9,7 +9,7 @@ silabo: "DS5, AL3a, AL3b"
 # Grafos: representación y recorridos (BFS y DFS)
 
 !!! abstract "En una frase"
-    Modelar relaciones (ciudades y caminos, amigos, casillas) como un grafo y recorrerlo para responder preguntas de conexión y distancia.
+    Modelamos relaciones (ciudades y caminos, amigos, casillas) como un grafo y lo recorremos para responder preguntas de conexión y distancia.
 
 ## Qué cubre
 
@@ -28,7 +28,7 @@ Un grafo son **puntos** (nodos) unidos por **líneas** (aristas). Preguntas típ
 
 ## Concepto
 
-**Lista de adyacencia:** para cada nodo, guardas el vector de sus vecinos. Ocupa $O(n + m)$ y recorrer todo el grafo cuesta $O(n + m)$.
+**Lista de adyacencia:** para cada nodo, guardamos el vector de sus vecinos. Ocupa $O(n + m)$ y recorrer todo el grafo cuesta $O(n + m)$.
 
 ```cpp
 vector<vector<int>> g(n + 1);
@@ -67,7 +67,7 @@ while (!q.empty()) {
 
 **Problema.** Hay $n$ ciudades y $m$ caminos de doble sentido. ¿Cuántos grupos de ciudades conectadas hay (componentes conexas)?
 
-**Idea.** Recorre las ciudades; cada vez que encuentres una sin visitar, empieza un BFS desde ella (marca todo su grupo) y suma 1.
+**Idea.** Recorremos las ciudades; cada vez que encontramos una sin visitar, empezamos un BFS desde ella (marcamos todo su grupo) y sumamos 1.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -109,13 +109,13 @@ int main() {
 }
 ```
 
-Complejidad: $O(n + m)$. Si necesitas unir los grupos, hacen falta `grupos - 1` caminos nuevos.
+Complejidad: $O(n + m)$. Si necesitamos unir los grupos, hacen falta `grupos - 1` caminos nuevos.
 
 ## Grafos bipartitos
 
 Un grafo es **bipartito** si sus vértices se pueden repartir en **dos bandos** de modo que **toda arista une vértices de bandos distintos**. Ejemplos: alumnos y cursos, personas y trabajos, o los equipos de un torneo donde nadie juega contra su propio bando.
 
-Un grafo es bipartito **si y solo si no tiene ciclos de largo impar**. Para comprobarlo, se recorre con BFS y se **colorea**: el vértice inicial lleva el color 0, y cada vecino sin visitar recibe el color contrario. Si en algún momento una arista une dos vértices del mismo color, hay un ciclo impar y el grafo no es bipartito.
+Un grafo es bipartito **si y solo si no tiene ciclos de largo impar**. Para comprobarlo, recorremos con BFS y **coloreamos**: el vértice inicial lleva el color 0, y cada vecino sin visitar recibe el color contrario. Si en algún momento una arista une dos vértices del mismo color, hay un ciclo impar y el grafo no es bipartito.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -158,11 +158,11 @@ int main() {
 }
 ```
 
-Para un triángulo (`3 3`, con aristas `1 2`, `2 3`, `3 1`) imprime `IMPOSIBLE`. Para una cadena `1-2-3` imprime `1 2 1`. El costo es $O(n + m)$. Los grafos bipartitos son la entrada del [emparejamiento máximo](../nivel-3/flujo-matching.md).
+Para un triángulo (`3 3`, con aristas `1 2`, `2 3`, `3 1`), el programa imprime `IMPOSIBLE`. Para una cadena `1-2-3`, imprime `1 2 1`. El costo es $O(n + m)$. Los grafos bipartitos son la entrada del [emparejamiento máximo](../nivel-3/flujo-matching.md).
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -181,7 +181,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- DFS recursivo con $2 \times 10^5$ nodos en cadena: puede desbordar la pila. Usa BFS o un DFS con pila propia.
+- DFS recursivo con $2 \times 10^5$ nodos en cadena: puede desbordar la pila. Usemos BFS o un DFS con pila propia.
 - Olvidar la arista de vuelta en un grafo no dirigido.
-- Marcar el nodo como visitado **al sacarlo** de la cola en vez de **al meterlo**: el BFS se vuelve lento.
+- Marcar el nodo como visitado **al sacarlo** de la cola en vez de **al meterlo**: el BFS se vuelve lento, aunque la respuesta siga siendo correcta.
 - Indexar nodos de 1 a $n$ con un vector de tamaño $n$ (falta una posición).

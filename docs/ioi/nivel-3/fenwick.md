@@ -9,7 +9,7 @@ silabo: "AL3b"
 # Árbol de Fenwick (BIT)
 
 !!! abstract "En una frase"
-    Responder sumas de rangos **con actualizaciones** entre consultas, en $O(\log n)$ cada una y con muy poco código.
+    Respondemos sumas de rangos **con actualizaciones** entre consultas, en $O(\log n)$ cada una y con muy poco código.
 
 ## Qué cubre
 
@@ -19,14 +19,14 @@ silabo: "AL3b"
 
 ## Intuición
 
-Las [sumas de prefijos](../nivel-1/prefijos.md) responden en $O(1)$, pero si cambias un valor tendrías que rehacer todo. El árbol de Fenwick (o *Binary Indexed Tree*) guarda sumas parciales de **bloques de tamaño potencia de dos**, de modo que tanto actualizar como consultar tocan solo $O(\log n)$ bloques.
+Las [sumas de prefijos](../nivel-1/prefijos.md) responden en $O(1)$, pero si cambia un valor tenemos que rehacer todo. El árbol de Fenwick (o *Binary Indexed Tree*) guarda sumas parciales de **bloques de tamaño potencia de dos**, de modo que tanto actualizar como consultar tocan solo $O(\log n)$ bloques.
 
 ## Concepto
 
 El bloque que termina en $i$ tiene tamaño `i & -i` (el bit encendido más bajo de $i$).
 
-- `add(i, v)`: suma $v$ en la posición $i$; sube con `i += i & -i`.
-- `sum(i)`: suma de `1..i`; baja con `i -= i & -i`.
+- `add(i, v)`: suma $v$ en la posición $i$; subimos con `i += i & -i`.
+- `sum(i)`: suma de `1..i`; bajamos con `i -= i & -i`.
 - Suma del rango `[l, r]` = `sum(r) - sum(l - 1)`.
 
 ```cpp
@@ -41,7 +41,7 @@ struct BIT {
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un arreglo de $n$ números, procesar $q$ operaciones: `1 k u` cambia `a[k]` a $u$; `2 l r` imprime la suma de `a[l..r]`.
+**Problema.** Dado un arreglo de $n$ números, procese $q$ operaciones: `1 k u` cambia `a[k]` a $u$; `2 l r` imprime la suma de `a[l..r]`.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -90,7 +90,7 @@ Complejidad: $O((n + q) \log n)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -111,5 +111,5 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 - Indexar desde 0: el BIT necesita posiciones desde 1 (con 0, `i & -i` es 0 y el bucle no avanza).
 - Actualizar poniendo el valor nuevo en lugar de **la diferencia**.
-- Olvidar usar `long long` en las sumas.
-- Intentar con él operaciones que no se pueden "deshacer" (como el mínimo): ahí necesitas un [segment tree](segment-tree.md).
+- Olvidar usar `long long` en las sumas: ten cuidado con el overflow.
+- Intentar con él operaciones que no se pueden "deshacer" (como el mínimo): ahí necesitamos un [segment tree](segment-tree.md).

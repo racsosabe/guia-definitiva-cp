@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Matroides y el algoritmo voraz
 
 !!! abstract "En una frase"
-    Un **matroide** es una familia de subconjuntos "independientes" con tres propiedades sencillas; cuando un problema tiene esa estructura, el voraz "ordenar por peso y quedarse con lo que no rompa la independencia" es **siempre** óptimo.
+    Un **matroide** es una familia de subconjuntos "independientes" con tres propiedades sencillas; cuando un problema tiene esa estructura, el voraz "ordenar por peso y quedarnos con lo que no rompa la independencia" es **siempre** óptimo.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Kruskal es un voraz que funciona. También lo es "elegir la mejor entrega de cada fecha" en cierta planificación. ¿Qué tienen en común? Todos trabajan con conjuntos que se pueden **extender uno a uno** sin trampas. Los matroides son esa estructura abstracta.
+Kruskal es un voraz que funciona. También lo es "elegir la mejor entrega de cada fecha" en cierta planificación. ¿Qué tienen en común? Todos trabajan con conjuntos que podemos **extender uno a uno** sin trampas. Los matroides son esa estructura abstracta.
 
 ## Concepto
 
@@ -42,7 +42,7 @@ Ejemplos:
 
 ### Base XOR
 
-Los enteros como vectores de bits son un matroide lineal sobre $\mathbb{F}_2$: un conjunto es independiente si ningún subconjunto no vacío tiene XOR $0$. Se mantiene una **base** con un vector por cada bit más alto; para insertar $x$, se reduce con la base (`x ^= base[b]`) y, si no se anula, se agrega. Con ella se resuelven:
+Los enteros como vectores de bits son un matroide lineal sobre $\mathbb{F}_2$: un conjunto es independiente si ningún subconjunto no vacío tiene XOR $0$. Mantenemos una **base** con un vector por cada bit más alto; para insertar $x$, lo reducimos con la base (`x ^= base[b]`) y, si no se anula, lo agregamos. Con ella resolvemos:
 
 - el mayor XOR de un subconjunto,
 - el subconjunto independiente de **peso máximo** (voraz),
@@ -50,11 +50,11 @@ Los enteros como vectores de bits son un matroide lineal sobre $\mathbb{F}_2$: u
 
 ### Intersección de matroides
 
-Si cada elemento debe respetar **dos** restricciones de matroide a la vez (por ejemplo, "un bosque" y "a lo sumo $c_i$ de cada color"), el voraz ya no sirve, pero hay un algoritmo de **caminos de aumento** polinomial. Se usa muy poco en competencias, y conviene reconocerlo cuando el voraz falla.
+Si cada elemento debe respetar **dos** restricciones de matroide a la vez (por ejemplo, "un bosque" y "a lo sumo $c_i$ de cada color"), el voraz ya no sirve, pero hay un algoritmo de **caminos de aumento** polinomial. Se usa muy poco en competencias, pero conviene reconocerlo cuando el voraz falla.
 
 ## Ejemplo resuelto
 
-**Problema.** $n$ objetos, cada uno con un peso y un vector de hasta 60 bits. Elegir un conjunto de objetos cuyos vectores sean linealmente independientes (sobre XOR) de modo que la suma de pesos sea máxima.
+**Problema.** $n$ objetos, cada uno con un peso y un vector de hasta 60 bits. Elija un conjunto de objetos cuyos vectores sean linealmente independientes (sobre XOR) de modo que la suma de pesos sea máxima.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -95,7 +95,7 @@ Comprobé el programa contra una búsqueda exhaustiva de subconjuntos (300 casos
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -113,11 +113,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [PolandBall and Gifts](https://codeforces.com/problemset/problem/755/F) | Codeforces 755F | 2600 | máscaras de bits, DP, voraz <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Aplicar el voraz sin verificar los axiomas**: la propiedad de intercambio es lo que lo justifica; el problema de la mochila, por ejemplo, **no** es un matroide.
-- **No ordenar por peso decreciente**: para el máximo se ordena de mayor a menor.
+- **No ordenar por peso decreciente**: para el máximo ordenamos de mayor a menor.
 - **Olvidar que los pesos negativos** simplemente no se agregan (si el rango no es obligatorio).
-- **Reducir con la base en el orden equivocado**: se reduce por el bit más alto primero.
+- **Reducir con la base en el orden equivocado**: reducimos por el bit más alto primero.

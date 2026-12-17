@@ -21,7 +21,7 @@ silabo: "AL3a, DS5"
 
 En 1736 Euler se preguntó si se podían cruzar los siete puentes de Königsberg una sola vez cada uno. Su respuesta convirtió el problema en un grafo (cada orilla es un vértice y cada puente es una arista) y es el origen de la teoría de grafos.
 
-La observación clave: cada vez que **pasas** por un vértice, usas una arista para entrar y otra para salir. Por eso, si pasas por un vértice (que no es ni el inicio ni el final), consumes aristas **de dos en dos**, y su grado tiene que ser par. Solo el vértice donde empiezas y el donde terminas pueden tener grado impar.
+La observación clave es que cada vez que **pasamos** por un vértice, usamos una arista para entrar y otra para salir. Por eso, si pasamos por un vértice (que no es ni el inicio ni el final), consumimos aristas **de dos en dos**, y su grado tiene que ser par. Solo el vértice donde empezamos y el donde terminamos pueden tener grado impar.
 
 ## Concepto
 
@@ -38,16 +38,16 @@ La condición de grados no basta: además todas las aristas deben estar en **una
 
 ### El algoritmo de Hierholzer
 
-1. Elige el vértice de inicio: el de grado impar si hay dos, o cualquiera con aristas si no los hay.
-2. Camina siguiendo aristas **no usadas** y apilando los vértices, hasta quedarte atascado. En un grafo con todos los grados pares, quedarte atascado solo puede pasar al volver al inicio.
-3. Cuando un vértice ya no tiene aristas libres, **sácalo de la pila y agrégalo al camino**. Al volver a un vértice anterior, prosigue desde ahí con sus aristas libres.
+1. Elegimos el vértice de inicio: el de grado impar si hay dos, o cualquiera con aristas si no los hay.
+2. Caminamos siguiendo aristas **no usadas** y apilando los vértices, hasta quedar atascados. En un grafo con todos los grados pares, quedar atascados solo puede pasar al volver al inicio.
+3. Cuando un vértice ya no tiene aristas libres, lo **sacamos de la pila y lo agregamos al camino**. Al volver a un vértice anterior, proseguimos desde ahí con sus aristas libres.
 4. Al final, el camino está **al revés**; pero en un grafo no dirigido, recorrerlo al revés es igual de válido.
 
 Cada arista se usa una sola vez y cada vértice avanza su índice por su lista de vecinos una sola vez: el costo total es $O(n + m)$.
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un grafo no dirigido (puede tener aristas repetidas y lazos), imprimir un camino que use **cada arista exactamente una vez**, o `IMPOSIBLE` si no existe.
+**Problema.** Dado un grafo no dirigido (puede tener aristas repetidas y lazos), imprima un camino que use **cada arista exactamente una vez**, o `IMPOSIBLE` si no existe.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -106,7 +106,7 @@ int main() {
 }
 ```
 
-Para un cuadrado con una diagonal (aristas `1-2`, `2-3`, `3-4`, `4-1` y `1-3`), los vértices `1` y `3` tienen grado 3 y los otros dos tienen grado 2. Imprime `3 1 4 3 2 1`: empieza en uno de los vértices de grado impar, termina en el otro y recorre las cinco aristas una vez. Con dos triángulos separados (`1-2-3` y `4-5-6`) todos los grados son pares, pero imprime `IMPOSIBLE`, porque las aristas no están conectadas.
+Para un cuadrado con una diagonal (aristas `1-2`, `2-3`, `3-4`, `4-1` y `1-3`), los vértices `1` y `3` tienen grado 3 y los otros dos tienen grado 2. El programa imprime `3 1 4 3 2 1`: empieza en uno de los vértices de grado impar, termina en el otro y recorre las cinco aristas una vez. Con dos triángulos separados (`1-2-3` y `4-5-6`) todos los grados son pares, pero imprime `IMPOSIBLE`, porque las aristas no están conectadas.
 
 !!! note "Por qué se comprueba `camino.size() == m + 1`"
     Si los grados son correctos pero hay aristas en otra componente, el recorrido termina sin haberlas usado y el camino tiene menos de $m + 1$ vértices. Esa comparación detecta el caso de dos componentes con aristas.
@@ -116,7 +116,7 @@ Para un cuadrado con una diagonal (aristas `1-2`, `2-3`, `3-4`, `4-1` y `1-3`), 
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -139,7 +139,7 @@ Los problemas fáciles que usan ciclos eulerianos son escasos; las primeras fila
 ## Errores comunes
 
 - Comprobar solo los grados y olvidar la conectividad de las aristas.
-- En un grafo no dirigido, marcar la arista como usada solo en un sentido: la misma arista aparece en la lista de ambos extremos. Por eso se guarda su **identificador** y se marca `usada[id]`.
+- En un grafo no dirigido, marcar la arista como usada solo en un sentido: la misma arista aparece en la lista de ambos extremos. Por eso guardamos su **identificador** y marcamos `usada[id]`.
 - Usar recursión para $m$ grande: el camino puede tener $10^5$ o más vértices y la recursión desbordaría la pila. Por eso el código usa una pila explícita.
 - Empezar en un vértice de grado par cuando hay dos de grado impar: no hay camino que empiece ahí.
 - En un grafo dirigido, mirar el grado total y no los de entrada y salida por separado.

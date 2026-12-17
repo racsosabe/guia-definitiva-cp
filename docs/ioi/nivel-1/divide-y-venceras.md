@@ -9,7 +9,7 @@ silabo: "AL2, AL3a, PF4"
 # Divide y vencerás
 
 !!! abstract "En una frase"
-    Partir el problema en dos mitades, resolver cada mitad con la misma idea, y combinar las respuestas.
+    Partimos el problema en dos mitades, resolvemos cada mitad con la misma idea, y combinamos las respuestas.
 
 ## Qué cubre
 
@@ -20,27 +20,29 @@ silabo: "AL2, AL3a, PF4"
 
 ## Intuición
 
-Ordenar un arreglo de $n$ números es difícil; ordenar dos de $n/2$ y mezclarlos es fácil, porque mezclar dos listas ya ordenadas toma una sola pasada. Y cada mitad se resuelve igual: partiéndola otra vez, hasta que queda un solo elemento (el **caso base**).
+Ordenar un arreglo de $n$ números es difícil; pero ordenar dos de $n/2$ y mezclarlos es fácil, ya que mezclar dos listas ya ordenadas toma una sola pasada. ¿Y cómo ordenamos cada mitad? Igual: partiéndola otra vez, hasta que quede un solo elemento (el **caso base**).
 
 ## Concepto
 
-1. **Dividir:** parte el problema en subproblemas más chicos del mismo tipo.
-2. **Vencer:** resuélvelos (con recursión).
-3. **Combinar:** une las respuestas.
+La idea siempre sigue tres pasos:
 
-Si dividir en dos mitades y combinar cuesta $O(n)$, hay $\log_2 n$ niveles de recursión y cada nivel cuesta $O(n)$ en total. El resultado es $O(n \log n)$.
+1. **Dividir:** partimos el problema en subproblemas más chicos del mismo tipo.
+2. **Vencer:** los resolvemos (con recursión).
+3. **Combinar:** unimos las respuestas.
 
-- ***Merge sort:*** divide a la mitad, ordena cada mitad y las mezcla. Siempre $O(n \log n)$.
-- ***Quicksort:*** elige un **pivote**, deja a la izquierda lo menor y a la derecha lo mayor, y ordena cada lado. En promedio $O(n \log n)$; en el peor caso $O(n^2)$ si el pivote es siempre malo.
-- ***Quickselect:*** como *quicksort*, pero solo sigues por el lado donde está el $k$-ésimo menor. En promedio $O(n)$. En C++ es `nth_element(a.begin(), a.begin() + k, a.end())`, que deja en la posición `k` el elemento que quedaría ahí si el arreglo estuviera ordenado.
+Si dividir en dos mitades y combinar cuesta $O(n)$, tenemos $\log_2 n$ niveles de recursión y cada nivel cuesta $O(n)$ en total. Con esto concluimos que el resultado es $O(n \log n)$.
+
+- ***Merge sort:*** dividimos a la mitad, ordenamos cada mitad y las mezclamos. Siempre $O(n \log n)$.
+- ***Quicksort:*** elegimos un **pivote**, dejamos a la izquierda lo menor y a la derecha lo mayor, y ordenamos cada lado. En promedio $O(n \log n)$; en el peor caso $O(n^2)$ si el pivote es siempre malo.
+- ***Quickselect:*** como *quicksort*, pero solo seguimos por el lado donde está el $k$-ésimo menor. En promedio $O(n)$. En C++ es `nth_element(a.begin(), a.begin() + k, a.end())`, que deja en la posición `k` el elemento que quedaría ahí si el arreglo estuviera ordenado.
 
 ## Ejemplo resuelto: contar inversiones
 
-**Problema.** Una **inversión** es un par de posiciones $i < j$ con $a_i > a_j$. Contar cuántas inversiones tiene un arreglo. ($n \le 2 \times 10^5$)
+**Problema.** Una **inversión** es un par de posiciones $i < j$ con $a_i > a_j$. Cuente cuántas inversiones tiene un arreglo. ($n \le 2 \times 10^5$)
 
-**Fuerza bruta.** Revisar todos los pares es $O(n^2)$: demasiado lento.
+**Fuerza bruta.** Si revisamos todos los pares, es $O(n^2)$: demasiado lento.
 
-**Idea.** Mientras haces *merge sort*, al mezclar dos mitades ya ordenadas, si el elemento de la derecha `a[j]` es menor que el actual `a[i]` de la izquierda, entonces `a[j]` forma una inversión con **todos** los elementos que quedan en la izquierda: `mid - i` de ellos.
+**Idea.** Mientras hacemos *merge sort*, al mezclar dos mitades ya ordenadas, notemos que si el elemento de la derecha `a[j]` es menor que el actual `a[i]` de la izquierda, entonces `a[j]` forma una inversión con **todos** los elementos que quedan en la izquierda: `mid - i` de ellos.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -80,11 +82,11 @@ int main() {
 }
 ```
 
-Para `5` y `2 4 1 3 5` imprime `3` (los pares `(2,1)`, `(4,1)` y `(4,3)`). Para `5 4 3 2 1` imprime `10`. Complejidad: $O(n \log n)$.
+Para `5` y `2 4 1 3 5`, el programa imprime `3` (los pares `(2,1)`, `(4,1)` y `(4,3)`). Para `5 4 3 2 1`, imprime `10`. Complejidad: $O(n \log n)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -109,6 +111,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 ## Errores comunes
 
 - Olvidar el caso base (`hi - lo <= 1`) y caer en recursión infinita.
-- Crear un arreglo nuevo en cada llamada recursiva: usa un arreglo auxiliar compartido, como `tmp`.
-- Contar mal las inversiones con valores repetidos: aquí se usa `a[i] <= a[j]`, para no contar pares iguales.
-- Usar `int` para el contador de inversiones: puede llegar a unos $2 \times 10^{10}$.
+- Crear un arreglo nuevo en cada llamada recursiva: mejor usemos un arreglo auxiliar compartido, como `tmp`.
+- Contar mal las inversiones con valores repetidos: por eso usamos `a[i] <= a[j]`, para no contar pares iguales.
+- Usar `int` para el contador de inversiones: puede llegar a unos $2 \times 10^{10}$, así que ten cuidado con el overflow.

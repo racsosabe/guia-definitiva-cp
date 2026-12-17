@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Rotating calipers
 
 !!! abstract "En una frase"
-    Sobre una envolvente convexa, **dos "calibradores" paralelos** que giran alrededor del polígono recorren todos los pares de puntos antípodas en $O(n)$, y con eso se calculan el **diámetro**, el **ancho** y rectángulos mínimos.
+    Sobre una envolvente convexa, **dos "calibradores" paralelos** que giran alrededor del polígono recorren todos los pares de puntos antípodas en $O(n)$, y con eso calculamos el **diámetro**, el **ancho** y rectángulos mínimos.
 
 ## Qué cubre
 
@@ -19,24 +19,24 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-El par de puntos más lejano de un conjunto está siempre en su **envolvente convexa**. Para cada arista de la envolvente, el vértice más lejano de esa arista (su "antípoda") **avanza** en un solo sentido cuando se pasa a la siguiente arista. Es el mismo argumento de dos punteros que en una ventana deslizante, pero en un polígono.
+El par de puntos más lejano de un conjunto está siempre en su **envolvente convexa**. Para cada arista de la envolvente, el vértice más lejano de esa arista (su "antípoda") **avanza** en un solo sentido cuando pasamos a la siguiente arista. Es el mismo argumento de dos punteros que en una ventana deslizante, pero en un polígono.
 
 ## Concepto
 
-1. Calcula la envolvente en orden **antihorario** y sin puntos colineales: $O(n \log n)$.
-2. Mantén un puntero $j$ al vértice más lejano de la arista $(i, i+1)$. Al avanzar $i$, mueve $j$ mientras el **área del triángulo** $(h_i, h_{i+1}, h_{j+1})$ sea mayor que la de $(h_i, h_{i+1}, h_j)$ (mayor área = más lejos de la arista).
+1. Calculamos la envolvente en orden **antihorario** y sin puntos colineales: $O(n \log n)$.
+2. Mantenemos un puntero $j$ al vértice más lejano de la arista $(i, i+1)$. Al avanzar $i$, movemos $j$ mientras el **área del triángulo** $(h_i, h_{i+1}, h_{j+1})$ sea mayor que la de $(h_i, h_{i+1}, h_j)$ (mayor área = más lejos de la arista).
 3. En cada paso, el candidato a diámetro es la mayor distancia entre $h_j$ y los extremos de la arista.
 
 El total de movimientos de $j$ es $O(n)$, porque da como mucho dos vueltas.
 
 **Casos pequeños.** Con 1 punto el diámetro es 0; con 2, la distancia entre ambos; con puntos todos colineales la envolvente queda con 2 puntos.
 
-!!! tip "Usa el cuadrado de la distancia"
-    Para coordenadas enteras compara siempre $d^2$ (en `long long`) y saca la raíz solo al imprimir, si hace falta.
+!!! tip "Usemos el cuadrado de la distancia"
+    Para coordenadas enteras comparemos siempre $d^2$ (en `long long`) y saquemos la raíz solo al imprimir, si hace falta.
 
 ## Ejemplo resuelto
 
-**Problema.** Dados $n$ puntos con coordenadas enteras, imprimir el **cuadrado** de su diámetro (la mayor distancia entre dos puntos).
+**Problema.** Dados $n$ puntos con coordenadas enteras, imprima el **cuadrado** de su diámetro (la mayor distancia entre dos puntos).
 
 ```cpp
 #include <bits/stdc++.h>
@@ -98,7 +98,7 @@ Comprobé el programa contra la fuerza bruta en 500 casos con puntos repetidos y
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -116,15 +116,15 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Commentator problem](https://codeforces.com/problemset/problem/2/C) | Codeforces 2C | 2600 | geometría <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 !!! note "Sobre estas filas"
     Pocos problemas de CSES y Codeforces piden *rotating calipers* de forma explícita (aparecen sobre todo en regionales y en el *gym*). Las filas de CSES son la base de geometría que necesitas antes (envolvente convexa, área, punto en polígono); las de Codeforces se eligieron por etiqueta y no todas usan el diámetro de un polígono.
 
 ## Errores comunes
 
-- **Dejar puntos colineales en la envolvente** (usa `<= 0` al construirla): el puntero puede quedarse atascado.
-- **Puntos repetidos**: elimínalos antes de construir.
+- **Dejar puntos colineales en la envolvente** (usemos `<= 0` al construirla): el puntero puede quedarse atascado.
+- **Puntos repetidos**: eliminémoslos antes de construir.
 - **No tratar los casos de 1 y 2 vértices**.
 - **Recorrer en sentido horario** con el producto cruzado pensado para antihorario: el criterio de área invierte el signo.
-- **Usar `double` donde bastan enteros**: pierdes exactitud en los empates.
+- **Usar `double` donde bastan enteros**: perdemos exactitud en los empates.

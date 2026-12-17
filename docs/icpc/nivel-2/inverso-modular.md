@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo (excluido)"
 # Inverso modular y división
 
 !!! abstract "En una frase"
-    Dividir módulo un primo: en vez de dividir entre $b$, se multiplica por su inverso $b^{-1}$.
+    Para dividir módulo un primo, en vez de dividir entre $b$ multiplicamos por su inverso $b^{-1}$.
 
 !!! warning "Este tema NO está en el sílabo de la IOI"
     El sílabo de la IOI excluye de forma explícita la **división modular y los elementos inversos**: en la IOI no hará falta para resolver ningún problema. Sí aparece en el ICPC y en Codeforces. Si tu meta es la IOI, puedes saltarte esta página.
@@ -22,9 +22,9 @@ silabo: "Fuera del sílabo (excluido)"
 
 ## Concepto
 
-La suma, la resta y el producto se pueden hacer "módulo $m$" paso a paso (ver [Aritmética modular](../nivel-1/modular.md)). La **división** no: $(a / b) \bmod m$ no es $((a \bmod m) / (b \bmod m)) \bmod m$.
+La suma, la resta y el producto se pueden hacer "módulo $m$" paso a paso (ver [Aritmética modular](../nivel-1/modular.md)). Pero la **división** no: $(a / b) \bmod m$ no es $((a \bmod m) / (b \bmod m)) \bmod m$.
 
-Si $m$ es **primo** (como $10^9 + 7$) y $b$ no es múltiplo de $m$, el inverso de $b$ es el número $b^{-1}$ tal que $b \cdot b^{-1} \equiv 1 \pmod m$. Por el pequeño teorema de Fermat:
+Si $m$ es **primo** (como $10^9 + 7$) y $b$ no es múltiplo de $m$, el inverso de $b$ es el número $b^{-1}$ tal que $b \cdot b^{-1} \equiv 1 \pmod m$. Por el pequeño teorema de Fermat tenemos que:
 
 $$b^{-1} \equiv b^{\,m-2} \pmod m$$
 
@@ -32,11 +32,11 @@ y entonces
 
 $$\frac{a}{b} \equiv a \cdot b^{\,m-2} \pmod m$$
 
-Se calcula con la potencia rápida, en $O(\log m)$.
+Lo calculamos con la potencia rápida, en $O(\log m)$.
 
 ## Ejemplo resuelto
 
-**Problema.** Dados $t$ casos con $a$ y $b$ (con $b$ no múltiplo de $10^9 + 7$), imprimir $a / b$ módulo $10^9 + 7$, entendido como $a \cdot b^{-1}$.
+**Problema.** Dados $t$ casos con $a$ y $b$ (con $b$ no múltiplo de $10^9 + 7$), imprima $a / b$ módulo $10^9 + 7$, entendido como $a \cdot b^{-1}$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -74,11 +74,11 @@ int main() {
 }
 ```
 
-Para `10 2` imprime `5` (porque $10 / 2 = 5$), y para `7 3` imprime `333333338`.
+Para `10 2`, el programa imprime `5` (porque $10 / 2 = 5$), y para `7 3`, imprime `333333338`.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -96,7 +96,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Placing Rooks](https://codeforces.com/problemset/problem/1342/E) | Codeforces 1342E | 2300 | combinatoria, FFT, matemática |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 **Para pensar**
 
@@ -106,4 +106,4 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 - Usar el inverso por Fermat cuando el módulo **no es primo**: el resultado es incorrecto.
 - Calcular el inverso cuando $b$ es múltiplo de $m$ (no existe).
-- Olvidar el `% MOD` al multiplicar: `a * inverso(b)` puede desbordar.
+- Olvidar el `% MOD` al multiplicar: `a * inverso(b)` puede dar overflow.

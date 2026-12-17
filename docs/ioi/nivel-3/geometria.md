@@ -9,7 +9,7 @@ silabo: "NG, AL10"
 # Geometría computacional básica
 
 !!! abstract "En una frase"
-    Resolver problemas con puntos, vectores y polígonos usando **solo enteros**, con una herramienta central: el producto cruz.
+    Resolvemos problemas con puntos, vectores y polígonos usando **solo enteros**, con una herramienta central: el producto cruz.
 
 ## Qué cubre
 
@@ -23,7 +23,7 @@ silabo: "NG, AL10"
 
 ## Intuición
 
-Para saber si al ir de $A$ a $B$ y luego a $C$ giras a la **izquierda** o a la **derecha**, no hace falta ningún ángulo: basta un número, el producto cruz. Casi todo en geometría computacional se reduce a hacerse esa pregunta muchas veces.
+Para saber si al ir de $A$ a $B$ y luego a $C$ giramos a la **izquierda** o a la **derecha**, no hace falta ningún ángulo: nos basta un número, el producto cruz. Casi todo en geometría computacional se reduce a hacerse esa pregunta muchas veces.
 
 ## Concepto
 
@@ -41,23 +41,23 @@ Con coordenadas enteras, el resultado es exacto. Su valor absoluto es el **doble
 
 $$2 \cdot \text{área} = \left| \sum_{i=0}^{k-1} (x_i \, y_{i+1} - x_{i+1} \, y_i) \right|, \qquad P_k = P_0$$
 
-Se calcula el **doble** del área, que siempre es entero.
+Calculamos el **doble** del área, que siempre es entero.
 
 **Envolvente convexa (*convex hull*).** Es el polígono convexo más chico que contiene todos los puntos, como una liga estirada alrededor de clavos. El algoritmo de **Andrew** (cadena monótona):
 
-1. Ordena los puntos por $x$ (y luego por $y$).
-2. Recorre de izquierda a derecha armando la cadena **inferior**: antes de agregar un punto, saca el último mientras el giro **no sea a la izquierda** (`cruz <= 0`).
-3. Repite de derecha a izquierda para la cadena **superior**.
+1. Ordenamos los puntos por $x$ (y luego por $y$).
+2. Recorremos de izquierda a derecha armando la cadena **inferior**: antes de agregar un punto, sacamos el último mientras el giro **no sea a la izquierda** (`cruz <= 0`).
+3. Repetimos de derecha a izquierda para la cadena **superior**.
 
 Cuesta $O(n \log n)$, dominado por el ordenamiento.
 
-**Compresión de coordenadas.** Si los valores son enormes (hasta $10^9$) pero solo importa su **orden**, cámbialos por su posición en la lista ordenada y sin repetidos: $100, 5, 100, 7, 5$ pasa a $3, 1, 3, 2, 1$. Sirve cuando quieres usar un arreglo, un [Fenwick](fenwick.md) o un barrido de línea sobre coordenadas grandes.
+**Compresión de coordenadas.** Si los valores son enormes (hasta $10^9$) pero solo importa su **orden**, los cambiamos por su posición en la lista ordenada y sin repetidos: $100, 5, 100, 7, 5$ pasa a $3, 1, 3, 2, 1$. Nos sirve cuando queremos usar un arreglo, un [Fenwick](fenwick.md) o un barrido de línea sobre coordenadas grandes.
 
-**Barrido de línea (*sweep line*).** Imaginas una línea vertical que se mueve de izquierda a derecha, y procesas los **eventos** (por ejemplo, "empieza un segmento" o "termina un segmento") en orden de $x$, manteniendo un conjunto con lo que la línea cruza en ese momento. Es una idea general más que un algoritmo.
+**Barrido de línea (*sweep line*).** Imaginemos una línea vertical que se mueve de izquierda a derecha, y procesemos los **eventos** (por ejemplo, "empieza un segmento" o "termina un segmento") en orden de $x$, manteniendo un conjunto con lo que la línea cruza en ese momento. Es una idea general más que un algoritmo.
 
 ## Ejemplo resuelto 1: envolvente convexa y área
 
-**Problema.** Dados $n$ puntos con coordenadas enteras, imprimir cuántos vértices tiene su envolvente convexa (sin contar puntos que quedan en medio de un lado) y su área.
+**Problema.** Dados $n$ puntos con coordenadas enteras, imprima cuántos vértices tiene su envolvente convexa (sin contar puntos que quedan en medio de un lado) y su área.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -114,11 +114,11 @@ int main() {
 }
 ```
 
-Con los puntos `(0,0)`, `(4,0)`, `(4,4)`, `(0,4)` y `(2,2)` imprime `4` y `16.0`. Con `(0,0)`, `(1,0)` y `(0,1)` imprime `3` y `0.5`. Complejidad: $O(n \log n)$.
+Con los puntos `(0,0)`, `(4,0)`, `(4,4)`, `(0,4)` y `(2,2)`, el programa imprime `4` y `16.0`. Con `(0,0)`, `(1,0)` y `(0,1)`, imprime `3` y `0.5`. Complejidad: $O(n \log n)$.
 
 ## Ejemplo resuelto 2: compresión de coordenadas
 
-**Problema.** Dados $n$ valores, reemplazar cada uno por su posición (empezando en 1) entre los valores distintos ordenados.
+**Problema.** Dados $n$ valores, reemplace cada uno por su posición (empezando en 1) entre los valores distintos ordenados.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -145,11 +145,11 @@ int main() {
 }
 ```
 
-Con `5` y `100 5 100 7 5` imprime `3 1 3 2 1`. Complejidad: $O(n \log n)$.
+Con `5` y `100 5 100 7 5`, el programa imprime `3 1 3 2 1`. Complejidad: $O(n \log n)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -168,8 +168,8 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Usar `double` y `atan2` para decidir giros: los errores de redondeo dan resultados incorrectos. Usa el producto cruz con enteros.
+- Usar `double` y `atan2` para decidir giros: los errores de redondeo dan resultados incorrectos. Mejor usemos el producto cruz con enteros.
 - Usar `int` en el producto cruz: con coordenadas de $10^9$ el resultado llega a $10^{18}$ y necesita `long long`; si hay coordenadas de hasta $2 \times 10^9$, ya no cabe.
 - Olvidar los **puntos repetidos** o **todos los puntos en una misma recta**: la envolvente puede tener 1 o 2 puntos.
-- Tratar `cruz == 0` como giro válido en la envolvente: deja puntos "en medio de un lado". Aquí se usa `<= 0` para quitarlos.
-- Dividir el área entre 2 antes de tiempo y perder la mitad: guarda el **doble del área**.
+- Tratar `cruz == 0` como giro válido en la envolvente: deja puntos "en medio de un lado". Por eso usamos `<= 0` para quitarlos.
+- Dividir el área entre 2 antes de tiempo y perder la mitad: guardemos el **doble del área**.

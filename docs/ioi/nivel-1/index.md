@@ -2,7 +2,7 @@
 
 **Meta:** reconocer las técnicas que convierten un problema lento en uno rápido.
 
-**En el sílabo de la IOI:** AL2 (estrategias), AL3a (búsqueda y ordenamiento) y AL3b (pilas, colas, *heaps*). Mira la [cobertura completa](../silabo.md).
+**En el sílabo de la IOI:** AL2 (estrategias), AL3a (búsqueda y ordenamiento) y AL3b (pilas, colas, *heaps*). Podemos ver la [cobertura completa](../silabo.md).
 
 **Duración orientativa:** 2 a 3 meses, con 6 a 8 horas por semana.
 

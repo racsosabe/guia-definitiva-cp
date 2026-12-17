@@ -9,7 +9,7 @@ silabo: "AL7"
 # Gramáticas (BNF) y análisis de expresiones
 
 !!! abstract "En una frase"
-    Una gramática en notación BNF describe con reglas qué cadenas son válidas, y se puede convertir casi línea por línea en un programa recursivo que las lee y las evalúa.
+    Una gramática en notación BNF describe con reglas qué cadenas son válidas, y podemos convertirla casi línea por línea en un programa recursivo que las lee y las evalúa.
 
 ## Qué cubre
 
@@ -20,9 +20,9 @@ silabo: "AL7"
 
 ## Intuición
 
-Los enunciados a veces definen un formato con una gramática en vez de con palabras. Por ejemplo, "una expresión es un término, o una expresión seguida de `+` y un término". Esa frase se puede escribir con símbolos y se llama **BNF**. Entenderla es lo único que el sílabo de la IOI pide de gramáticas.
+Los enunciados a veces definen un formato con una gramática en vez de con palabras. Por ejemplo, "una expresión es un término, o una expresión seguida de `+` y un término". Esa frase podemos escribirla con símbolos, y eso se llama **BNF**. Entenderla es lo único que el sílabo de la IOI pide de gramáticas.
 
-La utilidad práctica es mayor: si sabes leer una gramática, sabes **programar** el análisis de lo que describe, sin parches.
+Pero la utilidad práctica es mayor: si sabemos leer una gramática, sabemos **programar** el análisis de lo que describe, sin parches.
 
 ## Concepto
 
@@ -40,11 +40,11 @@ Una gramática es un conjunto de **reglas**. Cada regla dice cómo se escribe un
 - `|` separa alternativas: o una cosa, o la otra.
 - Una regla puede nombrarse a sí misma: es una definición **recursiva**.
 
-Para saber si una cadena es válida, se intenta **derivarla** desde el símbolo inicial. El resultado es un **árbol de derivación**: la raíz es `<expr>` y las hojas son los símbolos de la cadena.
+Para saber si una cadena es válida, intentamos **derivarla** desde el símbolo inicial. El resultado es un **árbol de derivación**: la raíz es `<expr>` y las hojas son los símbolos de la cadena.
 
 ### La gramática fija las prioridades
 
-Fíjate en que la multiplicación está **más abajo** que la suma. Por eso en `2 + 3 * 4` el producto se agrupa primero: `3 * 4` es un `<termino>`, y recién después se suma. No hace falta una tabla de prioridades: la estructura de la gramática ya la contiene.
+Fijémonos en que la multiplicación está **más abajo** que la suma. Por eso en `2 + 3 * 4` el producto se agrupa primero: `3 * 4` es un `<termino>`, y recién después se suma. Así, no hace falta una tabla de prioridades, porque la estructura de la gramática ya la contiene.
 
 ### Del BNF al código: el análisis recursivo
 
@@ -55,11 +55,11 @@ La técnica se llama **análisis descendente recursivo**:
 3. Un símbolo dentro de otra regla se convierte en una llamada a su función.
 4. Una variable global `pos` guarda en qué carácter va la lectura.
 
-Una regla con recursión **por la izquierda** (como `<expr> ::= <expr> "+" <termino>`) no se puede escribir tal cual, porque `expr()` se llamaría a sí misma sin consumir nada, para siempre. Se reemplaza por un **bucle**: se lee un `<termino>` y, mientras el siguiente carácter sea `+` o `-`, se lee otro `<termino>` y se acumula el resultado.
+Una regla con recursión **por la izquierda** (como `<expr> ::= <expr> "+" <termino>`) no podemos escribirla tal cual, porque `expr()` se llamaría a sí misma sin consumir nada, para siempre. Entonces la reemplazamos por un **bucle**: leemos un `<termino>` y, mientras el siguiente carácter sea `+` o `-`, leemos otro `<termino>` y acumulamos el resultado.
 
 ## Ejemplo resuelto
 
-**Problema.** Dada una expresión con enteros no negativos, paréntesis, `+`, `-`, `*` y signo menos unario, imprimir su valor. Los espacios se ignoran.
+**Problema.** Dada una expresión con enteros no negativos, paréntesis, `+`, `-`, `*` y signo menos unario, imprima su valor. Los espacios se ignoran.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -125,7 +125,7 @@ int main() {
 Con `2 + 3 * 4` imprime `14`. Con `(2 + 3) * 4` imprime `20`. Con `-(1 - 5) * 2` imprime `8`.
 
 !!! note "Orden de las llamadas"
-    Mira cómo se evalúa `2 + 3 * 4`: `expr` llama a `termino`, que llama a `factor` y lee el `2`. Como el siguiente carácter es `+`, `termino` termina y `expr` lee otro `termino`: este lee el `3`, ve el `*` y lee el `4`. El producto `12` se calcula **antes** de que `expr` lo sume al `2`.
+    Veamos cómo se evalúa `2 + 3 * 4`: `expr` llama a `termino`, que llama a `factor` y lee el `2`. Como el siguiente carácter es `+`, `termino` termina y `expr` lee otro `termino`: este lee el `3`, ve el `*` y lee el `4`. El producto `12` se calcula **antes** de que `expr` lo sume al `2`.
 
 ## Otros usos de las gramáticas
 
@@ -138,7 +138,7 @@ Con `2 + 3 * 4` imprime `14`. Con `(2 + 3) * 4` imprime `20`. Con `-(1 - 5) * 2`
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -158,7 +158,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Escribir `expr` con recursión por la izquierda: la función se llama a sí misma sin avanzar y la pila se desborda. Usa un bucle.
+- Escribir `expr` con recursión por la izquierda: la función se llama a sí misma sin avanzar y la pila se desborda. Usemos un bucle.
 - No avanzar `pos` al leer un carácter, y quedarse en un bucle infinito.
 - Evaluar de derecha a izquierda: `10 - 3 - 2` debe dar $5$, no $9$. El bucle acumula de izquierda a derecha.
 - Olvidar el signo menos unario (`-(3 + 1)`) o los espacios que el enunciado permite.

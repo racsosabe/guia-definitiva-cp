@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Isomorfismo de árboles
 
 !!! abstract "En una frase"
-    Para decidir si dos árboles son **isomorfos** (iguales salvo renombrar vértices), se calcula una **forma canónica**: a cada subárbol se le asigna un número según la lista ordenada de los números de sus hijos; árboles con la misma raíz canónica son isomorfos.
+    Para decidir si dos árboles son **isomorfos** (iguales salvo renombrar vértices), calculamos una **forma canónica**: a cada subárbol le asignamos un número según la lista ordenada de los números de sus hijos; árboles con la misma raíz canónica son isomorfos.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Dos árboles con raíz son isomorfos si las raíces tienen "el mismo conjunto de subárboles hijos, salvo isomorfismo". Eso es **recursivo**: describe cada subárbol por el **multiconjunto** de formas de sus hijos. Si a cada multiconjunto distinto se le da un número único, comparar dos árboles es comparar dos números.
+Dos árboles con raíz son isomorfos si las raíces tienen "el mismo conjunto de subárboles hijos, salvo isomorfismo". Eso es **recursivo**: describimos cada subárbol por el **multiconjunto** de formas de sus hijos. Y si a cada multiconjunto distinto le damos un número único, comparar dos árboles es comparar dos números.
 
 ## Concepto
 
@@ -27,26 +27,26 @@ Dos árboles con raíz son isomorfos si las raíces tienen "el mismo conjunto de
 
 Para cada vértice $v$:
 
-1. Calcula recursivamente el número de cada hijo.
-2. **Ordena** esa lista (el orden de los hijos no importa).
-3. Busca la lista en un `map<vector<int>, int>`: si ya existe, ese es el número de $v$; si no, asígnale uno nuevo.
+1. Calculamos recursivamente el número de cada hijo.
+2. **Ordenamos** esa lista (el orden de los hijos no importa).
+3. Buscamos la lista en un `map<vector<int>, int>`: si ya existe, ese es el número de $v$; si no, le asignamos uno nuevo.
 
 Dos subárboles son isomorfos **si y solo si** reciben el mismo número. El costo total es $O(n \log n)$ por árbol, porque las listas suman $n - 1$ elementos. El `map` se **comparte** entre todos los árboles para poder compararlos.
 
 ### Sin raíz
 
-Un árbol sin raíz tiene **uno o dos centros** (se obtienen quitando hojas por capas). Se enraíza en cada centro; dos árboles son isomorfos si las formas obtenidas coinciden (ordenando el par de números cuando hay dos centros).
+Un árbol sin raíz tiene **uno o dos centros** (se obtienen quitando hojas por capas). Enraizamos en cada centro; dos árboles son isomorfos si las formas obtenidas coinciden (ordenando el par de números cuando hay dos centros).
 
 ### Alternativa con *hashing*
 
-Asigna a cada subárbol un hash polinomial o un hash por combinación de los hashes de los hijos (ordenados o con una función simétrica como suma de $h(\text{hijo})$ con una función de mezcla aleatoria). Es más corto de escribir, pero admite colisiones.
+Asignamos a cada subárbol un hash polinomial o un hash por combinación de los hashes de los hijos (ordenados o con una función simétrica como suma de $h(\text{hijo})$ con una función de mezcla aleatoria). Es más corto de escribir, pero admite colisiones.
 
 !!! warning "Profundidad de la recursión"
-    En árboles con forma de cadena de $2 \cdot 10^5$ vértices, la recursión de `canon` desborda la pila de Windows (~1 MB). Para esos casos, procesa los vértices en **orden inverso del BFS** (de las hojas hacia la raíz) sin recursión.
+    En árboles con forma de cadena de $2 \cdot 10^5$ vértices, la recursión de `canon` desborda la pila de Windows (~1 MB). Para esos casos, procesemos los vértices en **orden inverso del BFS** (de las hojas hacia la raíz) sin recursión.
 
 ## Ejemplo resuelto
 
-**Problema.** Se dan $T$ árboles sin raíz. Para cada uno, imprimir el índice del **primer** árbol isomorfo a él (puede ser él mismo).
+**Problema.** Se dan $T$ árboles sin raíz. Para cada uno, imprima el índice del **primer** árbol isomorfo a él (puede ser él mismo).
 
 ```cpp
 #include <bits/stdc++.h>
@@ -124,7 +124,7 @@ Comprobé el programa contra una forma canónica independiente (mínimo sobre to
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -142,12 +142,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Case of Computer Network](https://codeforces.com/problemset/problem/555/E) | Codeforces 555E | 2800 | DFS, grafos, árboles <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **No ordenar los hijos**: dos árboles iguales con los hijos en otro orden salen distintos.
 - **Un `map` por árbol** en lugar de uno compartido: los números no son comparables entre árboles.
 - **Enraizar en un vértice cualquiera** al comparar árboles sin raíz.
-- **Ignorar el caso de dos centros**: el id depende de cuál se elija como raíz; ordena el par.
+- **Ignorar el caso de dos centros**: el id depende de cuál se elija como raíz; ordenemos el par.
 - **Usar hashes débiles** (suma simple) y ser víctima de colisiones.

@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Leer líneas con `stringstream` y la biblioteca `<algorithm>`
 
 !!! abstract "En una frase"
-    `getline` junto con `stringstream` permite leer entradas cuyo formato depende de **líneas** (no de una cantidad conocida), y `<algorithm>` trae decenas de funciones que te ahorran bucles y errores.
+    Con `getline` y `stringstream` podemos leer entradas cuyo formato depende de **líneas** (no de una cantidad conocida), y `<algorithm>` nos trae decenas de funciones que ahorran bucles y errores.
 
 ## Qué cubre
 
@@ -18,16 +18,16 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Algunos problemas dicen "en cada línea hay una lista de enteros" sin dar su tamaño. `cin >> x` no distingue los saltos de línea: lee hasta agotar la entrada. Hay que **leer la línea completa** y luego procesarla por separado.
+Algunos problemas dicen "en cada línea hay una lista de enteros" sin dar su tamaño. Notemos que `cin >> x` no distingue los saltos de línea: lee hasta agotar la entrada. Entonces, lo que hacemos es **leer la línea completa** y luego procesarla por separado. Es un caso muy común, y con `stringstream` se resuelve en pocas líneas.
 
 ## Concepto
 
 ### `stringstream`
 
-`stringstream ss(linea)` convierte un `string` en una fuente de lectura: después, `ss >> x` se comporta como `cin >> x`, pero termina cuando se acaba **esa línea**.
+Con `stringstream ss(linea)` convertimos un `string` en una fuente de lectura: después, `ss >> x` se comporta como `cin >> x`, pero termina cuando se acaba **esa línea**.
 
 !!! warning "Mezclar `cin >>` y `getline`"
-    Después de `cin >> n`, el salto de línea sigue pendiente, y el siguiente `getline` lee una línea **vacía**. Lee `n` con `getline` y conviértelo con `stoi`, o descarta el resto con `cin.ignore()`.
+    Ten cuidado: después de `cin >> n`, el salto de línea sigue pendiente, por lo que el siguiente `getline` lee una línea **vacía**. Lee `n` con `getline` y conviértelo con `stoi`, o descarta el resto con `cin.ignore()`.
 
 ### Funciones de `<algorithm>`
 
@@ -49,7 +49,7 @@ Algunos problemas dicen "en cada línea hay una lista de enteros" sin dar su tam
 
 ### Líneas con cantidad desconocida
 
-**Problema.** La primera línea trae $T$. Después hay $T$ líneas, cada una con una lista de enteros de largo desconocido. Para cada línea, imprimir cuántos números tiene y cuánto suman.
+**Problema.** La primera línea trae $T$. Después hay $T$ líneas, cada una con una lista de enteros de largo desconocido. Para cada línea, imprima cuántos números tiene y cuánto suman.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -116,11 +116,11 @@ int main() {
 }
 ```
 
-`next_permutation` empieza desde el arreglo **ordenado** para generar todas las permutaciones sin repetir. Con elementos repetidos, no repite permutaciones iguales. `unique` solo quita duplicados consecutivos: por eso se ordena antes.
+Notemos que `next_permutation` debe empezar desde el arreglo **ordenado** para generar todas las permutaciones sin repetir. Con elementos repetidos, tampoco repite permutaciones iguales. Por otro lado, `unique` solo quita duplicados consecutivos, por lo que debemos ordenar antes.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -138,12 +138,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Logging](https://codeforces.com/problemset/problem/16/D) | Codeforces 16D | 1900 | implementación, strings <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **`getline` justo después de `cin >> n`**: lee una línea vacía. Consume el salto de línea antes.
-- **`accumulate(..., 0)` con `long long`**: la suma se calcula con `int` y se desborda. Usa `0LL`.
+- **`getline` justo después de `cin >> n`**: lee una línea vacía. Hay que consumir el salto de línea antes.
+- **`accumulate(..., 0)` con `long long`**: la suma se calcula con `int` y tenemos overflow. Usa `0LL`.
 - **`lower_bound` en un rango sin ordenar**: no falla, pero responde cualquier cosa.
 - **`unique` sin ordenar antes**, o sin `erase`: `unique` no cambia el tamaño del `vector`, solo reubica los elementos.
 - **Olvidar `\r` en Windows**: si la entrada trae `\r\n`, la última palabra de cada línea puede terminar con `\r`.

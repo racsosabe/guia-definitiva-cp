@@ -22,11 +22,11 @@ La **Olimpiada Peruana de Informática (OPI)**, organizada por la UTEC, es la v�
 La plataforma en la que se rinden las fases la indica cada convocatoria: revísala antes de inscribirte. El ranking se decide por puntaje; la penalidad de tiempo solo desempata.
 
 !!! danger "Prohibido el uso de IA generativa"
-    La página oficial indica que usar IA generativa para resolver problemas elimina al participante de la competencia y de competencias futuras. Entrena resolviendo tú mismo.
+    La página oficial indica que usar IA generativa para resolver problemas elimina al participante de la competencia y de competencias futuras. Entrenemos resolviendo los problemas nosotros mismos.
 
 ## Qué se evalúa
 
-La OPI indica tomar el **sílabo de la IOI** como referencia de temas: [ioinformatics.org/page/syllabus/12](https://ioinformatics.org/page/syllabus/12). El [track IOI](../ioi/index.md) de esta guía se basa en él: mira la [cobertura del sílabo](../ioi/silabo.md).
+La OPI indica tomar el **sílabo de la IOI** como referencia de temas: [ioinformatics.org/page/syllabus/12](https://ioinformatics.org/page/syllabus/12). El [track IOI](../ioi/index.md) de esta guía se basa en él, y podemos ver la [cobertura del sílabo](../ioi/silabo.md).
 
 ## Material oficial de preparación
 
@@ -37,8 +37,8 @@ La propia OPI recomienda:
 
 ## Cómo encaja con IOI y OII
 
-- **OII** (Olimpiada Iberoamericana de Informática): se rinde de forma sincronizada, en sedes de los países participantes. Según la OPI, clasifican los primeros 15 de la Fase 2.
-- **IOI**: la OPI figura como parte del proceso de selección. La página oficial no detalla el procedimiento exacto de selección de la delegación IOI, así que consúltalo en el reglamento de la convocatoria.
+- **OII** (Olimpiada Iberoamericana de Informática): se rinde **en línea**, de forma sincronizada con los demás países participantes. Según la OPI, clasifican los primeros 15 de la Fase 2.
+- **IOI**: la OPI figura como parte del proceso de selección. La página oficial no detalla el procedimiento exacto de selección de la delegación IOI, así que consultémoslo en el reglamento de la convocatoria.
 
 ## Qué hacer ahora
 

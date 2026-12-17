@@ -97,6 +97,7 @@ nav:
       - Panorama del circuito: peru/panorama.md
       - OPI → IOI y OII: peru/opi.md
       - ICPC desde Perú: peru/icpc-peru.md
+      - Salón de la fama: peru/salon-de-la-fama.md
   - Track IOI:
       - Cómo funciona el track: ioi/index.md
       - Cobertura del sílabo de la IOI: ioi/silabo.md
@@ -265,6 +266,10 @@ nav:
           - icpc/nivel-3/lucas.md
           - icpc/nivel-3/small-to-large.md
           - icpc/nivel-3/conectividad-offline.md
+          - icpc/nivel-3/interseccion-semiplanos.md
+          - icpc/nivel-3/interpolacion-lagrange.md
+          - icpc/nivel-3/hopcroft-karp.md
+          - icpc/nivel-3/aliens-trick.md
       - Entrenar en equipo: icpc/equipo.md
       - Notebook del equipo: icpc/notebook.md
   - Temas:

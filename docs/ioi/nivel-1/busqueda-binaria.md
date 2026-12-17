@@ -9,18 +9,18 @@ silabo: "AL3a"
 # Búsqueda binaria
 
 !!! abstract "En una frase"
-    Si una condición pasa de "falso" a "verdadero" una sola vez, puedes encontrar el punto de cambio en $O(\log n)$ en vez de revisar todo.
+    Si una condición pasa de "falso" a "verdadero" una sola vez, podemos encontrar el punto de cambio en $O(\log n)$ en vez de revisar todo.
 
 ## Intuición
 
-Adivinar un número del 1 al 1 000 con respuestas "más alto / más bajo": preguntas por la mitad y descartas la otra mitad. Con 10 preguntas basta, porque $2^{10}$ = 1 024.
+Pensemos en adivinar un número del 1 al 1 000 con respuestas "más alto / más bajo". ¿Cuál es la mejor pregunta? La del medio: así descartamos la otra mitad. Con 10 preguntas basta, porque $2^{10} = 1\,024$. Esa misma idea es la que vamos a programar.
 
 ## Concepto
 
-Se usa en dos situaciones:
+Usamos la búsqueda binaria en dos situaciones:
 
 1. **Buscar en un arreglo ordenado.** En C++: `lower_bound` y `upper_bound`.
-2. **Buscar la mejor respuesta.** Si puedes escribir una función `ok(x)` que sea monótona (falso, falso, …, verdadero, verdadero), buscas el primer $x$ con `ok(x) = verdadero`. Es la **búsqueda binaria sobre la respuesta**.
+2. **Buscar la mejor respuesta.** Si podemos escribir una función `ok(x)` que sea monótona (falso, falso, …, verdadero, verdadero), buscamos el primer $x$ con `ok(x) = verdadero`. Es la **búsqueda binaria sobre la respuesta**.
 
 ## Código plantilla
 
@@ -50,7 +50,7 @@ while (lo < hi) {
 
 **Problema.** Hay $n$ máquinas; la máquina $i$ fabrica un producto cada $k_i$ segundos. ¿Cuál es el tiempo mínimo para fabricar $t$ productos?
 
-**Idea.** Dado un tiempo $x$, la máquina $i$ fabrica $x / k_i$ productos. La función `ok(x) = suma de (x / k_i) >= t` es monótona: si funciona con $x$, funciona con más tiempo. Buscamos el primer $x$ que cumple.
+**Idea.** Dado un tiempo $x$, la máquina $i$ fabrica $x / k_i$ productos. Notemos que la función `ok(x) = suma de (x / k_i) >= t` es monótona: si funciona con $x$, funciona con más tiempo. Por lo que buscamos el primer $x$ que cumple.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -91,7 +91,7 @@ Complejidad: $O(n \log(hi))$, unos 60 pasos de búsqueda por n evaluaciones.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -114,7 +114,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- **Bucle infinito** por mal manejo de `mid`: si usas `hi = mid` y `lo = mid + 1`, usa `mid = lo + (hi - lo) / 2`. Si usas `lo = mid`, necesitas `mid` redondeado hacia arriba.
-- **Desbordamiento** al hacer `(lo + hi) / 2` con valores muy grandes; usa `lo + (hi - lo) / 2`.
-- **Función no monótona:** si `ok(x)` no cambia una sola vez, la búsqueda binaria no funciona.
+- **Bucle infinito** por mal manejo de `mid`: si usamos `hi = mid` y `lo = mid + 1`, tomamos `mid = lo + (hi - lo) / 2`. Si usamos `lo = mid`, necesitamos `mid` redondeado hacia arriba.
+- **Overflow** al hacer `(lo + hi) / 2` con valores muy grandes; usemos `lo + (hi - lo) / 2`.
+- **Función no monótona:** si `ok(x)` no cambia una sola vez, la búsqueda binaria no funciona, y no nos avisa que falló.
 - Poner un `hi` demasiado pequeño y que la respuesta quede fuera del rango.

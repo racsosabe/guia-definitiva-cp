@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Descomposición en raíz, algoritmo de Mo y mínimo deslizante
 
 !!! abstract "En una frase"
-    Partir el arreglo en bloques de tamaño $\sqrt{n}$ da operaciones de $O(\sqrt{n})$ para problemas donde no hay estructura "bonita"; el algoritmo de **Mo** responde consultas de rango *offline* reordenándolas, y la **cola monótona** da el mínimo de cada ventana en $O(n)$.
+    Si partimos el arreglo en bloques de tamaño $\sqrt{n}$, obtenemos operaciones de $O(\sqrt{n})$ para problemas donde no hay estructura "bonita"; con el algoritmo de **Mo** respondemos consultas de rango *offline* reordenándolas, y con la **cola monótona** obtenemos el mínimo de cada ventana en $O(n)$.
 
 ## Qué cubre
 
@@ -19,13 +19,13 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Hay consultas de rango que no encajan en un Fenwick ni en un *segment tree*: "¿cuántos valores **distintos** hay en $[l, r]$?" no se combina bien a partir de dos mitades. Pero si ya conoces la respuesta de $[l, r]$, pasar a $[l, r+1]$ o $[l+1, r]$ es **barato**. Mo ordena las consultas para que el puntero se mueva poco.
+Hay consultas de rango que no encajan en un Fenwick ni en un *segment tree*: "¿cuántos valores **distintos** hay en $[l, r]$?" no se combina bien a partir de dos mitades. Pero si ya conocemos la respuesta de $[l, r]$, pasar a $[l, r+1]$ o $[l+1, r]$ es **barato**. Entonces, Mo ordena las consultas para que el puntero se mueva poco.
 
 ## Concepto
 
 ### Descomposición en raíz
 
-Se divide el arreglo en bloques de tamaño $B \approx \sqrt{n}$ y se guarda un resumen por bloque (suma, mínimo, etc.). Una operación de rango toca:
+Dividimos el arreglo en bloques de tamaño $B \approx \sqrt{n}$ y guardamos un resumen por bloque (suma, mínimo, etc.). Una operación de rango toca:
 
 - como mucho dos bloques **parciales**, elemento por elemento: $O(B)$;
 - los bloques **completos** de en medio, en $O(1)$ cada uno (usando un valor perezoso por bloque): $O(n / B)$.
@@ -34,26 +34,26 @@ Con $B = \sqrt{n}$, cada operación cuesta $O(\sqrt{n})$. Es más lenta que un *
 
 ### Algoritmo de Mo
 
-1. Lee todas las consultas $(l, r)$ (modo *offline*).
-2. Ordénalas por el **bloque** de $l$ (tamaño $B$) y, dentro del bloque, por $r$ (en zigzag).
-3. Mueve dos punteros $L, R$ de una consulta a la siguiente, agregando y quitando elementos y manteniendo la respuesta actual.
+1. Leemos todas las consultas $(l, r)$ (modo *offline*).
+2. Las ordenamos por el **bloque** de $l$ (tamaño $B$) y, dentro del bloque, por $r$ (en zigzag).
+3. Movemos dos punteros $L, R$ de una consulta a la siguiente, agregando y quitando elementos y manteniendo la respuesta actual.
 
 El puntero $R$ se mueve $O(n)$ por bloque, así que $O(n \cdot n/B)$ en total; $L$ se mueve $O(B)$ por consulta: $O(qB)$. Con $B = n / \sqrt{q}$, el total es $O(n\sqrt{q})$.
 
 !!! warning "El orden de movimiento importa"
-    Primero **expande** ($L$ hacia la izquierda y $R$ hacia la derecha) y después **contrae**. Si contraes primero, el rango actual puede quedar con $L > R$ y el contador pasa por valores negativos.
+    Primero **expandimos** ($L$ hacia la izquierda y $R$ hacia la derecha) y después **contraemos**. Si contraemos primero, el rango actual puede quedar con $L > R$ y el contador pasa por valores negativos.
 
 Funciona cuando se puede **agregar y quitar** un elemento en $O(1)$: contar distintos, sumar con repeticiones, etc.
 
 ### Mínimo deslizante (cola monótona)
 
-Para el mínimo de cada ventana de largo $k$ se mantiene una cola doble de **índices** con los valores **crecientes**. Al llegar un nuevo elemento, se sacan del final los que son $\ge$ que él (nunca serán el mínimo, porque él es menor y sale después); el frente es el mínimo, y se saca del frente cuando sale de la ventana. Cada índice entra y sale una vez: $O(n)$.
+Para el mínimo de cada ventana de largo $k$ mantenemos una cola doble de **índices** con los valores **crecientes**. Cuando llega un nuevo elemento, sacamos del final los que son $\ge$ que él (nunca serán el mínimo, porque él es menor y sale después); el frente es el mínimo, y lo sacamos cuando sale de la ventana. Cada índice entra y sale una vez: $O(n)$.
 
 ## Ejemplo resuelto
 
 ### Suma de rango con actualización de rango, por bloques
 
-**Problema.** Un arreglo y operaciones: sumar $v$ a todos los elementos de $[l, r]$, o consultar la suma de $[l, r]$.
+**Problema.** Dado un arreglo y operaciones: sumar $v$ a todos los elementos de $[l, r]$, o consultar la suma de $[l, r]$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -160,7 +160,7 @@ Con $n = q = 2 \cdot 10^5$ y valores hasta $10^6$ terminó en menos de un segund
 
 ### Mínimo de cada ventana
 
-**Problema.** Imprimir el mínimo de cada ventana de $k$ elementos consecutivos.
+**Problema.** Imprima el mínimo de cada ventana de $k$ elementos consecutivos.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -187,7 +187,7 @@ Probé los tres programas contra una versión ingenua en 200 a 300 casos aleator
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -205,12 +205,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Little Elephant and Strings](https://codeforces.com/problemset/problem/204/E) | Codeforces 204E | 2800 | estructuras de datos, implementación, estructuras de sufijos, dos punteros <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Elegir $B = \sqrt{n}$ en Mo con pocas consultas**: el tamaño óptimo es $n / \sqrt{q}$.
 - **Contraer antes de expandir** en Mo (ver la advertencia).
 - **Olvidar el orden en zigzag**: sin él, el puntero $R$ retrocede de golpe al inicio de cada bloque.
-- **Bloques incompletos** en la descomposición: el último bloque puede quedar a medias y romper `suma_bloque[b] += v * B`; reserva espacio hasta completarlo.
+- **Bloques incompletos** en la descomposición: el último bloque puede quedar a medias y romper `suma_bloque[b] += v * B`; reservemos espacio hasta completarlo.
 - **Usar $O(\sqrt{n})$ cuando basta $O(\log n)$**: si la operación se combina bien, un *segment tree* es mejor.

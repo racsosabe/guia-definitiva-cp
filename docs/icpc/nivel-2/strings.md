@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo (excluido)"
 # Strings: función Z y *hashing*
 
 !!! abstract "En una frase"
-    Buscar un patrón dentro de un texto, y comparar subcadenas en $O(1)$, sin revisar carácter por carácter.
+    Buscamos un patrón dentro de un texto, y comparamos subcadenas en $O(1)$, sin revisar carácter por carácter.
 
 !!! warning "Este tema NO está en el sílabo de la IOI"
     El sílabo de la IOI excluye de forma explícita los **algoritmos y estructuras de datos para strings**, como KMP, el *hashing* de Rabin-Karp, los arreglos de sufijos y Aho-Corasick; la función Z cae en esa misma familia. Solo incluye la búsqueda de subcadenas ingenua y los [*tries*](tries.md). Esta página es para el ICPC y Codeforces.
@@ -22,11 +22,11 @@ silabo: "Fuera del sílabo (excluido)"
 
 ## Intuición
 
-Buscar un patrón de longitud $m$ en un texto de longitud $n$ comparando en cada posición cuesta $O(nm)$. La función Z (y KMP) reutilizan lo ya comparado y lo bajan a $O(n + m)$. El *hashing* resume cada subcadena en un número, y comparar números es instantáneo.
+Si buscamos un patrón de longitud $m$ en un texto de longitud $n$ comparando en cada posición, el costo es $O(nm)$. ¿Podemos hacerlo mejor? Sí: la función Z (y KMP) reutilizan lo ya comparado y lo bajan a $O(n + m)$. Por su parte, el *hashing* resume cada subcadena en un número, y comparar números es instantáneo.
 
 ## Concepto
 
-**Función Z.** Para una cadena $s$, `z[i]` es la longitud del prefijo más largo de $s$ que también empieza en la posición $i$. Para buscar el patrón $p$ en el texto $t$, calcula `Z` de `p + '#' + t` (con un separador que no aparezca en ninguna). Cada `z[i] == |p|` marca una aparición.
+**Función Z.** Para una cadena $s$, `z[i]` es la longitud del prefijo más largo de $s$ que también empieza en la posición $i$. Para buscar el patrón $p$ en el texto $t$, calculamos `Z` de `p + '#' + t` (con un separador que no aparezca en ninguna). Cada `z[i] == |p|` marca una aparición.
 
 ```cpp
 vector<int> zfunc(const string &s) {
@@ -49,11 +49,11 @@ vector<int> zfunc(const string &s) {
 ```
 
 !!! warning "Colisiones"
-    Dos cadenas distintas pueden tener el mismo *hash*. Usa un módulo grande (por ejemplo $2^{61} - 1$) y una base **aleatoria**, o dos módulos a la vez. Un módulo pequeño fijo es fácil de romper con casos adversarios.
+    Dos cadenas distintas pueden tener el mismo *hash*. Usemos un módulo grande (por ejemplo $2^{61} - 1$) y una base **aleatoria**, o dos módulos a la vez. Un módulo pequeño fijo es fácil de romper con casos adversarios.
 
 ## Ejemplo resuelto
 
-**Problema.** Dados un texto y un patrón, contar cuántas veces aparece el patrón en el texto.
+**Problema.** Dados un texto y un patrón, cuente cuántas veces aparece el patrón en el texto.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -87,11 +87,11 @@ int main() {
 }
 ```
 
-Para el texto `saippuakauppias` y el patrón `pp` imprime `2`. Complejidad: $O(n + m)$.
+Para el texto `saippuakauppias` y el patrón `pp`, el programa imprime `2`. Complejidad: $O(n + m)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -109,7 +109,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Anthem of Berland](https://codeforces.com/problemset/problem/808/G) | Codeforces 808G | 2300 | DP, strings |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 

@@ -3,7 +3,7 @@
 La ruta del track ICPC son sus **cuatro niveles**, en orden. Cada nivel agrupa temas afines y marca cuáles ya tienen página. Los temas que comparte con el [track IOI](../ioi/index.md) muestran el mismo texto, así que si ya avanzaste por allá, solo marca lo que ya sabes.
 
 !!! tip "Para ir más allá"
-    Si un tema te queda corto, complementa con [CP-Algorithms](https://cp-algorithms.com/) y [USACO Guide](https://usaco.guide/).
+    Si un tema nos queda corto, complementemos con [CP-Algorithms](https://cp-algorithms.com/) y [USACO Guide](https://usaco.guide/).
 
 ## Antes de empezar
 

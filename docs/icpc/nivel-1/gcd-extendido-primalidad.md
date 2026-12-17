@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # MCD extendido y test de primalidad (Miller-Rabin)
 
 !!! abstract "En una frase"
-    El algoritmo de Euclides extendido encuentra $x, y$ con $ax + by = \gcd(a, b)$ (y con eso, inversos modulares con módulo cualquiera); Miller-Rabin decide si un número de hasta $10^{18}$ es primo en una fracción de milisegundo.
+    Con el algoritmo de Euclides extendido encontramos $x, y$ con $ax + by = \gcd(a, b)$ (y con eso, inversos modulares con módulo cualquiera); con Miller-Rabin decidimos si un número de hasta $10^{18}$ es primo en una fracción de milisegundo.
 
 ## Qué cubre
 
@@ -21,14 +21,14 @@ silabo: "Fuera del sílabo"
 
 La criba de Eratóstenes y la prueba por $\sqrt{n}$ de [Divisibilidad](divisibilidad.md) no alcanzan en dos situaciones:
 
-- Hay que resolver $ax + by = c$ o dividir módulo un número compuesto: necesitas los coeficientes de Bézout.
+- Tenemos que resolver $ax + by = c$ o dividir módulo un número compuesto: necesitamos los coeficientes de Bézout.
 - Te dan un número de $10^{18}$ y debes saber si es primo: $\sqrt{n} = 10^9$ es demasiado.
 
 ## Concepto
 
 ### Euclides extendido
 
-Euclides calcula $\gcd(a, b) = \gcd(b, a \bmod b)$. Si ya tienes $x_1, y_1$ con $b x_1 + (a \bmod b) y_1 = g$, como $a \bmod b = a - \lfloor a/b \rfloor b$:
+Euclides calcula $\gcd(a, b) = \gcd(b, a \bmod b)$. Si ya tenemos $x_1, y_1$ con $b x_1 + (a \bmod b) y_1 = g$, como $a \bmod b = a - \lfloor a/b \rfloor b$:
 
 $$a \cdot y_1 + b \cdot \left(x_1 - \left\lfloor \tfrac{a}{b} \right\rfloor y_1\right) = g$$
 
@@ -42,16 +42,16 @@ así que $x = y_1$ e $y = x_1 - \lfloor a/b \rfloor y_1$. El caso base es $b = 0
 
 Si $n$ es primo y $n - 1 = d \cdot 2^s$ con $d$ impar, para cualquier base $a$ coprima con $n$ ocurre una de dos cosas: $a^d \equiv 1 \pmod n$, o $a^{d \cdot 2^r} \equiv -1 \pmod n$ para algún $0 \le r < s$. Si **ninguna** ocurre, $n$ es compuesto con certeza (*a* es un "testigo").
 
-Con las **12 primeras bases primas** ($2, 3, \dots, 37$) el test es **determinista para todo $n < 2^{64}$**. Cada base cuesta $O(\log n)$ multiplicaciones modulares; con `__int128` se evita el desbordamiento.
+Con las **12 primeras bases primas** ($2, 3, \dots, 37$) el test es **determinista para todo $n < 2^{64}$**. Cada base cuesta $O(\log n)$ multiplicaciones modulares; con `__int128` evitamos el overflow.
 
 !!! note "Por qué hace falta más de una base"
-    Existen compuestos que parecen primos para una base concreta (por ejemplo, 561 y 1105 son *pseudoprimos de Fermat*). Con varias bases fijas, se ha demostrado que ninguno sobrevive por debajo de $2^{64}$.
+    Notemos que existen compuestos que parecen primos para una base concreta (por ejemplo, 561 y 1105 son *pseudoprimos de Fermat*). Pero con varias bases fijas se ha demostrado que ninguno sobrevive por debajo de $2^{64}$.
 
 ## Ejemplo resuelto
 
 ### Euclides extendido, diofántica e inverso
 
-**Problema.** Resolver $ax + by = c$ en enteros, o decir que no hay solución, y calcular inversos módulo 10.
+**Problema.** Resuelva $ax + by = c$ en enteros, o diga que no hay solución, y calcule inversos módulo 10.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -98,7 +98,7 @@ int main() {
 
 ### Miller-Rabin
 
-**Problema.** Para cada uno de $q$ números ($< 2^{64}$), decir si es primo.
+**Problema.** Para cada uno de $q$ números ($< 2^{64}$), diga si es primo.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -153,7 +153,7 @@ Probé el programa contra una prueba por división en los primeros 3000 enteros,
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -171,12 +171,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Reverse Card (Hard Version)](https://codeforces.com/problemset/problem/1967/B2) | Codeforces 1967B2 | 2200 | fuerza bruta, matemática, teoría de números <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Desbordar al multiplicar módulo $n$ grande.** Con $n$ cerca de $10^{18}$, `a * b` no cabe en 64 bits: usa `__int128` (como `mulmod`).
-- **No ajustar el signo del inverso.** `x` puede salir negativo: normaliza con `((x % m) + m) % m`.
+- **Desbordar al multiplicar módulo $n$ grande.** Con $n$ cerca de $10^{18}$, `a * b` no cabe en 64 bits: usemos `__int128` (como `mulmod`).
+- **No ajustar el signo del inverso.** `x` puede salir negativo: normalicemos con `((x % m) + m) % m`.
 - **Usar Fermat para el inverso con módulo compuesto.** Solo vale si el módulo es primo.
 - **Miller-Rabin con bases insuficientes.** Con menos de las 12 bases listadas no hay garantía para $n$ de 64 bits; con las 7 bases $\{2, 325, 9375, 28178, 450775, 9780504, 1795265022\}$ también se cumple, pero requiere reducir cada base módulo $n$.
 - **Olvidar los casos pequeños**: el programa revisa divisibilidad por las bases antes de la prueba; sin eso, $n = 2, 3, 5, \dots$ fallan.

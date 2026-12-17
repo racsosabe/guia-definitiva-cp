@@ -9,7 +9,7 @@ silabo: "AL3a"
 # Caminos mínimos: Bellman-Ford y Floyd-Warshall
 
 !!! abstract "En una frase"
-    Dos algoritmos de caminos mínimos que hacen lo que [Dijkstra](dijkstra.md) no puede: aceptar aristas con peso **negativo** (Bellman-Ford) y calcular la distancia entre **todos los pares** de nodos (Floyd-Warshall).
+    Veremos dos algoritmos de caminos mínimos que hacen lo que [Dijkstra](dijkstra.md) no puede: aceptar aristas con peso **negativo** (Bellman-Ford) y calcular la distancia entre **todos los pares** de nodos (Floyd-Warshall).
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "AL3a"
 
 ## Intuición
 
-[Dijkstra](dijkstra.md) fija un nodo y no se vuelve a equivocar con él, porque asume que sumar una arista nunca acorta un camino. Con pesos negativos eso es falso, y hay que ser más cuidadoso.
+[Dijkstra](dijkstra.md) fija un nodo y no se vuelve a equivocar con él, porque asume que sumar una arista nunca acorta un camino. Pero con pesos negativos eso es falso, así que tenemos que ser más cuidadosos.
 
 ## Concepto
 
@@ -29,13 +29,13 @@ silabo: "AL3a"
 | **Bellman-Ford** | Un origen, pesos de cualquier signo; detecta ciclos negativos | $O(n \cdot m)$ |
 | **Floyd-Warshall** | **Todos** los pares, pesos de cualquier signo | $O(n^3)$ |
 
-**Bellman-Ford.** Relaja todas las aristas $n - 1$ veces: `si dist[u] + w < dist[v], entonces dist[v] = dist[u] + w`. Un camino mínimo sin ciclos tiene a lo sumo $n - 1$ aristas, así que $n - 1$ rondas bastan. Si en la ronda número $n$ **todavía** se mejora algo, hay un **ciclo negativo** (uno cuya suma es negativa, que se puede recorrer una y otra vez bajando el costo).
+**Bellman-Ford.** Relajamos todas las aristas $n - 1$ veces: `si dist[u] + w < dist[v], entonces dist[v] = dist[u] + w`. Un camino mínimo sin ciclos tiene a lo sumo $n - 1$ aristas, así que $n - 1$ rondas bastan. Si en la ronda número $n$ **todavía** mejora algo, tenemos un **ciclo negativo** (uno cuya suma es negativa, que podemos recorrer una y otra vez bajando el costo).
 
-**Floyd-Warshall.** Con `d[i][j]` = distancia de $i$ a $j$, para cada nodo intermedio $k$ pruebas si pasar por $k$ mejora: `d[i][j] = min(d[i][j], d[i][k] + d[k][j])`. **El bucle de $k$ debe ser el más externo.**
+**Floyd-Warshall.** Con `d[i][j]` = distancia de $i$ a $j$, para cada nodo intermedio $k$ probamos si pasar por $k$ mejora: `d[i][j] = min(d[i][j], d[i][k] + d[k][j])`. **El bucle de $k$ debe ser el más externo.**
 
 ## Ejemplo resuelto 1: todos los pares (Floyd-Warshall)
 
-**Problema.** Hay $n$ ciudades y $m$ caminos de doble sentido con costo. Responder $q$ consultas "¿cuál es el costo mínimo de $a$ a $b$?" (o `-1` si no hay camino). ($n \le 500$)
+**Problema.** Hay $n$ ciudades y $m$ caminos de doble sentido con costo. Responda $q$ consultas "¿cuál es el costo mínimo de $a$ a $b$?" (o `-1` si no hay camino). ($n \le 500$)
 
 ```cpp
 #include <bits/stdc++.h>
@@ -74,13 +74,13 @@ int main() {
 }
 ```
 
-Para `4 3 5`, los caminos `1 2 5`, `1 3 9`, `2 3 3` y las consultas `1 2`, `2 1`, `1 3`, `1 4`, `3 2` imprime `5 5 8 -1 3` (uno por línea). Complejidad: $O(n^3)$.
+Para `4 3 5`, con los caminos `1 2 5`, `1 3 9`, `2 3 3` y las consultas `1 2`, `2 1`, `1 3`, `1 4`, `3 2`, el programa imprime `5 5 8 -1 3` (uno por línea). Complejidad: $O(n^3)$.
 
 ## Ejemplo resuelto 2: ciclo negativo (Bellman-Ford)
 
-**Problema.** Hay $n$ nodos y $m$ aristas **dirigidas** con costo (pueden ser negativos). ¿Existe algún ciclo cuya suma de costos sea negativa? Imprimir `SI` o `NO`.
+**Problema.** Hay $n$ nodos y $m$ aristas **dirigidas** con costo (pueden ser negativos). ¿Existe algún ciclo cuya suma de costos sea negativa? Imprima `SI` o `NO`.
 
-**Idea.** Empieza con `dist[v] = 0` para **todos** los nodos (como si hubiera un origen invisible conectado a todos con costo 0), y relaja $n$ rondas. Si en la ronda $n$ se mejora algo, hay un ciclo negativo.
+**Idea.** Empezamos con `dist[v] = 0` para **todos** los nodos (como si hubiera un origen invisible conectado a todos con costo 0), y relajamos $n$ rondas. Si en la ronda $n$ mejora algo, hay un ciclo negativo.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -114,11 +114,11 @@ int main() {
 }
 ```
 
-Con `4 5` y las aristas `1 2 1`, `2 4 1`, `3 1 1`, `4 1 -3`, `4 3 -1` imprime `SI` (el ciclo $1 \to 2 \to 4 \to 1$ suma $-1$). Con `3 3` y `1 2 1`, `2 3 1`, `1 3 5` imprime `NO`. Complejidad: $O(n \cdot m)$.
+Con `4 5` y las aristas `1 2 1`, `2 4 1`, `3 1 1`, `4 1 -3`, `4 3 -1`, imprime `SI` (el ciclo $1 \to 2 \to 4 \to 1$ suma $-1$). Con `3 3` y `1 2 1`, `2 3 1`, `1 3 5`, imprime `NO`. Complejidad: $O(n \cdot m)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -137,7 +137,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Poner el bucle de $k$ **dentro** de los de $i$ y $j$ en Floyd-Warshall: da respuestas incorrectas.
-- Usar `INF` demasiado grande y desbordar al sumar `INF + INF`: por eso se comprueba `< INF` antes de sumar.
-- Usar Bellman-Ford con $n \cdot m$ grande (por ejemplo, $2 \times 10^5 \cdot 2 \times 10^5$): es demasiado lento. Con pesos no negativos, usa [Dijkstra](dijkstra.md).
-- Asumir que un ciclo negativo **cualquiera** afecta a la respuesta: solo importa si se puede **alcanzar** desde el origen y desde él se puede llegar al destino.
+- Poner el bucle de $k$ **dentro** de los de $i$ y $j$ en Floyd-Warshall: da respuestas incorrectas, y sin avisar.
+- Usar `INF` demasiado grande y desbordar al sumar `INF + INF`: por eso comprobamos `< INF` antes de sumar.
+- Usar Bellman-Ford con $n \cdot m$ grande (por ejemplo, $2 \times 10^5 \cdot 2 \times 10^5$): es demasiado lento. Con pesos no negativos, mejor usemos [Dijkstra](dijkstra.md).
+- Asumir que un ciclo negativo **cualquiera** afecta a la respuesta: solo importa si podemos **alcanzarlo** desde el origen y desde él podemos llegar al destino.

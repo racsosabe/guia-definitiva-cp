@@ -9,7 +9,7 @@ silabo: "AL3b"
 # *Segment tree*
 
 !!! abstract "En una frase"
-    Una estructura que responde consultas sobre un rango (suma, mínimo, máximo…) y permite actualizar valores, ambas en $O(\log n)$.
+    Con esta estructura respondemos consultas sobre un rango (suma, mínimo, máximo…) y actualizamos valores, ambas en $O(\log n)$.
 
 ## Qué cubre
 
@@ -20,7 +20,7 @@ silabo: "AL3b"
 
 ## Intuición
 
-Imagina un torneo en el que los participantes son los elementos y cada partido guarda al ganador (el mínimo). Cualquier rango se puede cubrir con pocos "partidos" ya calculados (como mucho 2 log n), y cambiar un participante solo obliga a repetir los partidos de su camino hasta la final.
+Imaginemos un torneo en el que los participantes son los elementos y cada partido guarda al ganador (el mínimo). Cualquier rango se puede cubrir con pocos "partidos" ya calculados (como mucho 2 log n), y cambiar un participante solo obliga a repetir los partidos de su camino hasta la final.
 
 ## Concepto
 
@@ -47,10 +47,10 @@ struct Seg {
 };
 ```
 
-**¿Qué operación combina?** Sirve cualquiera **asociativa** (suma, mínimo, máximo, MCD…). Para cambiar la operación, cambia `min` y el valor neutro (`LLONG_MAX` para el mínimo, `0` para la suma).
+**¿Qué operación combina?** Sirve cualquiera **asociativa** (suma, mínimo, máximo, MCD…). Para cambiar la operación, cambiamos `min` y el valor neutro (`LLONG_MAX` para el mínimo, `0` para la suma).
 
 !!! note "Actualizar un rango entero"
-    Si debes sumar un valor a todo un rango (no a un solo punto), necesitas **propagación perezosa** (*lazy propagation*): los nodos guardan una actualización pendiente que se aplica solo cuando hace falta. Se estudia después de dominar la versión básica.
+    Si tenemos que sumar un valor a todo un rango (no a un solo punto), necesitamos **propagación perezosa** (*lazy propagation*): los nodos guardan una actualización pendiente que se aplica solo cuando hace falta. La veremos después de dominar la versión básica.
 
 ## Ejemplo resuelto
 
@@ -111,7 +111,7 @@ int main() {
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -133,4 +133,4 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 - Mezclar rangos cerrados `[l, r]` con semiabiertos `[l, r)`.
 - Valor neutro incorrecto (por ejemplo, `0` para el mínimo).
 - Con operaciones **no conmutativas** (como unir tramos), la versión iterativa necesita cuidado con el orden de los lados izquierdo y derecho.
-- Usar `int` con valores grandes.
+- Usar `int` con valores grandes: ten cuidado con el overflow.

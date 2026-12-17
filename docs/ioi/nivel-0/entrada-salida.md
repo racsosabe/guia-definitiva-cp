@@ -20,7 +20,7 @@ silabo: "PF1"
 
 ## Intuición
 
-El juez compara tu salida con la esperada, carácter por carácter (con algo de tolerancia a espacios y saltos de línea al final). Un espacio de más en medio o un texto distinto a "YES" hace que la respuesta sea incorrecta aunque tu algoritmo esté bien.
+El juez compara nuestra salida con la esperada, carácter por carácter (con algo de tolerancia a espacios y saltos de línea al final). Por eso, un espacio de más en medio o un texto distinto a "YES" hace que la respuesta sea incorrecta aunque nuestro algoritmo esté bien.
 
 ## Código plantilla
 
@@ -82,7 +82,7 @@ cout << fixed << setprecision(6) << r << "\n";
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -102,6 +102,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 ## Errores comunes
 
 - Mezclar `cin` con `scanf` después de `sync_with_stdio(false)`.
-- Usar `endl` en bucles largos: es lento. Usa `"\n"`.
+- Usar `endl` en bucles largos: es lento, así que usemos `"\n"`.
 - Imprimir texto extra ("La respuesta es: ...") cuando el juez espera solo el valor.
-- Olvidar `cin >> ws` antes de `getline` y leer una línea vacía.
+- Olvidar `cin >> ws` antes de `getline` y terminar leyendo una línea vacía.

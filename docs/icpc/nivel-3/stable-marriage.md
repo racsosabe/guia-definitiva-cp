@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Emparejamiento estable
 
 !!! abstract "En una frase"
-    El algoritmo de **Gale-Shapley** encuentra un emparejamiento **estable** entre dos grupos con preferencias, donde nadie preferiría estar con otra persona que también lo prefiera a él: los que proponen obtienen su mejor pareja posible.
+    El algoritmo de **Gale-Shapley** nos da un emparejamiento **estable** entre dos grupos con preferencias, donde nadie preferiría estar con otra persona que también lo prefiera a él: los que proponen obtienen su mejor pareja posible.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Tienes $n$ hombres y $n$ mujeres, cada uno con una lista de preferencias completa. Un emparejamiento es **inestable** si existe un par $(h, m)$ que **no** están juntos pero se prefieren mutuamente sobre sus parejas actuales ("pareja bloqueante"). Gale-Shapley asegura que siempre hay uno estable y lo construye con un proceso muy natural.
+Supongamos que tenemos $n$ hombres y $n$ mujeres, cada uno con una lista de preferencias completa. Un emparejamiento es **inestable** si existe un par $(h, m)$ que **no** están juntos pero se prefieren mutuamente sobre sus parejas actuales ("pareja bloqueante"). Gale-Shapley nos asegura que siempre hay uno estable y lo construye con un proceso muy natural.
 
 ## Concepto
 
@@ -31,7 +31,7 @@ Tienes $n$ hombres y $n$ mujeres, cada uno con una lista de preferencias complet
 **Propiedades.**
 
 - El resultado es **estable**: si $h$ prefiere a $m$ sobre su pareja, es porque ya le propuso a $m$ y ella lo rechazó por alguien mejor.
-- Es **óptimo para quien propone**: cada hombre obtiene la mejor mujer que puede tener en *cualquier* emparejamiento estable, y cada mujer, la peor. Si invierten los roles, el resultado favorece al otro lado.
+- Es **óptimo para quien propone**: cada hombre obtiene la mejor mujer que puede tener en *cualquier* emparejamiento estable, y cada mujer, la peor. Si invertimos los roles, el resultado favorece al otro lado.
 - No depende del orden en que los libres proponen.
 
 **Variantes.** *Residentes y hospitales* (cada hospital tiene capacidad $c$), listas incompletas y empates; el esquema es el mismo.
@@ -41,7 +41,7 @@ Tienes $n$ hombres y $n$ mujeres, cada uno con una lista de preferencias complet
 
 ## Ejemplo resuelto
 
-**Problema.** $n$ hombres y $n$ mujeres con preferencias completas. Imprimir, para cada hombre, la mujer con la que queda en el emparejamiento estable que favorece a los hombres.
+**Problema.** $n$ hombres y $n$ mujeres con preferencias completas. Imprima, para cada hombre, la mujer con la que queda en el emparejamiento estable que favorece a los hombres.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -85,7 +85,7 @@ Comprobé el programa en 400 casos pequeños verificando que el resultado sea un
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -103,11 +103,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Triple Attack](https://codeforces.com/problemset/problem/2152/F) | Codeforces 2152F | 2600 | estructuras de datos, voraz <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Invertir la tabla de preferencias** de quien recibe: necesitas el **rango** de cada proponente para comparar en $O(1)$, no su posición en la lista.
+- **Invertir la tabla de preferencias** de quien recibe: necesitamos el **rango** de cada proponente para comparar en $O(1)$, no su posición en la lista.
 - **No avanzar el puntero de propuestas** del que fue rechazado.
 - **Confundir "estable" con "óptimo global"**: puede existir otro emparejamiento con mejor suma de preferencias que no sea estable.
 - **Listas incompletas**: el algoritmo debe poder terminar con personas sin pareja.

@@ -9,7 +9,7 @@ silabo: "AL3b"
 # Árboles de búsqueda balanceados (*treap*)
 
 !!! abstract "En una frase"
-    Un árbol binario de búsqueda guarda claves ordenadas y permite insertar, borrar y buscar; si además se mantiene **equilibrado** y se le agrega el tamaño de cada subárbol, responde "cuántos hay menores que $x$" y "cuál es el $k$-ésimo".
+    Un árbol binario de búsqueda guarda claves ordenadas y nos permite insertar, borrar y buscar; si además lo mantenemos **equilibrado** y le agregamos el tamaño de cada subárbol, responde "cuántos hay menores que $x$" y "cuál es el $k$-ésimo".
 
 ## Qué cubre
 
@@ -20,12 +20,12 @@ silabo: "AL3b"
 
 ## Intuición
 
-Un conjunto ordenado (`set`) hace sus operaciones en $O(\log n)$ porque internamente es un árbol de búsqueda balanceado. Pero `set` no sabe responder **"¿cuántos elementos son menores que $x$?"** ni **"¿cuál es el $k$-ésimo menor?"**, y para eso hay que construir el propio árbol y **aumentarlo**: guardar en cada nodo cuántos elementos tiene su subárbol.
+Un conjunto ordenado (`set`) hace sus operaciones en $O(\log n)$ porque internamente es un árbol de búsqueda balanceado. Pero `set` no sabe responder **"¿cuántos elementos son menores que $x$?"** ni **"¿cuál es el $k$-ésimo menor?"**. Entonces, ¿qué hacemos? Construimos nuestro propio árbol y lo **aumentamos**: guardamos en cada nodo cuántos elementos tiene su subárbol.
 
-Para mantener el equilibrio sin casos difíciles, el *treap* usa un truco: cada nodo recibe una **prioridad al azar**, y el árbol se ordena como árbol de búsqueda por **clave** y como montículo por **prioridad**. Con prioridades al azar, la forma del árbol es la de un árbol insertado en orden aleatorio, que tiene altura esperada $O(\log n)$ sin importar el orden en que lleguen las claves.
+Para mantener el equilibrio sin casos difíciles, el *treap* usa un truco: cada nodo recibe una **prioridad al azar**, y ordenamos el árbol como árbol de búsqueda por **clave** y como montículo por **prioridad**. Con prioridades al azar, la forma del árbol es la de un árbol insertado en orden aleatorio, que tiene altura esperada $O(\log n)$ sin importar el orden en que lleguen las claves.
 
 !!! info "Qué pide el sílabo de la IOI"
-    El sílabo incluye los árboles de búsqueda balanceados y los aumentados, y aclara que **los problemas no distinguen entre implementaciones** (*treaps*, *splay*, AVL, *scapegoat*): cualquiera sirve. Aquí se usa el *treap* por ser el más corto de escribir.
+    El sílabo incluye los árboles de búsqueda balanceados y los aumentados, y aclara que **los problemas no distinguen entre implementaciones** (*treaps*, *splay*, AVL, *scapegoat*): cualquiera sirve. Aquí usamos el *treap* por ser el más corto de escribir.
 
 ## Concepto
 
@@ -34,9 +34,9 @@ Para mantener el equilibrio sin casos difíciles, el *treap* usa un truco: cada 
 Todo el *treap* se construye con dos operaciones, cada una en $O(\log n)$ esperado:
 
 - **`partir(t, x)`:** divide el árbol $t$ en dos, $a$ con las claves $< x$ y $b$ con las claves $\ge x$.
-- **`unir(a, b)`:** une dos árboles donde **todas** las claves de $a$ son menores o iguales que las de $b$. La raíz del resultado es la de mayor prioridad, y se une recursivamente por el lado que corresponde.
+- **`unir(a, b)`:** une dos árboles donde **todas** las claves de $a$ son menores o iguales que las de $b$. La raíz del resultado es la de mayor prioridad, y unimos recursivamente por el lado que corresponde.
 
-Con ellas se escriben todas las demás:
+Con ellas escribimos todas las demás:
 
 | Operación | Cómo |
 |---|---|
@@ -47,11 +47,11 @@ Con ellas se escriben todas las demás:
 
 ### Aumentar el árbol
 
-Cada nodo guarda `tam`: el tamaño de su subárbol. Debe recalcularse cada vez que cambian los hijos de un nodo, y por eso `actualizar(t)` se llama al final de `partir` y de `unir`. Sobre ese mismo mecanismo se pueden guardar otros datos, como la suma, el mínimo o una marca de "invertir este subárbol".
+Cada nodo guarda `tam`: el tamaño de su subárbol. Debemos recalcularlo cada vez que cambian los hijos de un nodo, y por eso llamamos a `actualizar(t)` al final de `partir` y de `unir`. Con ese mismo mecanismo podemos guardar otros datos, como la suma, el mínimo o una marca de "invertir este subárbol".
 
 ## Ejemplo resuelto
 
-**Problema.** Se mantiene un multiconjunto de enteros, vacío al inicio. Hay $q$ operaciones: `1 x` inserta $x$; `2 x` borra una aparición de $x$ (si existe); `3 k` imprime el $k$-ésimo menor (o `-1`); `4 x` imprime cuántos elementos son menores que $x$.
+**Problema.** Se mantiene un multiconjunto de enteros, vacío al inicio. Hay $q$ operaciones: `1 x` inserta $x$; `2 x` borra una aparición de $x$ (si existe); `3 k` pide imprimir el $k$-ésimo menor (o `-1`); `4 x` pide imprimir cuántos elementos son menores que $x$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -176,11 +176,11 @@ int main() {
 }
 ```
 
-Imprime `3` y `20`. Si el juez no usa GCC, o si piensas escribir el árbol de memoria, el *treap* de arriba es lo que debes saber.
+Imprime `3` y `20`. Si el juez no usa GCC, o si piensas escribir el árbol de memoria, el *treap* de arriba es lo que te conviene dominar.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|

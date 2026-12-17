@@ -1,9 +1,9 @@
 # Introducción rápida a C++
 
-Un recorrido corto por lo que necesitas de C++ para empezar a resolver problemas: la estructura de un programa, los conceptos básicos, las bibliotecas más útiles y la STL. Cada punto se desarrolla más en los temas del [Nivel 0](../ioi/nivel-0/index.md).
+Un recorrido corto por lo que necesitamos de C++ para empezar a resolver problemas: la estructura de un programa, los conceptos básicos, las bibliotecas más útiles y la STL. Cada punto se desarrolla más en los temas del [Nivel 0](../ioi/nivel-0/index.md).
 
 !!! info "Cómo usar esta página"
-    Escribe y ejecuta **cada programa tú mismo**, sin copiar y pegar. En la IOI y en el ICPC tendrás que teclearlo todo, así que conviene empezar así. Más detalle en [Setup](setup.md#editor).
+    Escribamos y ejecutemos **cada programa nosotros mismos**, sin copiar y pegar. En la IOI y en el ICPC tendremos que teclearlo todo, así que conviene empezar así. Más detalle en [Setup](setup.md#editor).
 
 ## 1. Anatomía de un programa
 
@@ -23,9 +23,9 @@ int main() {
 ```
 
 - `#include <bits/stdc++.h>`: trae toda la biblioteca estándar de una vez. Es una cabecera de GCC; funciona con `g++` (ver el aviso de macOS en [Setup](setup.md)).
-- `using namespace std;`: te deja escribir `cin` en vez de `std::cin`.
+- `using namespace std;`: nos deja escribir `cin` en vez de `std::cin`.
 - `int main()`: donde empieza el programa.
-- `ios::sync_with_stdio(false); cin.tie(nullptr);`: acelera `cin` y `cout`. Con esto, **no mezcles** `cin` con `scanf`.
+- `ios::sync_with_stdio(false); cin.tie(nullptr);`: acelera `cin` y `cout`. Con esto, **no mezclemos** `cin` con `scanf`.
 - `"\n"` en vez de `endl`: `endl` vacía el buffer y es lento.
 
 ## 2. Variables y tipos
@@ -61,7 +61,7 @@ int main() {
 | `bool` | Verdadero o falso | |
 | `string` | Texto | |
 
-Dos reglas para recordar: dividir dos enteros da un entero (`7 / 2` es `3`), y si un valor o una suma puede pasar de $2 \times 10^9$, usa `long long`. Más en [Tipos de datos y desbordamiento](../ioi/nivel-0/tipos-datos.md).
+Dos reglas para recordar: dividir dos enteros da un entero (`7 / 2` es `3`), y si un valor o una suma puede pasar de $2 \times 10^9$, usemos `long long`. Más en [Tipos de datos y desbordamiento](../ioi/nivel-0/tipos-datos.md).
 
 ## 3. Condicionales, bucles y funciones
 
@@ -90,9 +90,9 @@ int main() {
 Con $n = 6$ imprime `56` (4 + 16 + 36).
 
 - `if` / `else if` / `else` para decidir.
-- `for (inicio; condición; paso)` cuando sabes cuántas vueltas das, y `while (condición)` cuando no.
+- `for (inicio; condición; paso)` cuando sabemos cuántas vueltas damos, y `while (condición)` cuando no.
 - `break` sale del bucle y `continue` salta a la siguiente vuelta.
-- Una función recibe parámetros **por valor** (una copia). Para modificar el original o evitar copiar algo grande, usa referencia: `int &x` o `const vector<int> &v`.
+- Una función recibe parámetros **por valor** (una copia). Para modificar el original o evitar copiar algo grande, usamos referencia: `int &x` o `const vector<int> &v`.
 
 Ver [Condicionales y bucles](../ioi/nivel-0/control.md) y [Funciones y recursión](../ioi/nivel-0/recursion.md).
 
@@ -130,8 +130,8 @@ int main() {
 Con la entrada `3`, `1 2 3` y `hola`, imprime `2 4 6` y `aloh`.
 
 - `vector<int> v(n)` crea $n$ ceros. Los índices van de `0` a $n - 1$.
-- `for (int &x : v)` recorre todos los elementos, y con `&` puedes modificarlos.
-- `v.size()` devuelve un entero **sin signo**; por eso se convierte con `(int)` al comparar con enteros normales.
+- `for (int &x : v)` recorre todos los elementos, y con `&` podemos modificarlos.
+- `v.size()` devuelve un entero **sin signo**; por eso lo convertimos con `(int)` al comparar con enteros normales.
 - Un `string` se indexa igual que un `vector<char>`.
 
 Ver [Arreglos, `vector` y `string`](../ioi/nivel-0/arreglos-strings.md).
@@ -205,7 +205,7 @@ Todo esto se desarrolla en [STL esencial](../ioi/nivel-0/stl-esencial.md), [Orde
 
 ## 6. Bibliotecas que vale la pena conocer
 
-Con `<bits/stdc++.h>` ya las tienes todas. Estas son las que más se usan:
+Con `<bits/stdc++.h>` ya las tenemos todas. Estas son las que más se usan:
 
 | Biblioteca | Qué trae |
 |---|---|
@@ -267,10 +267,10 @@ cerr << chrono::duration_cast<chrono::milliseconds>(fin - inicio).count() << " m
 ```
 
 !!! note "Funciones de GCC"
-    `__builtin_popcount` y `<bits/stdc++.h>` son extensiones de GCC. Funcionan en los jueces que usan `g++`, que son la mayoría. Los estándares más nuevos (C++20) traen versiones propias, como `<bit>` con `popcount`, pero **verifica qué estándar admite tu juez** antes de usarlos.
+    `__builtin_popcount` y `<bits/stdc++.h>` son extensiones de GCC. Funcionan en los jueces que usan `g++`, que son la mayoría. Los estándares más nuevos (C++20) traen versiones propias, como `<bit>` con `popcount`, pero **verifiquemos qué estándar admite nuestro juez** antes de usarlos.
 
 ## Qué sigue
 
-1. Practica con el [Nivel 0](../ioi/nivel-0/index.md): empieza por [Entrada y salida](../ioi/nivel-0/entrada-salida.md).
-2. Inscríbete en un [juez en línea](jueces.md) y resuelve tus primeros problemas.
-3. Cada vez que uses una función de la STL, escríbela tú mismo hasta que no necesites mirarla.
+1. Practiquemos con el [Nivel 0](../ioi/nivel-0/index.md), empezando por [Entrada y salida](../ioi/nivel-0/entrada-salida.md).
+2. Inscribámonos en un [juez en línea](jueces.md) y resolvamos los primeros problemas.
+3. Cada vez que usemos una función de la STL, escribámosla nosotros mismos hasta que no necesitemos mirarla.

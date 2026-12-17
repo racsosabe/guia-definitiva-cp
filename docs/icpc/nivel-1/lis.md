@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Subsecuencia creciente más larga (LIS)
 
 !!! abstract "En una frase"
-    La **LIS** se calcula en $O(n \log n)$ manteniendo, para cada largo $k$, el menor valor con el que puede terminar una subsecuencia creciente de largo $k$; ese arreglo siempre queda ordenado, y por eso se usa búsqueda binaria.
+    Calculamos la **LIS** en $O(n \log n)$ manteniendo, para cada largo $k$, el menor valor con el que puede terminar una subsecuencia creciente de largo $k$; ese arreglo siempre queda ordenado, y por eso podemos usar búsqueda binaria.
 
 ## Qué cubre
 
@@ -23,29 +23,29 @@ Una subsecuencia creciente toma elementos en orden de posición y con valores cr
 
 $$dp[i] = 1 + \max_{j < i,\; a_j < a_i} dp[j]$$
 
-Son $O(n^2)$, suficiente para $n \le 5000$. Para $n = 2 \cdot 10^5$ hace falta otra idea.
+Esto cuesta $O(n^2)$, que alcanza para $n \le 5000$. Pero, ¿qué hacemos si $n = 2 \cdot 10^5$? Necesitamos otra idea.
 
 ## Concepto
 
-Mantén un arreglo `cola` donde `cola[k]` es el **menor** valor final posible entre todas las subsecuencias crecientes de largo $k + 1$ vistas hasta ahora. Dos hechos:
+Mantengamos un arreglo `cola` donde `cola[k]` es el **menor** valor final posible entre todas las subsecuencias crecientes de largo $k + 1$ vistas hasta ahora. Veamos dos hechos:
 
-1. `cola` es **estrictamente creciente** (si hubiera una de largo $k + 2$ terminando en $v$, quitando el último elemento se obtiene una de largo $k + 1$ terminando en un valor menor que $v$).
-2. Al llegar un valor $x$, se busca la primera posición $k$ con `cola[k] >= x`. Si existe, $x$ **mejora** ese largo (termina más abajo): `cola[k] = x`. Si no existe, `cola` crece con $x$.
+1. `cola` es **estrictamente creciente** (si hubiera una de largo $k + 2$ terminando en $v$, al quitar el último elemento obtendríamos una de largo $k + 1$ terminando en un valor menor que $v$).
+2. Cuando llega un valor $x$, buscamos la primera posición $k$ con `cola[k] >= x`. Si existe, $x$ **mejora** ese largo (termina más abajo), así que hacemos `cola[k] = x`. Si no existe, `cola` crece con $x$.
 
-La respuesta es el tamaño final de `cola`. Cada elemento hace una búsqueda binaria: $O(n \log n)$.
+Con esto, la respuesta es el tamaño final de `cola`. Como cada elemento hace una búsqueda binaria, el total es $O(n \log n)$.
 
 !!! warning "`cola` no es la subsecuencia"
-    El contenido de `cola` puede mezclar elementos de subsecuencias distintas. Para **reconstruirla** se guarda, para cada elemento, el elemento que lo precede (el último de `cola[k-1]` en el momento de insertarlo), como en el código.
+    Ten cuidado: el contenido de `cola` puede mezclar elementos de subsecuencias distintas. Para **reconstruirla**, guardamos para cada elemento el que lo precede (el último de `cola[k-1]` en el momento de insertarlo), como en el código.
 
 **Variantes.**
 
-- *No decreciente*: usa `upper_bound` en lugar de `lower_bound`.
-- *Contar* cuántas LIS hay, o la LIS **ponderada**: la búsqueda binaria no basta; se usa un Fenwick sobre los valores comprimidos.
+- *No decreciente*: usamos `upper_bound` en lugar de `lower_bound`.
+- *Contar* cuántas LIS hay, o la LIS **ponderada**: la búsqueda binaria no basta; usamos un Fenwick sobre los valores comprimidos.
 - *LIS en cada prefijo*: el tamaño de `cola` después de cada elemento.
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un arreglo de $n \le 2 \cdot 10^5$ enteros, imprimir el largo de una subsecuencia estrictamente creciente de largo máximo, y una de ellas.
+**Problema.** Dado un arreglo de $n \le 2 \cdot 10^5$ enteros, imprima el largo de una subsecuencia estrictamente creciente de largo máximo, y una de ellas.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -82,11 +82,11 @@ int main() {
 }
 ```
 
-Con `5 1 6 2 7 3 8` hay una subsecuencia de largo 4 (por ejemplo `1 2 3 8`). `lower_bound` busca el primer elemento **mayor o igual**: así un valor igual a uno que ya está **reemplaza** y no extiende, lo que da subsecuencias estrictamente crecientes.
+Con `5 1 6 2 7 3 8` hay una subsecuencia de largo 4 (por ejemplo `1 2 3 8`). Notemos que `lower_bound` busca el primer elemento **mayor o igual**, por lo que un valor igual a uno que ya está **reemplaza** y no extiende, y así obtenemos subsecuencias estrictamente crecientes.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -104,11 +104,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Max Median](https://codeforces.com/problemset/problem/1486/D) | Codeforces 1486D | 2100 | búsqueda binaria, estructuras de datos, DP <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Confundir `lower_bound` y `upper_bound`.** Con `lower_bound` la subsecuencia es estricta; con `upper_bound`, no decreciente.
 - **Imprimir `cola` como si fuera la LIS.** Casi nunca lo es.
 - **Aplicar el método a "subarreglo" en lugar de "subsecuencia".** Un subarreglo es contiguo: se resuelve con un recorrido simple.
-- **Olvidar la compresión** si necesitas un Fenwick sobre valores grandes.
+- **Olvidar la compresión** si necesitamos un Fenwick sobre valores grandes.

@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Cartero chino y árbol de Steiner
 
 !!! abstract "En una frase"
-    Dos problemas clásicos de grafos con **DP sobre máscaras de un conjunto pequeño**: el **cartero chino** (recorrer todas las aristas al menor costo) se reduce a emparejar los vértices de grado impar, y el **árbol de Steiner** (conectar unos terminales con el menor peso) se resuelve con una DP sobre subconjuntos de terminales y caminos mínimos.
+    Dos problemas clásicos de grafos con **DP sobre máscaras de un conjunto pequeño**: el **cartero chino** (recorrer todas las aristas al menor costo) se reduce a emparejar los vértices de grado impar, y el **árbol de Steiner** (conectar unos terminales con el menor peso) lo resolvemos con una DP sobre subconjuntos de terminales y caminos mínimos.
 
 ## Qué cubre
 
@@ -19,37 +19,37 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-- **Cartero chino.** Un circuito que recorra **cada arista exactamente una vez** existe si y solo si todos los grados son pares (euleriano). Si hay vértices de grado impar, hay que **repetir** algunas aristas para arreglar la paridad. Las repeticiones se pueden ver como **caminos entre pares** de vértices impares: se escoge el emparejamiento de menor costo total.
-- **Árbol de Steiner.** Un árbol generador mínimo conecta **todos** los vértices; aquí solo hay que conectar los $k$ **terminales** y se pueden usar otros vértices como intermedios, si conviene.
+- **Cartero chino.** Un circuito que recorra **cada arista exactamente una vez** existe si y solo si todos los grados son pares (euleriano). Si hay vértices de grado impar, tenemos que **repetir** algunas aristas para arreglar la paridad. Podemos ver las repeticiones como **caminos entre pares** de vértices impares, y escogemos el emparejamiento de menor costo total.
+- **Árbol de Steiner.** Un árbol generador mínimo conecta **todos** los vértices; aquí solo tenemos que conectar los $k$ **terminales**, y podemos usar otros vértices como intermedios si conviene.
 
 ## Concepto
 
 ### Cartero chino (no dirigido)
 
-1. Suma los pesos de todas las aristas: es el costo base.
-2. Calcula distancias mínimas entre todos los pares (Floyd-Warshall).
-3. Sea $I$ el conjunto de vértices de grado impar ($|I|$ es siempre par). Halla el **emparejamiento perfecto de costo mínimo** de $I$ usando las distancias: con una DP sobre máscaras, tomando siempre el primer vértice libre y probando con quién se empareja. Es $O(2^{|I|}\,|I|)$.
+1. Sumamos los pesos de todas las aristas: es el costo base.
+2. Calculamos distancias mínimas entre todos los pares (Floyd-Warshall).
+3. Sea $I$ el conjunto de vértices de grado impar ($|I|$ es siempre par). Hallamos el **emparejamiento perfecto de costo mínimo** de $I$ usando las distancias: con una DP sobre máscaras, tomando siempre el primer vértice libre y probando con quién se empareja. Es $O(2^{|I|}\,|I|)$.
 4. La respuesta es el costo base más el costo del emparejamiento.
 
-Con $|I|$ grande se usa emparejamiento general de costo mínimo (*blossom* ponderado). En grafos **dirigidos** el problema es otro (requiere flujo de costo mínimo).
+Con $|I|$ grande usamos emparejamiento general de costo mínimo (*blossom* ponderado). En grafos **dirigidos** el problema es otro (requiere flujo de costo mínimo).
 
 ### Árbol de Steiner
 
 Sea $dp[\text{mask}][v]$ el costo mínimo de un árbol que conecta los terminales de `mask` y **contiene a $v$**. Transiciones:
 
 1. **Unir dos subárboles** que comparten $v$: $dp[\text{mask}][v] = \min_{\text{sub} \subset \text{mask}}\, dp[\text{sub}][v] + dp[\text{mask} \setminus \text{sub}][v]$.
-2. **Mover la raíz** por una arista $(v, u)$ de peso $w$: $dp[\text{mask}][u] \leftarrow dp[\text{mask}][v] + w$. Se hace con un **Dijkstra** por cada máscara.
+2. **Mover la raíz** por una arista $(v, u)$ de peso $w$: $dp[\text{mask}][u] \leftarrow dp[\text{mask}][v] + w$. Lo hacemos con un **Dijkstra** por cada máscara.
 
 La respuesta es $\min_v dp[\text{todos}][v]$. Complejidad: $O(3^k\,n + 2^k\,m \log n)$.
 
 !!! note "Cuándo importa"
-    $k$ debe ser pequeño (hasta ~10 en el caso del Steiner, ~20 en el cartero). Para $k$ grande, el problema es NP-difícil y se usan aproximaciones.
+    $k$ debe ser pequeño (hasta ~10 en el caso del Steiner, ~20 en el cartero). Para $k$ grande, el problema es NP-difícil y usamos aproximaciones.
 
 ## Ejemplo resuelto
 
 ### Cartero chino
 
-**Problema.** Un grafo no dirigido y conexo con pesos. Imprimir el costo mínimo de un circuito que recorra todas las aristas.
+**Problema.** Un grafo no dirigido y conexo con pesos. Imprima el costo mínimo de un circuito que recorra todas las aristas.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -103,7 +103,7 @@ Comprobé el programa contra una enumeración de multiplicidades de aristas (cad
 
 ### Árbol de Steiner
 
-**Problema.** Un grafo con pesos y $k$ vértices terminales. Imprimir el peso mínimo de un árbol que los conecte.
+**Problema.** Un grafo con pesos y $k$ vértices terminales. Imprima el peso mínimo de un árbol que los conecte.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -154,7 +154,7 @@ Comprobé el programa contra una enumeración de todos los subconjuntos de arist
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -172,12 +172,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Kuroni and Antihype](https://codeforces.com/problemset/problem/1305/G) | Codeforces 1305G | 3500 | máscaras de bits, fuerza bruta, DP, DSU, grafos <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Cartero chino con un grafo no conexo**: no existe el circuito.
-- **Olvidar que las aristas paralelas son válidas**: toma el mínimo para las distancias, pero suma todas en el costo base.
+- **Olvidar que las aristas paralelas son válidas**: tomemos el mínimo para las distancias, pero sumemos todas en el costo base.
 - **Steiner con la DP en un orden incorrecto**: el Dijkstra de una máscara debe ir **después** de unir sus submáscaras.
 - **Memoria**: $2^k \cdot n$ valores; para $k = 10$ y $n = 10^4$ son $10^7$.
 - **Confundir Steiner con MST**: el MST conecta **todos** los vértices; el Steiner solo exige los terminales y puede dejar fuera al resto.

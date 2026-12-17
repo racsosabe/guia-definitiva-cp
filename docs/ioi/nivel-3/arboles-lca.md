@@ -9,7 +9,7 @@ silabo: "DS5, AL3b"
 # Árboles y ancestro común (LCA)
 
 !!! abstract "En una frase"
-    Un árbol es un grafo conexo sin ciclos; con una sola preparación puedes subir por él en saltos de potencia de dos y responder preguntas de ancestros en $O(\log n)$.
+    Un árbol es un grafo conexo sin ciclos; con una sola preparación podemos subir por él en saltos de potencia de dos y responder preguntas de ancestros en $O(\log n)$.
 
 ## Qué cubre
 
@@ -22,24 +22,24 @@ silabo: "DS5, AL3b"
 
 Un árbol de $n$ nodos tiene $n - 1$ aristas, y entre dos nodos hay **un único camino**. Al elegir una raíz, cada nodo (salvo ella) tiene un **padre**.
 
-**Binary lifting.** Guarda `up[k][v]` = el ancestro de $v$ que está $2^k$ pasos arriba:
+**Binary lifting.** Guardamos `up[k][v]` = el ancestro de $v$ que está $2^k$ pasos arriba:
 
 - `up[0][v]` = padre de $v$.
 - `up[k][v] = up[k-1][ up[k-1][v] ]`.
 
-Con eso puedes subir cualquier cantidad de pasos en $O(\log n)$.
+Con eso podemos subir cualquier cantidad de pasos en $O(\log n)$.
 
 **LCA(a, b)** (el ancestro común más bajo):
 
-1. Sube el nodo más profundo hasta igualar profundidades.
+1. Subimos el nodo más profundo hasta igualar profundidades.
 2. Si ya coinciden, ese es el LCA.
-3. Si no, sube ambos a la vez con los saltos más grandes que **no** los junten. El LCA es el padre de cualquiera de los dos.
+3. Si no, subimos ambos a la vez con los saltos más grandes que **no** los junten. El LCA es el padre de cualquiera de los dos.
 
 **Distancia** entre $a$ y $b$: `prof[a] + prof[b] - 2 · prof[LCA(a, b)]`.
 
 ## Ejemplo resuelto
 
-**Problema.** Una empresa tiene $n$ empleados; el empleado 1 es el jefe supremo y cada otro empleado $i$ tiene un jefe $e_i$. Responder $q$ consultas: ¿cuál es el jefe común más bajo de $a$ y $b$?
+**Problema.** Una empresa tiene $n$ empleados; el empleado 1 es el jefe supremo y cada otro empleado $i$ tiene un jefe $e_i$. Responda $q$ consultas: ¿cuál es el jefe común más bajo de $a$ y $b$?
 
 ```cpp
 #include <bits/stdc++.h>
@@ -106,7 +106,7 @@ Preparación: $O(n \log n)$. Cada consulta: $O(\log n)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -125,7 +125,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Calcular las profundidades con DFS recursivo en un árbol en forma de cadena: desborda la pila.
+- Calcular las profundidades con DFS recursivo en un árbol en forma de cadena: desborda la pila, así que mejor usemos un recorrido iterativo.
 - Olvidar el nodo "0" como valor de seguridad al subir más allá de la raíz.
 - Dimensionar `LOG` demasiado pequeño y no poder subir todos los pasos.
 - Confundir el padre con el primer vecino cuando el árbol se da como lista de aristas sin dirección.

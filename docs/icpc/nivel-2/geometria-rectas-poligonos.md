@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Geometría: producto escalar, rectas y polígonos
 
 !!! abstract "En una frase"
-    El **producto escalar** mide el ángulo y las proyecciones, el **producto cruz** la orientación; con ellos se resuelven rectas, intersecciones, reflejos y la pertenencia de un punto a un polígono, con enteros siempre que se pueda.
+    El **producto escalar** mide el ángulo y las proyecciones, el **producto cruz** la orientación; con ellos resolvemos rectas, intersecciones, reflejos y la pertenencia de un punto a un polígono, con enteros siempre que se pueda.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-En [Geometría computacional básica](geometria.md) viste el **producto cruz** $a \times b = a_x b_y - a_y b_x$, que dice si $b$ gira a la izquierda o a la derecha de $a$. Falta su compañero:
+En [Geometría computacional básica](geometria.md) vimos el **producto cruz** $a \times b = a_x b_y - a_y b_x$, que dice si $b$ gira a la izquierda o a la derecha de $a$. Ahora nos falta su compañero:
 
 $$a \cdot b = a_x b_x + a_y b_y = |a|\,|b| \cos\theta$$
 
@@ -27,7 +27,7 @@ $$a \cdot b = a_x b_x + a_y b_y = |a|\,|b| \cos\theta$$
 - $a \cdot a = |a|^2$ evita calcular raíces.
 
 !!! tip "Regla de oro"
-    Mientras puedas, trabaja con **enteros** y compara cuadrados. Los `double` se dejan para el final, para imprimir.
+    Mientras podamos, trabajemos con **enteros** y comparemos cuadrados. Los `double` los dejamos para el final, para imprimir.
 
 ## Concepto
 
@@ -43,16 +43,16 @@ $$t = \frac{(p - a)\cdot(b - a)}{(b - a)\cdot(b - a)}$$
 
 $$t = \frac{(p_2 - p_1) \times d_2}{d_1 \times d_2}$$
 
-**Punto en polígono.** Se traza un rayo horizontal desde $p$ y se cuenta cuántos lados cruza: **impar** significa dentro. Hay dos detalles que arruinan casi todas las implementaciones:
+**Punto en polígono.** Trazamos un rayo horizontal desde $p$ y contamos cuántos lados cruza: **impar** significa dentro. Hay dos detalles que arruinan casi todas las implementaciones:
 
-- Un rayo que pasa por un **vértice** puede contarse dos veces. Se evita con la convención "un lado cruza la altura de $p$ si un extremo está **estrictamente arriba** y el otro no": `(a.y > p.y) != (b.y > p.y)`.
+- Un rayo que pasa por un **vértice** puede contarse dos veces. Lo evitamos con la convención "un lado cruza la altura de $p$ si un extremo está **estrictamente arriba** y el otro no": `(a.y > p.y) != (b.y > p.y)`.
 - La **frontera** se detecta aparte: $p$ está en el segmento $ab$ si $(b - a) \times (p - a) = 0$ y $(p - a) \cdot (p - b) \le 0$.
 
-El cruce se decide **sin dividir**, mirando el signo del producto cruz.
+El cruce lo decidimos **sin dividir**, mirando el signo del producto cruz.
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un polígono simple y varios puntos, decir si cada punto está `DENTRO`, `FUERA` o en la `FRONTERA`. Además, proyectar y reflejar un punto sobre una recta, y cortar dos rectas.
+**Problema.** Dado un polígono simple y varios puntos, diga si cada punto está `DENTRO`, `FUERA` o en la `FRONTERA`. Además, proyecte y refleje un punto sobre una recta, y corte dos rectas.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -124,7 +124,7 @@ Probé la pertenencia contra una versión independiente (suma de ángulos) en ci
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -142,12 +142,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [The Child and Sequence](https://codeforces.com/problemset/problem/438/D) | Codeforces 438D | 2300 | estructuras de datos, matemática <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Contar dos veces un vértice** o saltarse un lado horizontal: usa la regla de la altura estricta.
-- **Olvidar la frontera**: depende del enunciado, pero hay que decidirlo explícitamente.
-- **Comparar `double` con `==`**: usa una tolerancia (`1e-9`) o, mejor, enteros.
-- **Dividir antes de comparar** en la intersección: se pierde exactitud; compara productos cruzados.
+- **Contar dos veces un vértice** o saltarse un lado horizontal: usemos la regla de la altura estricta.
+- **Olvidar la frontera**: depende del enunciado, pero tenemos que decidirlo explícitamente.
+- **Comparar `double` con `==`**: usemos una tolerancia (`1e-9`) o, mejor, enteros.
+- **Dividir antes de comparar** en la intersección: se pierde exactitud, así que comparemos productos cruzados.
 - **Confundir producto escalar y cruz**: el escalar mide "cuánto apuntan en la misma dirección"; el cruz, "cuánto giran".

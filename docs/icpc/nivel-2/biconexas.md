@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Componentes biconexas y puntos de articulación
 
 !!! abstract "En una frase"
-    Una **componente biconexa** (bloque) es un grupo máximo de aristas tal que cualquier par está en un ciclo común; los vértices que pertenecen a más de un bloque son los **puntos de articulación**, y una sola DFS con el valor *low* los encuentra a todos.
+    Una **componente biconexa** (bloque) es un grupo máximo de aristas tal que cualquier par está en un ciclo común; los vértices que pertenecen a más de un bloque son los **puntos de articulación**, y con una sola DFS y el valor *low* los encontramos a todos.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-En [Conectividad](conectividad.md) viste los **puentes**: aristas cuya eliminación desconecta el grafo. Aquí se hace lo mismo con los **vértices**. Una "articulación" es un vértice crítico: si lo quitas, el grafo se parte. Una red resiliente es un grafo **biconexo**: no tiene ninguna.
+En [Conectividad](conectividad.md) vimos los **puentes**: aristas cuya eliminación desconecta el grafo. Ahora hagamos lo mismo con los **vértices**. Una "articulación" es un vértice crítico: si lo quitamos, el grafo se parte. Una red resiliente es un grafo **biconexo**: no tiene ninguna.
 
 ## Concepto
 
@@ -28,20 +28,20 @@ En una DFS, para cada vértice $v$:
 - `tin[v]`: orden de llegada.
 - `low[v]`: el menor `tin` al que se puede llegar desde el subárbol de $v$ usando **a lo sumo una** arista hacia atrás.
 
-Cuando termina el hijo $u$ de $v$, se mira `low[u]`:
+Cuando termina el hijo $u$ de $v$, miramos `low[u]`:
 
 $$\text{low}[u] \ge \text{tin}[v] \;\Longrightarrow\; \text{al quitar } v, \text{ el subárbol de } u \text{ queda separado.}$$
 
-Entonces $v$ es **articulación** (con la excepción de la raíz, que lo es solo si tiene **dos o más hijos** en el árbol de la DFS), y las aristas que se apilaron desde la arista $v$–$u$ forman un **bloque**.
+Entonces $v$ es **articulación** (con la excepción de la raíz, que lo es solo si tiene **dos o más hijos** en el árbol de la DFS), y las aristas que apilamos desde la arista $v$–$u$ forman un **bloque**.
 
-Con una **pila de aristas**, al detectar esa condición se sacan las aristas del bloque. Cada arista pertenece a exactamente un bloque.
+Con una **pila de aristas**, al detectar esa condición sacamos las aristas del bloque. Cada arista pertenece a exactamente un bloque.
 
 !!! note "Árbol de bloques y articulaciones"
-    Si creas un nodo por bloque y uno por articulación, y unes cada articulación con los bloques que la contienen, obtienes un **árbol** (el *block-cut tree*). Muchos problemas ("¿cuántos vértices desconecta quitar $x$?", "caminos entre $a$ y $b$ que pasan por un vértice obligatorio") se resuelven sobre ese árbol con LCA.
+    Si creamos un nodo por bloque y uno por articulación, y unimos cada articulación con los bloques que la contienen, obtenemos un **árbol** (el *block-cut tree*). Muchos problemas ("¿cuántos vértices desconecta quitar $x$?", "caminos entre $a$ y $b$ que pasan por un vértice obligatorio") se resuelven sobre ese árbol con LCA.
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un grafo no dirigido, imprimir cuántos bloques tiene y cuáles son sus puntos de articulación.
+**Problema.** Dado un grafo no dirigido, imprima cuántos bloques tiene y cuáles son sus puntos de articulación.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -121,7 +121,7 @@ La DFS es **iterativa**: con $2 \cdot 10^5$ vértices en cadena la recursión de
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -139,12 +139,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Tanya and Password](https://codeforces.com/problemset/problem/508/D) | Codeforces 508D | 2500 | DFS, grafos <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Tratar la raíz como un vértice cualquiera**: la raíz es articulación solo si tiene $\ge 2$ hijos en el árbol de la DFS.
 - **Usar `>` en lugar de `>=`** en la condición de `low`: esa es la de los **puentes**; para los vértices es `>=`.
-- **Ignorar las aristas múltiples**: salta el padre por su **id de arista**, no por el vértice, o perderás ciclos de largo 2.
-- **Recursión en grafos grandes**: usa una DFS iterativa (como arriba) o aumenta el tamaño de la pila.
+- **Ignorar las aristas múltiples**: saltemos el padre por su **id de arista**, no por el vértice, o perderemos ciclos de largo 2.
+- **Recursión en grafos grandes**: mejor usemos una DFS iterativa (como arriba) o aumentemos el tamaño de la pila.
 - **Mezclar bloques de aristas con bloques de vértices**: un vértice articulación pertenece a varios bloques.

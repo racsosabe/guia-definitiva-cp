@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Arreglo de sufijos y LCP
 
 !!! abstract "En una frase"
-    El **arreglo de sufijos** lista las posiciones de inicio de todos los sufijos de una cadena en orden lexicográfico; con el arreglo **LCP** (prefijo común entre sufijos vecinos) se resuelven subcadenas distintas, repeticiones y búsquedas de patrones.
+    El **arreglo de sufijos** lista las posiciones de inicio de todos los sufijos de una cadena en orden lexicográfico; con el arreglo **LCP** (prefijo común entre sufijos vecinos) resolvemos subcadenas distintas, repeticiones y búsquedas de patrones.
 
 ## Qué cubre
 
@@ -19,29 +19,29 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Toda subcadena es un **prefijo de algún sufijo**. Si ordenas los sufijos, los que empiezan igual quedan **juntos**: un patrón corresponde a un rango contiguo del arreglo. Eso convierte problemas de subcadenas en problemas de **rangos** y **búsqueda binaria**.
+Toda subcadena es un **prefijo de algún sufijo**. Si ordenamos los sufijos, los que empiezan igual quedan **juntos**: un patrón corresponde a un rango contiguo del arreglo. Con esto, convertimos problemas de subcadenas en problemas de **rangos** y **búsqueda binaria**.
 
 ## Concepto
 
 ### Construcción
 
-Se agrega un símbolo `$` menor que todos para que los sufijos sean distintos. Se ordenan los sufijos por sus primeros $2^k$ caracteres para $k = 0, 1, 2, \dots$: cada orden se obtiene del anterior comparando el par (clase de la primera mitad, clase de la segunda mitad). Con ordenamiento por conteo cada ronda cuesta $O(n)$, y hay $\log n$ rondas.
+Agregamos un símbolo `$` menor que todos para que los sufijos sean distintos. Luego ordenamos los sufijos por sus primeros $2^k$ caracteres para $k = 0, 1, 2, \dots$: cada orden lo obtenemos del anterior comparando el par (clase de la primera mitad, clase de la segunda mitad). Con ordenamiento por conteo cada ronda cuesta $O(n)$, y hay $\log n$ rondas.
 
 ### LCP (Kasai)
 
-`lcp[i]` es el largo del prefijo común de `sa[i]` y `sa[i+1]`. Se calcula recorriendo los sufijos **en orden de posición** y reutilizando que, al pasar de $i$ a $i + 1$, el LCP baja **a lo sumo en 1**; por eso el total es $O(n)$.
+`lcp[i]` es el largo del prefijo común de `sa[i]` y `sa[i+1]`. Lo calculamos recorriendo los sufijos **en orden de posición** y reutilizando que, al pasar de $i$ a $i + 1$, el LCP baja **a lo sumo en 1**; por eso el total es $O(n)$.
 
 ### Qué se puede resolver
 
 - **Subcadenas distintas**: $\binom{n+1}{2} - \sum \text{lcp}$ (las repetidas son exactamente lo que comparten sufijos vecinos).
 - **Subcadena repetida más larga**: $\max(\text{lcp})$.
-- **Apariciones de un patrón** $P$: los sufijos que empiezan con $P$ son un rango; se hallan los extremos con búsqueda binaria en $O(|P| \log n)$.
+- **Apariciones de un patrón** $P$: los sufijos que empiezan con $P$ son un rango; hallamos los extremos con búsqueda binaria en $O(|P| \log n)$.
 - **LCP de dos sufijos cualesquiera**: el mínimo del arreglo `lcp` entre sus posiciones (con una *sparse table*).
 - **$k$-ésima subcadena lexicográfica**, subcadenas comunes a dos cadenas (concatenando con un separador), etc.
 
 ## Ejemplo resuelto
 
-**Problema.** Dada una cadena, imprimir cuántas subcadenas distintas tiene, el largo de su subcadena repetida más larga y, para varios patrones, cuántas veces aparece cada uno.
+**Problema.** Dada una cadena, imprima cuántas subcadenas distintas tiene, el largo de su subcadena repetida más larga y, para varios patrones, cuántas veces aparece cada uno.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -125,7 +125,7 @@ Comprobé el programa contra una enumeración de subcadenas en 500 cadenas aleat
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -143,12 +143,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Frequency of String](https://codeforces.com/problemset/problem/963/D) | Codeforces 963D | 2500 | hashing, estructuras de sufijos, strings <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Olvidar el símbolo final `$`**: la ordenación cíclica trata los sufijos como rotaciones y mezcla los casos.
 - **Comparar con `compare(i, m, p)` sin cuidar el final de la cadena**: el sufijo puede ser más corto que el patrón (la función ya lo maneja, pero un `strncmp` manual, no).
 - **Calcular subcadenas distintas sin el LCP**: son $O(n^2)$ con un `set`.
-- **Alfabetos grandes**: la primera ordenación por caracteres necesita una clase por cada símbolo; para enteros grandes, comprime primero.
+- **Alfabetos grandes**: la primera ordenación por caracteres necesita una clase por cada símbolo; para enteros grandes, comprimamos primero.
 - **Usar un arreglo de sufijos cuando basta *hashing***: para una sola consulta de igualdad es más simple.

@@ -9,7 +9,7 @@ silabo: "PF3, AL3b"
 # STL esencial: `sort`, `pair`, `set`, `map`
 
 !!! abstract "En una frase"
-    Usar las estructuras ya hechas de la biblioteca estándar de C++ en lugar de escribirlas desde cero.
+    Con la biblioteca estándar de C++ usamos estructuras que ya están hechas, en lugar de escribirlas desde cero.
 
 ## Qué cubre
 
@@ -20,6 +20,8 @@ silabo: "PF3, AL3b"
 
 ## Concepto
 
+Veamos qué nos ofrece la biblioteca y cuánto cuesta cada cosa:
+
 | Estructura | Para qué | Costo por operación |
 |---|---|---|
 | `sort(a.begin(), a.end())` | Ordenar | $O(n \log n)$ en total |
@@ -29,11 +31,11 @@ silabo: "PF3, AL3b"
 | `pair<A, B>` | Dos valores juntos; se compara primero `first` y luego `second` | $O(1)$ |
 
 !!! note "Sobre `unordered_map`"
-    Es más rápido en promedio ($O(1)$), pero un juez con casos adversarios puede degradarlo. Empieza con `map` y `set`, y cámbialos solo si hace falta. Las tablas hash están además **excluidas del sílabo de la IOI**, así que nunca serán necesarias.
+    Es más rápido en promedio ($O(1)$), pero un juez con casos adversarios puede degradarlo. Lo mejor es empezar con `map` y `set`, y cambiarlos solo si hace falta. Además, las tablas hash están **excluidas del sílabo de la IOI**, por lo que nunca serán necesarias.
 
 ## Ejemplo resuelto
 
-**Problema.** Dados $n$ textos, imprimir cada texto distinto con la cantidad de veces que aparece, en orden alfabético.
+**Problema.** Dados $n$ textos, imprima cada texto distinto con la cantidad de veces que aparece, en orden alfabético.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -56,7 +58,7 @@ int main() {
 }
 ```
 
-El `map` ya está ordenado por clave, así que el recorrido sale en orden alfabético. Con $n = 2 \times 10^5$ son unos $4 \times 10^6$ pasos.
+Notemos que el `map` ya está ordenado por clave, así que el recorrido sale en orden alfabético. Con $n = 2 \times 10^5$ son unos $4 \times 10^6$ pasos.
 
 ## Código plantilla
 
@@ -78,7 +80,7 @@ sort(v.begin(), v.end());          // (1,2) (1,5) (2,1)
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -98,6 +100,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 ## Errores comunes
 
 - Usar `ms.erase(x)` en un `multiset` y borrar todas las copias en vez de una.
-- Usar `v[x]` en un `map` solo para consultar: **crea** la clave con valor 0. Usa `count` o `find` para consultar.
-- Modificar un contenedor mientras lo recorres con un iterador.
-- Usar `set` cuando necesitas el índice (no existe `s[i]`).
+- Usar `v[x]` en un `map` solo para consultar: **crea** la clave con valor 0. Para consultar, usemos `count` o `find`.
+- Modificar un contenedor mientras lo recorremos con un iterador.
+- Usar `set` cuando necesitamos el índice (no existe `s[i]`).

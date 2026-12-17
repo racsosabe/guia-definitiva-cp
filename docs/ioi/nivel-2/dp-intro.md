@@ -9,30 +9,30 @@ silabo: "AL2"
 # Introducción a la programación dinámica
 
 !!! abstract "En una frase"
-    Resolver un problema grande guardando las respuestas de problemas más pequeños, para no recalcularlas.
+    Resolvemos un problema grande guardando las respuestas de problemas más pequeños, para no recalcularlas.
 
 ## Intuición
 
-Calcular los números de Fibonacci con la definición recursiva repite miles de veces los mismos cálculos. Si guardas cada resultado la primera vez que lo calculas, cada valor se calcula una sola vez.
+Calcular los números de Fibonacci con la definición recursiva repite miles de veces los mismos cálculos. ¿Y si guardamos cada resultado la primera vez que lo calculamos? Entonces cada valor se calcula una sola vez.
 
 ## Concepto
 
-Para resolver un problema con DP:
+Para resolver un problema con DP, seguimos estos pasos:
 
-1. **Define el estado.** Escribe en palabras qué significa `dp[i]`.
-2. **Define la transición.** ¿Cómo se calcula `dp[i]` a partir de estados más pequeños?
-3. **Define los casos base.** Los valores que no dependen de otros.
-4. **Define el orden de cálculo** y **dónde está la respuesta**.
+1. **Definir el estado.** Escribimos en palabras qué significa `dp[i]`.
+2. **Definir la transición.** ¿Cómo se calcula `dp[i]` a partir de estados más pequeños?
+3. **Definir los casos base.** Los valores que no dependen de otros.
+4. **Definir el orden de cálculo** y **dónde está la respuesta**.
 
 !!! tip "El truco para empezar"
-    Antes de escribir código, completa la frase: "`dp[i]` es la cantidad de … cuando … ". Si no puedes completarla, todavía no tienes el estado.
+    Antes de escribir código, completemos la frase: "`dp[i]` es la cantidad de … cuando … ". Si no podemos completarla, todavía no tenemos el estado.
 
 ## Ejemplo resuelto
 
 **Problema.** ¿De cuántas formas se puede obtener la suma $n$ lanzando un dado (valores 1 a 6) las veces que haga falta? El resultado se da módulo $10^9 + 7$. ($n \le 10^6$)
 
 - **Estado:** `dp[i]` = número de formas de obtener suma $i$.
-- **Transición:** la última tirada fue $k$ (1 a 6), así que `dp[i] = dp[i-1] + dp[i-2] + … + dp[i-6]`.
+- **Transición:** si la última tirada fue $k$ (1 a 6), entonces `dp[i] = dp[i-1] + dp[i-2] + … + dp[i-6]`.
 - **Caso base:** `dp[0] = 1` (la suma 0 se logra sin tirar nada).
 - **Respuesta:** `dp[n]`.
 
@@ -83,7 +83,7 @@ for (int s = 1; s <= x; s++)
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -103,6 +103,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 ## Errores comunes
 
 - **No definir el estado con palabras.** Es la causa más frecuente de DP incorrecta.
-- **Olvidar el módulo** en cada suma, o restarlo mal (en el ejemplo se resta `MOD` para no pasarse).
+- **Olvidar el módulo** en cada suma, o restarlo mal (en el ejemplo restamos `MOD` para no pasarnos).
 - **Casos base mal inicializados**, por ejemplo poner `0` donde debería ser infinito.
-- **Usar recursión profunda** con $n$ muy grande: puede dar error de ejecución por desbordar la pila. Prefiere el cálculo iterativo.
+- **Usar recursión profunda** con $n$ muy grande: puede dar error de ejecución por desbordar la pila. Mejor usemos el cálculo iterativo.

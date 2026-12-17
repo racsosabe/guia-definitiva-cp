@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Línea de barrido (*sweep line*)
 
 !!! abstract "En una frase"
-    Una **línea de barrido** recorre el plano en un sentido, procesa los **eventos** en orden y mantiene en una estructura de datos lo que la línea "está cortando" en cada momento; convierte problemas geométricos 2D en problemas 1D con una estructura dinámica.
+    Una **línea de barrido** recorre el plano en un sentido, procesa los **eventos** en orden y mantiene en una estructura de datos lo que la línea "está cortando" en cada momento; así convertimos problemas geométricos 2D en problemas 1D con una estructura dinámica.
 
 ## Qué cubre
 
@@ -19,23 +19,23 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Piensa en una línea vertical que se desliza de izquierda a derecha. Entre dos eventos consecutivos, el conjunto de figuras que corta **no cambia**, así que el problema se reduce a: (1) saber qué ocurre en cada evento (una figura entra o sale) y (2) responder qué pasa **entre** eventos.
+Pensemos en una línea vertical que se desliza de izquierda a derecha. Entre dos eventos consecutivos, el conjunto de figuras que corta **no cambia**, así que el problema se reduce a: (1) saber qué ocurre en cada evento (una figura entra o sale) y (2) responder qué pasa **entre** eventos.
 
 ## Concepto
 
 1. **Eventos**: los puntos del eje de barrido donde cambia algo (inicio y fin de cada figura, o un punto).
-2. **Orden**: ordena por la coordenada del eje; en empates decide si entra antes de salir o al revés según el problema (por ejemplo, rectángulos que se tocan no se solapan).
+2. **Orden**: ordenamos por la coordenada del eje; en empates decide si entra antes de salir o al revés según el problema (por ejemplo, rectángulos que se tocan no se solapan).
 3. **Estado**: una estructura sobre el otro eje (un `set`, un *segment tree*, un BIT) con lo que la línea corta.
-4. **Respuesta**: se acumula entre eventos, o en cada evento.
+4. **Respuesta**: la acumulamos entre eventos, o en cada evento.
 
 ### Área de la unión de rectángulos
 
-El estado es **qué tramos del eje $y$ están cubiertos**. Se comprimen las coordenadas $y$ y se usa un *segment tree* donde cada nodo guarda:
+El estado es **qué tramos del eje $y$ están cubiertos**. Comprimimos las coordenadas $y$ y usamos un *segment tree* donde cada nodo guarda:
 
 - `cubre[v]`: cuántos rectángulos cubren **por completo** el intervalo del nodo,
 - `largo[v]`: la longitud cubierta dentro del nodo (si `cubre > 0`, es el largo entero; si no, la suma de los hijos).
 
-No hace falta propagación perezosa: cada rectángulo se agrega y se quita **exactamente igual**, así que los contadores no se desbalancean. Entre dos eventos con abscisas $x_i$ y $x_{i+1}$ se suma `largo[1] * (x_{i+1} - x_i)`. Total: $O(n \log n)$.
+No hace falta propagación perezosa: cada rectángulo se agrega y se quita **exactamente igual**, así que los contadores no se desbalancean. Entre dos eventos con abscisas $x_i$ y $x_{i+1}$, sumamos `largo[1] * (x_{i+1} - x_i)`. Total: $O(n \log n)$.
 
 ### Otros usos
 
@@ -46,7 +46,7 @@ No hace falta propagación perezosa: cada rectángulo se agrega y se quita **exa
 
 ## Ejemplo resuelto
 
-**Problema.** Dados $n$ rectángulos alineados a los ejes (con esquinas enteras), calcular el área de su unión.
+**Problema.** Dados $n$ rectángulos alineados a los ejes (con esquinas enteras), calcule el área de su unión.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -108,7 +108,7 @@ Comprobé el programa contra el conteo de celdas unitarias en 400 casos aleatori
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -126,12 +126,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Holes](https://codeforces.com/problemset/problem/13/E) | Codeforces 13E | 2700 | estructuras de datos, DSU <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **No comprimir coordenadas**: el árbol queda de tamaño $10^9$.
 - **Ordenar mal los eventos con la misma abscisa**: en el área de la unión no importa (el ancho es 0), pero en intersecciones de segmentos sí.
 - **Confundir "celdas" con "puntos"**: un árbol sobre intervalos entre coordenadas consecutivas es la elección correcta para áreas.
-- **Desbordamiento**: el área puede llegar a $10^{18}$; usa `long long`.
+- **Desbordamiento**: el área puede llegar a $10^{18}$; usemos `long long`.
 - **Quitar un rectángulo con un rango distinto al de su inserción**: los contadores quedan negativos.

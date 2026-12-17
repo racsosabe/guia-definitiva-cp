@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Karatsuba
 
 !!! abstract "En una frase"
-    **Karatsuba** multiplica dos polinomios (o dos números grandes) de $n$ coeficientes en $O(n^{1{,}585})$ en lugar de $O(n^2)$, reemplazando cuatro multiplicaciones de mitades por tres.
+    **Karatsuba** multiplica dos polinomios (o dos números grandes) de $n$ coeficientes en $O(n^{1{,}585})$ en lugar de $O(n^2)$, al reemplazar cuatro multiplicaciones de mitades por tres.
 
 ## Qué cubre
 
@@ -19,31 +19,31 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Parte cada polinomio en dos mitades: $a = a_0 + a_1 x^m$ y $b = b_0 + b_1 x^m$. El producto es
+Partamos cada polinomio en dos mitades: $a = a_0 + a_1 x^m$ y $b = b_0 + b_1 x^m$. El producto es
 
 $$ab = a_0 b_0 + (a_0 b_1 + a_1 b_0)\,x^m + a_1 b_1\,x^{2m}$$
 
-y parece pedir cuatro productos de tamaño $n/2$. Pero el término del medio se puede obtener de otro producto:
+y parece pedir cuatro productos de tamaño $n/2$. Pero, ¿y si obtenemos el término del medio de otro producto?
 
 $$a_0 b_1 + a_1 b_0 = (a_0 + a_1)(b_0 + b_1) - a_0 b_0 - a_1 b_1$$
 
-Con **tres** productos recursivos alcanza.
+Con esto, nos alcanzan **tres** productos recursivos.
 
 ## Concepto
 
 La recurrencia $T(n) = 3\,T(n/2) + O(n)$ da $T(n) = O(n^{\log_2 3}) \approx O(n^{1{,}585})$.
 
-- **Caso base**: para tamaños pequeños (unos 32 coeficientes) la multiplicación escolar es **más rápida** por la constante de la recursión; úsala.
-- **Tamaños distintos**: rellena con ceros hasta el mismo tamaño.
-- **Restas**: los coeficientes intermedios pueden salirse del rango original; usa `long long` (o `__int128`) según el caso.
-- **Números grandes**: los dígitos de un entero grande son los coeficientes de un polinomio en la base $B$; multiplicar y luego propagar acarreos.
+- **Caso base**: para tamaños pequeños (unos 32 coeficientes) la multiplicación escolar es **más rápida** por la constante de la recursión, así que la usamos.
+- **Tamaños distintos**: rellenamos con ceros hasta el mismo tamaño.
+- **Restas**: los coeficientes intermedios pueden salirse del rango original; usamos `long long` (o `__int128`) según el caso.
+- **Números grandes**: los dígitos de un entero grande son los coeficientes de un polinomio en la base $B$; multiplicamos y luego propagamos acarreos.
 
 !!! note "¿Cuándo usar Karatsuba y cuándo FFT?"
     Karatsuba es **corta** de escribir, sin números complejos ni módulos especiales, y sirve para $n \le 10^4$–$10^5$ con operaciones exactas. Para $n \sim 10^5$–$10^6$ o convoluciones modulares, la [FFT/NTT](fft-ntt.md) es la herramienta estándar.
 
 ## Ejemplo resuelto
 
-**Problema.** Dados dos polinomios con coeficientes enteros (posiblemente negativos), imprimir los coeficientes de su producto.
+**Problema.** Dados dos polinomios con coeficientes enteros (posiblemente negativos), imprima los coeficientes de su producto.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -98,7 +98,7 @@ Comprobé el programa contra la multiplicación escolar en 200 casos con tamaño
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -116,12 +116,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Ivan and Burgers](https://codeforces.com/problemset/problem/1100/F) | Codeforces 1100F | 2500 | estructuras de datos, divide y vencerás, voraz, matemática <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Caso base demasiado pequeño** (1 coeficiente): la recursión es lentísima por las asignaciones de vectores.
 - **Olvidar rellenar** a una longitud común: los índices se desalinean.
 - **Desbordamiento** en las sumas $(a_0 + a_1)(b_0 + b_1)$: los coeficientes se duplican en cada nivel.
-- **Copias innecesarias**: pasar `vector` por valor en cada nivel agrega una constante enorme; en problemas con límites ajustados usa índices sobre un arreglo común.
+- **Copias innecesarias**: pasar `vector` por valor en cada nivel agrega una constante enorme; en problemas con límites ajustados mejor usemos índices sobre un arreglo común.
 - **Usarlo donde la FFT es obligatoria**: con $n = 10^6$ y módulo, Karatsuba no llega.

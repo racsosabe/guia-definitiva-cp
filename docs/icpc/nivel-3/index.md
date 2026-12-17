@@ -2,10 +2,10 @@
 
 **Meta:** las técnicas que separan a los mejores equipos: estructuras avanzadas, flujos, optimizaciones de DP y resultados clásicos.
 
-**Estado del nivel:** 53 temas disponibles, 1 parciales y 4 por escribir.
+**Estado del nivel:** 58 temas disponibles, 0 parciales y 0 por escribir.
 
 !!! info "Los temas que se repiten con el track IOI"
-    Si un tema también está en el [track IOI](../../ioi/index.md), aquí se muestra el mismo texto (una sola fuente), así que no hay dos versiones que se desactualicen.
+    Si un tema también está en el [track IOI](../../ioi/index.md), aquí mostramos el mismo texto (una sola fuente), así no hay dos versiones que se desactualicen.
 
 Leyenda: :material-check-circle: Disponible · :material-progress-check: Parcial · :material-circle-outline: Por escribir.
 
@@ -84,7 +84,7 @@ Leyenda: :material-check-circle: Disponible · :material-progress-check: Parcial
 | DP + Convex Hull | :material-check-circle: Disponible | [DP con *convex hull trick* y árbol de Li Chao](dp-cht-lichao.md) |
 | DP + Divide and Conquer | :material-check-circle: Disponible | [Optimizaciones de DP: divide y vencerás y Knuth](dp-dc-knuth.md) |
 | DP SOS | :material-check-circle: Disponible | [DP sobre subconjuntos (SOS)](dp-sos.md) |
-| SMAWK y LARSCH | :material-progress-check: Parcial | [SMAWK y la DP 1D/1D en línea](smawk-larsch.md) — SMAWK y la DP en línea en $O(n \log n)$ están completos; LARSCH ($O(n)$) solo se describe, sin implementación. |
+| SMAWK y LARSCH | :material-check-circle: Disponible | [SMAWK y LARSCH: DP 1D/1D con matrices de Monge](smawk-larsch.md) |
 
 ## Geometría computacional
 
@@ -180,10 +180,10 @@ Temas que no estaban en la lista original pero aparecen con frecuencia en region
 |---|---|---|
 | *Small-to-large* y unión de conjuntos | :material-check-circle: Disponible | [*Small-to-large* y unión de conjuntos](small-to-large.md) |
 | Conectividad dinámica offline y DSU con reversión | :material-check-circle: Disponible | [Conectividad dinámica offline y DSU con reversión](conectividad-offline.md) |
-| Intersección de semiplanos | :material-circle-outline: Por escribir | — |
-| Interpolación de Lagrange | :material-circle-outline: Por escribir | — |
-| Hopcroft-Karp | :material-circle-outline: Por escribir | Antes: flujo máximo y emparejamiento bipartito. |
-| *Aliens trick* (optimización lambda) | :material-circle-outline: Por escribir | Antes: DP + convex hull. |
+| Intersección de semiplanos | :material-check-circle: Disponible | [Intersección de semiplanos](interseccion-semiplanos.md) |
+| Interpolación de Lagrange | :material-check-circle: Disponible | [Interpolación de Lagrange](interpolacion-lagrange.md) |
+| Hopcroft-Karp | :material-check-circle: Disponible | [Hopcroft-Karp](hopcroft-karp.md) · Antes: [flujo máximo y emparejamiento bipartito](flujo-matching.md) |
+| *Aliens trick* (optimización lambda) | :material-check-circle: Disponible | [*Aliens trick* (optimización lambda)](aliens-trick.md) · Antes: [DP con convex hull](dp-cht-lichao.md) |
 
 ## Qué sigue
 

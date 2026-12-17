@@ -9,7 +9,7 @@ silabo: "AL3b, DS5"
 # Centroides y su descomposición
 
 !!! abstract "En una frase"
-    El centroide de un árbol es un vértice que lo divide en partes de a lo sumo la mitad del tamaño; repetir esa división reduce cualquier camino del árbol a pasar por $O(\log n)$ centroides.
+    El centroide de un árbol es un vértice que lo divide en partes de a lo sumo la mitad del tamaño; si repetimos esa división, cualquier camino del árbol pasa por $O(\log n)$ centroides.
 
 ## Qué cubre
 
@@ -20,9 +20,9 @@ silabo: "AL3b, DS5"
 
 ## Intuición
 
-Para dividir un árbol en partes pequeñas, un buen vértice de corte es uno cuyo retiro deje **componentes de a lo sumo $n/2$ vértices**. Ese vértice siempre existe y se llama **centroide**. Al quitarlo, cada componente se divide con su propio centroide, y así sucesivamente: como el tamaño se reduce a la mitad (o menos) en cada nivel, hay $O(\log n)$ niveles.
+Para dividir un árbol en partes pequeñas, un buen vértice de corte es uno cuyo retiro deje **componentes de a lo sumo $n/2$ vértices**. Ese vértice siempre existe y se llama **centroide**. Al quitarlo, dividimos cada componente con su propio centroide, y así sucesivamente: como el tamaño se reduce a la mitad (o menos) en cada nivel, hay $O(\log n)$ niveles.
 
-Esto convierte cualquier camino $u \to v$ del árbol en algo muy manejable: el camino pasa por el centroide **más alto** que lo separa, y ese es un solo vértice por el que se puede pasar para resumir información.
+Esto convierte cualquier camino $u \to v$ del árbol en algo muy manejable: el camino pasa por el centroide **más alto** que lo separa, y ese es un solo vértice donde podemos resumir la información.
 
 ## Concepto
 
@@ -37,26 +37,26 @@ El sílabo de la IOI incluye ambos ("estructura de árboles: centro, centroide")
 
 ### Hallar un centroide
 
-1. Calcula el tamaño $tam(v)$ de cada subárbol, con el árbol enraizado en cualquier vértice.
-2. Empieza en la raíz. Mientras algún hijo $v$ tenga $tam(v) > n/2$, baja a ese hijo.
-3. Al detenerte, el vértice actual es un centroide: ningún hijo pesa más de $n/2$, y la parte que queda "arriba" pesa $n - tam(\text{actual}) < n/2$, porque se bajó solo por hijos con más de $n/2$.
+1. Calculamos el tamaño $tam(v)$ de cada subárbol, con el árbol enraizado en cualquier vértice.
+2. Empezamos en la raíz. Mientras algún hijo $v$ tenga $tam(v) > n/2$, bajamos a ese hijo.
+3. Al detenernos, el vértice actual es un centroide: ningún hijo pesa más de $n/2$, y la parte que queda "arriba" pesa $n - tam(\text{actual}) < n/2$, porque bajamos solo por hijos con más de $n/2$.
 
 ### La descomposición
 
-1. Halla el centroide $c$ del árbol y márcalo como **raíz** del árbol de centroides.
-2. Quita $c$: el árbol se separa en componentes.
-3. Aplica el paso 1 en cada componente; el centroide de cada una queda como **hijo** de $c$ en el árbol de centroides.
+1. Hallamos el centroide $c$ del árbol y lo marcamos como **raíz** del árbol de centroides.
+2. Quitamos $c$: el árbol se separa en componentes.
+3. Aplicamos el paso 1 en cada componente; el centroide de cada una queda como **hijo** de $c$ en el árbol de centroides.
 
-Este árbol de centroides tiene altura $\le \lfloor \log_2 n \rfloor + 1$ y es el que se usa para responder consultas. Para cada vértice $v$, sus **ancestros en el árbol de centroides** son $O(\log n)$, y se guarda la distancia de $v$ a cada uno (`dist_c[nivel][v]`).
+Este árbol de centroides tiene altura $\le \lfloor \log_2 n \rfloor + 1$ y es el que usamos para responder consultas. Para cada vértice $v$, sus **ancestros en el árbol de centroides** son $O(\log n)$, y guardamos la distancia de $v$ a cada uno (`dist_c[nivel][v]`).
 
 !!! warning "Sin recursión profunda"
     En un árbol que es una cadena de $2 \times 10^5$ vértices, un DFS recursivo para calcular tamaños tiene profundidad $2 \times 10^5$ y desborda la pila. El código de abajo usa BFS para eso, y solo la recursión **sobre el árbol de centroides**, que tiene profundidad $O(\log n)$.
 
 ## Ejemplo resuelto
 
-**Problema.** Se tiene un árbol de $n$ vértices, todos **no rojos** al inicio. Hay $q$ operaciones: `1 v` pinta de rojo el vértice $v$, y `2 v` pide la distancia (en aristas) desde $v$ al vértice rojo más cercano, o `-1` si no hay ninguno.
+**Problema.** Se tiene un árbol de $n$ vértices, todos **no rojos** al inicio. Hay $q$ operaciones: `1 v` pinta de rojo el vértice $v$, y `2 v` pide imprimir la distancia (en aristas) desde $v$ al vértice rojo más cercano, o `-1` si no hay ninguno.
 
-La idea: cada vértice $c$ del árbol de centroides guarda `mejor[c]`, la distancia mínima desde $c$ a un rojo de su componente. Para una consulta en $v$, la ruta de $v$ al rojo más cercano $r$ **pasa por el centroide más alto** que separa a $v$ de $r$, así que basta mirar los $O(\log n)$ ancestros $c$ de $v$ y tomar el mínimo de `mejor[c] + dist(c, v)`. (Si el camino no pasa por $c$, la suma no puede ser menor que la distancia real, así que el mínimo sigue siendo correcto.)
+La idea: cada vértice $c$ del árbol de centroides guarda `mejor[c]`, la distancia mínima desde $c$ a un rojo de su componente. Para una consulta en $v$, la ruta de $v$ al rojo más cercano $r$ **pasa por el centroide más alto** que separa a $v$ de $r$, así que nos basta mirar los $O(\log n)$ ancestros $c$ de $v$ y tomar el mínimo de `mejor[c] + dist(c, v)`. (Si el camino no pasa por $c$, la suma no puede ser menor que la distancia real, así que el mínimo sigue siendo correcto.)
 
 ```cpp
 #include <bits/stdc++.h>
@@ -155,12 +155,12 @@ El preproceso es $O(n \log n)$ de tiempo y memoria (la tabla `dist_c` tiene $18 
 
 ## Otros usos
 
-- **Contar pares de vértices a distancia exactamente $k$** (o a lo sumo $k$): para cada centroide se cuentan los pares cuyo camino pasa por él, y se descartan los que quedan en la misma subcomponente.
+- **Contar pares de vértices a distancia exactamente $k$** (o a lo sumo $k$): para cada centroide contamos los pares cuyo camino pasa por él, y descartamos los que quedan en la misma subcomponente.
 - **Consultas de camino** que se resuelven combinando información de $u$ y de $v$ hasta su centroide común.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -182,6 +182,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 - No marcar el centroide como quitado antes de entrar en los hijos: la recursión volvería a verlo.
 - Calcular el centroide con tamaños de un árbol que incluye vértices ya quitados.
-- Guardar las distancias con un solo arreglo: cada vértice tiene una distancia **distinta por nivel**, así que se indexa por (nivel, vértice).
+- Guardar las distancias con un solo arreglo: cada vértice tiene una distancia **distinta por nivel**, así que indexamos por (nivel, vértice).
 - Usar DFS recursivo para los tamaños en un árbol de $2 \times 10^5$ vértices con forma de cadena.
-- Confundir el árbol original con el árbol de centroides: se recorre `padre_c`, no el árbol de entrada.
+- Confundir el árbol original con el árbol de centroides: recorremos `padre_c`, no el árbol de entrada.

@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Ciertos conteos aparecen una y otra vez con los mismos números: $1, 1, 2, 5, 14, 42, 132, \dots$ Son los de Catalán, y es útil **reconocer** el patrón en lugar de deducirlo.
+Ciertos conteos aparecen una y otra vez con los mismos números: $1, 1, 2, 5, 14, 42, 132, \dots$ Son los de Catalán, y nos conviene **reconocer** el patrón en lugar de deducirlo cada vez.
 
 ## Concepto
 
@@ -35,15 +35,15 @@ Cuenta, entre otras cosas:
 - triangulaciones de un polígono convexo de $n + 2$ lados;
 - formas de multiplicar $n + 1$ matrices con paréntesis.
 
-La recurrencia $C_{n+1} = \sum C_i C_{n-i}$ es la señal: "una estructura se parte en una parte izquierda y una derecha independientes".
+Notemos que la recurrencia $C_{n+1} = \sum C_i C_{n-i}$ es la señal: "una estructura se parte en una parte izquierda y una derecha independientes".
 
 ### Principio de reflexión
 
-Caminos de $(0,0)$ a $(a, b)$ con $b \le a$ que **no cruzan** la diagonal: se restan los caminos "malos", que se biyectan, **reflejando** el tramo hasta el primer contacto, con caminos que terminan en el punto reflejado:
+Caminos de $(0,0)$ a $(a, b)$ con $b \le a$ que **no cruzan** la diagonal: restamos los caminos "malos", que se biyectan, **reflejando** el tramo hasta el primer contacto, con caminos que terminan en el punto reflejado:
 
 $$\binom{a+b}{b} - \binom{a+b}{b-1}$$
 
-Para $a = b = n$ es $\binom{2n}{n} - \binom{2n}{n-1}$, el Catalán.
+Con esto, para $a = b = n$ obtenemos $\binom{2n}{n} - \binom{2n}{n-1}$, el Catalán.
 
 ### Desarreglos
 
@@ -55,7 +55,7 @@ La segunda forma es **inclusión-exclusión** sobre el conjunto de puntos fijos.
 
 ## Ejemplo resuelto
 
-**Problema.** Para un $n \le 10^6$, imprimir (módulo $10^9 + 7$) $C_n$, $D_n$ y el número de caminos de $(0, 0)$ a $(n, \lfloor n/2 \rfloor)$ que no cruzan la diagonal.
+**Problema.** Para un $n \le 10^6$, imprima (módulo $10^9 + 7$) $C_n$, $D_n$ y el número de caminos de $(0, 0)$ a $(n, \lfloor n/2 \rfloor)$ que no cruzan la diagonal.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -98,11 +98,11 @@ int main() {
 }
 ```
 
-Los factoriales y sus inversos se precalculan una vez; cada binomial es $O(1)$. Verifiqué los primeros términos de $C_n$ y $D_n$ enumerando por fuerza bruta todas las secuencias de paréntesis y todas las permutaciones hasta $n = 6$.
+Precalculamos los factoriales y sus inversos una vez; cada binomial es $O(1)$. Verifiqué los primeros términos de $C_n$ y $D_n$ enumerando por fuerza bruta todas las secuencias de paréntesis y todas las permutaciones hasta $n = 6$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -120,11 +120,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Distance to Different](https://codeforces.com/problemset/problem/1989/E) | Codeforces 1989E | 2300 | combinatoria, DP, matemática <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Dividir por $n + 1$ con un módulo mal elegido**: usa el inverso modular, o la forma $\binom{2n}{n} - \binom{2n}{n+1}$, que no divide.
-- **Confundir "balanceado" con "no negativo en cada prefijo"**: son lo mismo, pero hay que exigir también que el total sea 0.
+- **Dividir por $n + 1$ con un módulo mal elegido**: mejor usemos el inverso modular, o la forma $\binom{2n}{n} - \binom{2n}{n+1}$, que no divide.
+- **Confundir "balanceado" con "no negativo en cada prefijo"**: son lo mismo, pero tenemos que exigir también que el total sea 0.
 - **Aplicar el principio de reflexión cuando la frontera no es una recta** simple: la fórmula cambia.
-- **$D_n$ con módulo y resta**: sumas y restas deben normalizarse con `+ MOD`.
+- **$D_n$ con módulo y resta**: tenemos que normalizar sumas y restas con `+ MOD`.

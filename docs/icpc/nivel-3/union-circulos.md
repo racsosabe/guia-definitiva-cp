@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Unión de círculos y barrido circular
 
 !!! abstract "En una frase"
-    El área de la unión de $n$ círculos se calcula **exactamente** en $O(n^2 \log n)$ con el teorema de Green: se integra solo sobre los **arcos de frontera**, es decir, los arcos de cada círculo que no están cubiertos por ningún otro.
+    El área de la unión de $n$ círculos lo calculamos **exactamente** en $O(n^2 \log n)$ con el teorema de Green: integramos solo sobre los **arcos de frontera**, es decir, los arcos de cada círculo que no están cubiertos por ningún otro.
 
 ## Qué cubre
 
@@ -19,17 +19,17 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Por el teorema de Green, el área de una región es una **integral de línea sobre su frontera**. La frontera de la unión de círculos está hecha de **arcos de círculos**: los pedazos de cada círculo que ningún otro cubre. Así, basta (1) encontrar los arcos libres de cada círculo y (2) sumar la integral de línea de cada arco.
+Por el teorema de Green, el área de una región es una **integral de línea sobre su frontera**. La frontera de la unión de círculos está hecha de **arcos de círculos**: los pedazos de cada círculo que ningún otro cubre. Así, nos basta (1) encontrar los arcos libres de cada círculo y (2) sumar la integral de línea de cada arco.
 
 ## Concepto
 
 Para cada círculo $i$:
 
-1. Si está **contenido** en otro círculo, se descarta. Para círculos idénticos, solo sobrevive uno (por ejemplo, el de menor índice).
+1. Si está **contenido** en otro círculo, lo descartamos. Para círculos idénticos, solo sobrevive uno (por ejemplo, el de menor índice).
 2. Para cada círculo $j$ que **corta** al círculo $i$, el arco de $i$ tapado por $j$ está centrado en el ángulo $\theta = \operatorname{atan2}(y_j - y_i, x_j - x_i)$ con semiancho
    $$w = \arccos\frac{r_i^2 + d^2 - r_j^2}{2\, r_i\, d}.$$
-   El intervalo $[\theta - w, \theta + w]$ se normaliza a $[0, 2\pi)$ (partiéndolo en dos si cruza $2\pi$).
-3. Se **ordenan** los intervalos y se unen; los **huecos** entre ellos son los arcos libres.
+   El intervalo $[\theta - w, \theta + w]$ lo normalizamos a $[0, 2\pi)$ (partiéndolo en dos si cruza $2\pi$).
+3. **Ordenamos** los intervalos y los unimos; los **huecos** entre ellos son los arcos libres.
 4. Cada arco libre entre ángulos $t_1$ y $t_2$ aporta a la integral $\frac12 \oint (x\,dy - y\,dx)$:
    $$\tfrac12\Bigl(r^2 (t_2 - t_1) + x_c\, r\,(\sin t_2 - \sin t_1) - y_c\, r\,(\cos t_2 - \cos t_1)\Bigr).$$
 
@@ -37,7 +37,7 @@ El costo es $O(n)$ por círculo para los intervalos, más un ordenamiento: $O(n^
 
 ## Ejemplo resuelto
 
-**Problema.** Dados $n$ círculos (centro y radio, reales), imprimir el área de su unión.
+**Problema.** Dados $n$ círculos (centro y radio, reales), imprima el área de su unión.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -94,7 +94,7 @@ Comprobé el programa contra la integración numérica de la página anterior y,
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -112,15 +112,15 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Sum of Prefix Sums](https://codeforces.com/problemset/problem/1303/G) | Codeforces 1303G | 2700 | estructuras de datos, divide y vencerás, geometría, árboles <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 !!! note "Sobre estas filas"
     Los problemas de unión de áreas y barrido circular aparecen casi solo en finales y en el *gym*; en CSES y Codeforces hay pocos. Las filas son geometría computacional de dificultad creciente que sirve de base, no problemas de unión de círculos.
 
 ## Errores comunes
 
-- **Círculos idénticos**: si ambos se descartan por "estar contenidos" en el otro, el área desaparece; deja solo uno.
-- **Tangentes**: el arco tapado tiene ancho 0; usa tolerancias y trata las tangencias como "no se cortan".
+- **Círculos idénticos**: si ambos se descartan por "estar contenidos" en el otro, el área desaparece; dejemos solo uno.
+- **Tangentes**: el arco tapado tiene ancho 0; usemos tolerancias y tratemos las tangencias como "no se cortan".
 - **No normalizar los ángulos** al partir un intervalo que cruza $2\pi$.
-- **Argumento del `acos` fuera de $[-1, 1]$** por errores de punto flotante: recórtalo.
+- **Argumento del `acos` fuera de $[-1, 1]$** por errores de punto flotante: recortémoslo.
 - **Mezclar orientaciones**: la integral de línea exige recorrer los arcos **antihorario**.

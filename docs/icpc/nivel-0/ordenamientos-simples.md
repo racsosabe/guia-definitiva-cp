@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Ordenamientos simples y *radix sort*
 
 !!! abstract "En una frase"
-    Los ordenamientos de $O(n^2)$ (burbuja e inserción) son fáciles de escribir y sirven para **contar inversiones** en arreglos chicos; *radix sort* ordena enteros en $O(n)$ sin comparar, a costa de usar memoria extra.
+    Los ordenamientos de $O(n^2)$ (burbuja e inserción) son fáciles de escribir y nos sirven para **contar inversiones** en arreglos chicos; *radix sort*, por su parte, ordena enteros en $O(n)$ sin comparar, a costa de usar memoria extra.
 
 ## Qué cubre
 
@@ -19,29 +19,29 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-`sort` de C++ resuelve casi todo. Estos algoritmos aparecen porque **su comportamiento es la respuesta**:
+El `sort` de C++ resuelve casi todo, entonces, ¿para qué estudiamos estos algoritmos? Porque en algunos problemas **su comportamiento es la respuesta**:
 
 - Un problema que pregunta "¿cuántos intercambios de elementos adyacentes hacen falta para ordenar?" es, literalmente, contar cuántas veces actuaría la burbuja.
-- Si los números son enteros de 32 bits y son millones, *radix sort* le gana a `sort` porque hace cuatro pasadas lineales en lugar de $\log n$ comparaciones por elemento.
+- Si los números son enteros de 32 bits y tenemos millones de ellos, *radix sort* le gana a `sort`, ya que hace cuatro pasadas lineales en lugar de $\log n$ comparaciones por elemento.
 
 ## Concepto
 
 ### Inversiones
 
-Una **inversión** es un par de posiciones $i < j$ con $a_i > a_j$. Intercambiar dos elementos **adyacentes** que están en mal orden elimina **exactamente una** inversión, y no crea ninguna otra. Por eso:
+Una **inversión** es un par de posiciones $i < j$ con $a_i > a_j$. Notemos que, al intercambiar dos elementos **adyacentes** que están en mal orden, eliminamos **exactamente una** inversión y no creamos ninguna otra. Por lo que:
 
 $$\text{intercambios de burbuja o inserción} = \text{inversiones del arreglo}$$
 
-Para un arreglo ordenado de forma decreciente hay $\binom{n}{2}$ inversiones, el peor caso: $O(n^2)$ intercambios.
+Para un arreglo ordenado de forma decreciente tenemos $\binom{n}{2}$ inversiones, que es el peor caso: $O(n^2)$ intercambios.
 
-- ***Insertion sort***: mantiene ordenado el prefijo `a[0..i-1]` y hunde `a[i]` hacia su lugar. Es rápido si el arreglo está **casi ordenado**: cuesta $O(n + \text{inversiones})$.
-- ***Bubble sort***: cada pasada compara vecinos y lleva el mayor restante al final. Si una pasada no cambia nada, termina antes.
+- ***Insertion sort***: mantenemos ordenado el prefijo `a[0..i-1]` y hundimos `a[i]` hacia su lugar. Es rápido si el arreglo está **casi ordenado**, ya que cuesta $O(n + \text{inversiones})$.
+- ***Bubble sort***: en cada pasada comparamos vecinos y llevamos el mayor restante al final. Si una pasada no cambia nada, terminamos antes.
 
 ### *Radix sort* (LSD)
 
-Se ordena **por dígitos**, del menos significativo al más significativo, usando en cada pasada un ordenamiento por conteo **estable**. Con enteros de 32 bits y dígitos de 8 bits son 4 pasadas, cada una de $O(n + 256)$.
+Ordenamos **por dígitos**, del menos significativo al más significativo, usando en cada pasada un ordenamiento por conteo **estable**. Con enteros de 32 bits y dígitos de 8 bits tenemos 4 pasadas, cada una de $O(n + 256)$.
 
-La **estabilidad** es lo que hace que funcione: al ordenar por el segundo dígito, los que empatan conservan el orden que les dio el primero.
+Notemos que la **estabilidad** es lo que hace que funcione: al ordenar por el segundo dígito, los que empatan conservan el orden que les dio el primero.
 
 ## Ejemplo resuelto
 
@@ -100,7 +100,7 @@ int main() {
 }
 ```
 
-Ambas funciones devuelven el mismo número. Si $n$ llegara a $2 \cdot 10^5$, hay que contar las inversiones con *merge sort* o con un Fenwick (ver [Divide y vencerás](divide-y-venceras.md)).
+Notemos que ambas funciones devuelven el mismo número. Si $n$ llegara a $2 \cdot 10^5$, tendríamos que contar las inversiones con *merge sort* o con un Fenwick (ver [Divide y vencerás](divide-y-venceras.md)).
 
 ### Ordenar un millón de enteros
 
@@ -132,11 +132,11 @@ int main() {
 }
 ```
 
-Cada pasada tiene dos recorridos: uno para contar cuántos elementos caen en cada cubeta y otro para colocarlos. El arreglo `cuenta` pasa de "cuántos hay" a "dónde empieza cada cubeta" con una suma de prefijos. Para enteros **con signo** se suma `1 << 31` antes de ordenar (o se invierte el bit de signo) y se resta al final.
+Cada pasada tiene dos recorridos: uno para contar cuántos elementos caen en cada cubeta y otro para colocarlos. Con una suma de prefijos, el arreglo `cuenta` pasa de "cuántos hay" a "dónde empieza cada cubeta". Para enteros **con signo**, sumamos `1 << 31` antes de ordenar (o invertimos el bit de signo) y lo restamos al final.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -154,11 +154,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Array Splitting](https://codeforces.com/problemset/problem/1175/D) | Codeforces 1175D | 1900 | voraz, ordenamiento <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Usar burbuja con $n = 10^5$.** Son $10^{10}$ operaciones: usa `sort`, y para contar inversiones, *merge sort* o Fenwick.
+- **Usar burbuja con $n = 10^5$.** Son $10^{10}$ operaciones, así que usa `sort`; y para contar inversiones, *merge sort* o Fenwick.
 - **Olvidar que *radix sort* necesita estabilidad.** Si en cada pasada colocas los elementos al revés o sin respetar el orden de llegada, el resultado sale mal.
-- **Aplicar *radix sort* a números negativos o a `long long` sin adaptar.** Los `unsigned` de 32 bits no tienen ese problema; con signo hay que corregir el bit más alto, y para 64 bits hacen falta 8 pasadas.
+- **Aplicar *radix sort* a números negativos o a `long long` sin adaptar.** Los `unsigned` de 32 bits no tienen ese problema; con signo tenemos que corregir el bit más alto, y para 64 bits hacen falta 8 pasadas.
 - **Creer que *radix sort* siempre gana.** Con pocos elementos o con claves complejas (pares, *strings*), `sort` con un comparador es más simple y suficiente.

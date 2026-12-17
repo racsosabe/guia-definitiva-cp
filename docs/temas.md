@@ -128,7 +128,7 @@ El track ICPC tiene sus propios cuatro niveles: [Nivel 0](icpc/nivel-0/index.md)
 - [Optimizaciones de DP: divide y vencerás y Knuth](icpc/nivel-3/dp-dc-knuth.md)
 - [DP con *convex hull trick* y árbol de Li Chao](icpc/nivel-3/dp-cht-lichao.md)
 - [DP sobre subconjuntos (SOS)](icpc/nivel-3/dp-sos.md)
-- [SMAWK y la DP 1D/1D en línea](icpc/nivel-3/smawk-larsch.md)
+- [SMAWK y LARSCH: DP 1D/1D con matrices de Monge](icpc/nivel-3/smawk-larsch.md)
 - [Línea de barrido (*sweep line*)](icpc/nivel-3/sweep-line.md)
 - [Rotating calipers](icpc/nivel-3/rotating-calipers.md)
 - [Teorema de Pick y área numérica](icpc/nivel-3/pick-area-numerica.md)
@@ -150,10 +150,14 @@ El track ICPC tiene sus propios cuatro niveles: [Nivel 0](icpc/nivel-0/index.md)
 - [Teorema de Lucas](icpc/nivel-3/lucas.md)
 - [*Small-to-large* y unión de conjuntos](icpc/nivel-3/small-to-large.md)
 - [Conectividad dinámica offline y DSU con reversión](icpc/nivel-3/conectividad-offline.md)
+- [Intersección de semiplanos](icpc/nivel-3/interseccion-semiplanos.md)
+- [Interpolación de Lagrange](icpc/nivel-3/interpolacion-lagrange.md)
+- [Hopcroft-Karp](icpc/nivel-3/hopcroft-karp.md)
+- [*Aliens trick* (optimización lambda)](icpc/nivel-3/aliens-trick.md)
 
 ## Temas por escribir
 
 Ideas para contribuir:
 
 - **Track IOI:** el sílabo ya está cubierto de punta a punta (mira la [cobertura](ioi/silabo.md)). Lo que ayuda ahora es revisar los borradores y añadir más problemas y ejemplos.
-- **Track ICPC:** los temas marcados "Por escribir" en las páginas de cada nivel ([0](icpc/nivel-0/index.md), [1](icpc/nivel-1/index.md), [2](icpc/nivel-2/index.md), [3](icpc/nivel-3/index.md)); hoy quedan pocos, listados al final del nivel 3 (intersección de semiplanos, interpolación de Lagrange, Hopcroft-Karp y *aliens trick*), además de revisar las tablas de problemas de cada página.
+- **Track ICPC:** los temas marcados "Por escribir" en las páginas de cada nivel ([0](icpc/nivel-0/index.md), [1](icpc/nivel-1/index.md), [2](icpc/nivel-2/index.md), [3](icpc/nivel-3/index.md)); ya no queda ninguno. Lo que más ayuda ahora es revisar las tablas de problemas de cada página.

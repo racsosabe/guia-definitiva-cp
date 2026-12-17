@@ -19,21 +19,21 @@ silabo: "PF1, PF4"
 
 ## Intuición
 
-Para mover una torre de $n$ discos, mueves primero una torre de $n - 1$ discos, luego el disco más grande y luego la torre de $n - 1$ otra vez. El problema se reduce a uno más pequeño igual, hasta llegar a un solo disco (el **caso base**).
+Para mover una torre de $n$ discos, movemos primero una torre de $n - 1$ discos, luego el disco más grande y luego la torre de $n - 1$ otra vez. Fijémonos en que el problema se reduce a uno más pequeño igual, hasta llegar a un solo disco (el **caso base**).
 
 ## Concepto
 
-Toda recursión necesita:
+Toda recursión necesita tres cosas:
 
 1. **Caso base:** cuándo parar.
 2. **Paso recursivo:** cómo reducir el problema.
 3. **Garantía de avance:** cada llamada se acerca al caso base.
 
-El costo depende de cuántas llamadas se hacen. Fibonacci calculado de forma ingenua repite trabajo y crece como $2^n$; eso se arregla con DP (ver [Introducción a DP](../nivel-2/dp-intro.md)).
+El costo depende de cuántas llamadas se hacen. Por ejemplo, Fibonacci calculado de forma ingenua repite trabajo y crece como $2^n$, y eso lo arreglamos con DP (ver [Introducción a DP](../nivel-2/dp-intro.md)).
 
 ## Ejemplo resuelto
 
-**Problema.** Torres de Hanói: mover $n$ discos de la varilla 1 a la 3, usando la 2 como ayuda. Imprimir la cantidad de movimientos y cada movimiento ($n \le 16$).
+**Problema.** Torres de Hanói: mueva $n$ discos de la varilla 1 a la 3, usando la 2 como ayuda. Imprima la cantidad de movimientos y cada movimiento ($n \le 16$).
 
 ```cpp
 #include <bits/stdc++.h>
@@ -57,7 +57,7 @@ int main() {
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -77,5 +77,5 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 ## Errores comunes
 
 - Olvidar el caso base: la recursión no termina y el programa se cae (desbordamiento de pila).
-- Recursión demasiado profunda (por ejemplo, $10^6$ niveles): puede fallar. Reescribe con un bucle.
-- Pasar estructuras grandes por valor en cada llamada: usa referencias.
+- Recursión demasiado profunda (por ejemplo, $10^6$ niveles): puede fallar. Mejor reescribamos con un bucle.
+- Pasar estructuras grandes por valor en cada llamada: usemos referencias.

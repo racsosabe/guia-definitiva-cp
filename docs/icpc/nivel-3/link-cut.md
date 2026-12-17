@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # *Link-cut tree*
 
 !!! abstract "En una frase"
-    Un **link-cut tree** mantiene un **bosque dinámico**: permite unir dos árboles, cortar una arista y consultar caminos, todo en $O(\log n)$ amortizado, representando cada camino como un árbol *splay*.
+    Un **link-cut tree** mantiene un **bosque dinámico**: nos permite unir dos árboles, cortar una arista y consultar caminos, todo en $O(\log n)$ amortizado, representando cada camino como un árbol *splay*.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Con el árbol **fijo**, la descomposición *heavy-light* resuelve las consultas de camino. Si el árbol **cambia** (se agregan y se quitan aristas en línea), esa descomposición se rompe. El *link-cut tree* la mantiene dinámica: descompone el árbol en caminos y, cuando una consulta necesita otro camino, lo **reorganiza** con `access`.
+Con el árbol **fijo**, la descomposición *heavy-light* resuelve las consultas de camino. Pero si el árbol **cambia** (se agregan y se quitan aristas en línea), esa descomposición se rompe. El *link-cut tree* la mantiene dinámica: descompone el árbol en caminos y, cuando una consulta necesita otro camino, lo **reorganiza** con `access`.
 
 ## Concepto
 
@@ -33,7 +33,7 @@ Cada nodo guarda un puntero al padre y dos hijos, pero esos hijos no son los del
 - **¿Conectados?**: comparar `buscar_raiz(x)` y `buscar_raiz(y)`.
 
 !!! note "Cuándo usarlo"
-    Solo si el bosque cambia **en línea**. Si puedes procesar las consultas **fuera de línea**, hay alternativas más simples (por ejemplo, [conectividad dinámica offline](conectividad-offline.md) para conectividad). Los *link-cut trees* son pesados de escribir y tienen constantes altas.
+    Solo si el bosque cambia **en línea**. Si podemos procesar las consultas **fuera de línea**, hay alternativas más simples (por ejemplo, [conectividad dinámica offline](conectividad-offline.md) para conectividad). Los *link-cut trees* son pesados de escribir y tienen constantes altas.
 
 ## Ejemplo resuelto
 
@@ -143,7 +143,7 @@ Comprobé el programa contra una simulación directa con búsqueda en el bosque 
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -161,12 +161,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Tourists](https://codeforces.com/problemset/problem/487/E) | Codeforces 487E | 3200 | estructuras de datos, DFS, grafos, árboles |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **No bajar las marcas de inversión** desde la raíz del splay hasta el nodo antes de rotar (por eso el `splay` recorre la ruta primero).
 - **`es_raiz` mal definido**: un nodo es raíz de su splay si su padre **no** lo tiene como hijo (así se distinguen punteros de camino de hijos reales).
-- **Hacer `link` entre nodos ya conectados**: crea un ciclo y rompe la estructura; verifica con `buscar_raiz`.
+- **Hacer `link` entre nodos ya conectados**: crea un ciclo y rompe la estructura; verifiquemos con `buscar_raiz`.
 - **Olvidar `subir`** después de cambiar un hijo: los agregados quedan incorrectos.
 - **Usarlo para consultas de subárbol** sin mantener agregados virtuales: la estructura estándar solo resume **caminos**.

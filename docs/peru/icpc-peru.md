@@ -17,14 +17,14 @@ El **ICPC** (International Collegiate Programming Contest) es la competencia uni
 - **5 horas**, de 10 a 15 problemas.
 - Un problema vale o no vale: se resuelve completo o no cuenta. Gana quien resuelve más; el desempate es por tiempo acumulado, con penalidad por envíos incorrectos.
 
-## Qué necesitas para participar
+## Qué necesitamos para participar
 
 - Ser estudiante universitario y cumplir los requisitos de elegibilidad del ICPC.
 - Formar un equipo de **tres estudiantes de la misma universidad**, con **un entrenador** (normalmente un docente de esa universidad).
-- Estar inscritos, tú y tu equipo, en el sistema de registro del ICPC **antes** de competir, y inscribirse en la PUCP, sede del regional en Perú, antes de la fecha límite.
+- Estar inscritos, nosotros y nuestro equipo, en el sistema de registro del ICPC **antes** de competir, y inscribirse en la PUCP, sede del regional en Perú, antes de la fecha límite.
 
 !!! info "Reglas y elegibilidad oficiales"
-    Los requisitos exactos (fecha de inicio de estudios o de nacimiento, número de participaciones, matrícula) están en las [reglas de los regionales del ICPC 2026/27](https://icpc.global/regionals/rules). Si dudas de si una persona puede competir, mira el [árbol de decisión de elegibilidad](https://drive.google.com/file/d/1En2UuD8I466pwgFOQ8yswGT2rGlKBf6i/view). Hay un resumen en español en [Quién puede formar un equipo](../icpc/index.md#quien-puede). Léelos completos antes de armar tu equipo.
+    Los requisitos exactos (fecha de inicio de estudios o de nacimiento, número de participaciones, matrícula) están en las [reglas de los regionales del ICPC 2026/27](https://icpc.global/regionals/rules). Si dudamos de si una persona puede competir, miremos el [árbol de decisión de elegibilidad](https://drive.google.com/file/d/1En2UuD8I466pwgFOQ8yswGT2rGlKBf6i/view). Hay un resumen en español en [Quién puede formar un equipo](../icpc/index.md#quien-puede). Leámoslos completos antes de armar el equipo.
 
 ## Qué hacer ahora
 

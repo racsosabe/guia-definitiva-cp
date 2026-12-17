@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Aho-Corasick
 
 !!! abstract "En una frase"
-    Aho-Corasick busca **muchos patrones a la vez** en un texto en una sola pasada: es un *trie* de los patrones al que se le agregan **enlaces de falla**, como la función prefijo de KMP pero sobre el árbol.
+    Con Aho-Corasick buscamos **muchos patrones a la vez** en un texto en una sola pasada: es un *trie* de los patrones al que le agregamos **enlaces de falla**, como la función prefijo de KMP pero sobre el árbol.
 
 ## Qué cubre
 
@@ -19,23 +19,23 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-KMP busca **un** patrón. Con $k$ patrones, repetir KMP cuesta $O(k \cdot n)$. Aho-Corasick lee el texto una sola vez: en cada carácter, el autómata está en el nodo que representa **el sufijo más largo del texto leído que es prefijo de algún patrón**.
+KMP busca **un** patrón, y con $k$ patrones repetir KMP cuesta $O(k \cdot n)$. En cambio, Aho-Corasick lee el texto una sola vez: en cada carácter, el autómata está en el nodo que representa **el sufijo más largo del texto leído que es prefijo de algún patrón**.
 
 ## Concepto
 
-1. **Trie.** Inserta todos los patrones. Cada nodo es un prefijo.
-2. **Enlace de falla** de un nodo $v$ (cuyo texto es $s$): el nodo del **sufijo propio más largo** de $s$ que también es nodo del trie. Se calcula con un BFS: la falla de un hijo $u = v\cdot c$ es la transición con $c$ desde la falla de $v$.
-3. **Transiciones completas.** Si el nodo $v$ no tiene hijo con la letra $c$, se copia la transición de su falla: así el autómata nunca "retrocede" y cada carácter del texto cuesta $O(1)$.
-4. **Cuántos patrones terminan** en un nodo: los suyos, **más** los de su cadena de fallas. Se acumulan en el BFS: `cuenta[v] += cuenta[falla[v]]`.
+1. **Trie.** Insertamos todos los patrones. Cada nodo es un prefijo.
+2. **Enlace de falla** de un nodo $v$ (cuyo texto es $s$): el nodo del **sufijo propio más largo** de $s$ que también es nodo del trie. Lo calculamos con un BFS: la falla de un hijo $u = v\cdot c$ es la transición con $c$ desde la falla de $v$.
+3. **Transiciones completas.** Si el nodo $v$ no tiene hijo con la letra $c$, copiamos la transición de su falla, y así el autómata nunca "retrocede" y cada carácter del texto cuesta $O(1)$.
+4. **Cuántos patrones terminan** en un nodo: los suyos, **más** los de su cadena de fallas. Los acumulamos en el BFS: `cuenta[v] += cuenta[falla[v]]`.
 
 El costo total es $O(\text{suma de los largos} \cdot |\Sigma| + n)$.
 
 !!! tip "Autómata con DP"
-    Como el autómata es un grafo con transiciones por letra, sirve para contar cadenas de largo $L$ con propiedades sobre patrones prohibidos o requeridos: la DP es `dp[posición][nodo]` y se avanza por las transiciones, evitando los nodos con `cuenta > 0`.
+    Como el autómata es un grafo con transiciones por letra, nos sirve para contar cadenas de largo $L$ con propiedades sobre patrones prohibidos o requeridos: la DP es `dp[posición][nodo]` y avanzamos por las transiciones, evitando los nodos con `cuenta > 0`.
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un texto en minúsculas y $k$ patrones, imprimir cuántas apariciones (contando solapadas y repeticiones) de patrones hay en total.
+**Problema.** Dado un texto en minúsculas y $k$ patrones, imprima cuántas apariciones (contando solapadas y repeticiones) de patrones hay en total.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -113,7 +113,7 @@ Comprobé el programa contra una búsqueda directa en 500 casos pequeños.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -131,12 +131,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [x-prime Substrings](https://codeforces.com/problemset/problem/1400/F) | Codeforces 1400F | 2800 | fuerza bruta, DFS, DP, estructuras de sufijos, strings <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **No completar las transiciones**: sin copiar las de la falla, hay que seguir fallas en cada carácter y el costo se degrada.
+- **No completar las transiciones**: sin copiar las de la falla, tenemos que seguir fallas en cada carácter y el costo se degrada.
 - **Contar solo los patrones que terminan exactamente en el nodo** y olvidar los que son sufijo (la herencia por falla).
-- **Reubicación del vector** al agregar nodos: no guardes referencias a `nxt[v]` mientras insertas.
+- **Reubicación del vector** al agregar nodos: no guardemos referencias a `nxt[v]` mientras insertamos.
 - **Patrones repetidos**: se cuentan una vez por cada copia, salvo que el enunciado pida distintos.
-- **Alfabeto grande**: la tabla de 26 columnas por nodo no sirve para enteros; usa un `map` por nodo.
+- **Alfabeto grande**: la tabla de 26 columnas por nodo no sirve para enteros; usemos un `map` por nodo.

@@ -9,7 +9,7 @@ silabo: "PF1"
 # Condicionales y bucles
 
 !!! abstract "En una frase"
-    Tomar decisiones con `if` y repetir trabajo con `for` y `while`: la base de todo programa.
+    Con `if` tomamos decisiones y con `for` y `while` repetimos trabajo: son la base de todo programa.
 
 ## Qué cubre
 
@@ -20,13 +20,13 @@ silabo: "PF1"
 
 ## Intuición
 
-Un bucle simple de $n$ pasos cuesta $O(n)$. Dos bucles anidados de $n$ pasos cada uno cuestan $O(n^2)$. Casi toda mejora de un algoritmo consiste en **evitar un bucle** o **acortarlo**. Un ejemplo clásico es recorrer solo hasta $\sqrt{n}$.
+Un bucle simple de $n$ pasos cuesta $O(n)$, y dos bucles anidados de $n$ pasos cada uno cuestan $O(n^2)$. Notemos que casi toda mejora de un algoritmo consiste en **evitar un bucle** o **acortarlo**, y un ejemplo clásico es recorrer solo hasta $\sqrt{n}$.
 
 ## Ejemplo resuelto
 
-**Problema.** Contar los divisores de $n$ (hasta $10^{12}$).
+**Problema.** Cuente los divisores de $n$ (hasta $10^{12}$).
 
-**Idea.** Si $d$ divide a $n$, también lo divide $n / d$. Basta probar $d$ hasta $\sqrt{n}$ y contar los dos divisores juntos.
+**Idea.** Si $d$ divide a $n$, también lo divide $n / d$. Entonces nos basta probar $d$ hasta $\sqrt{n}$ y contar los dos divisores juntos.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -47,7 +47,7 @@ int main() {
 }
 ```
 
-Probar todos los $d$ de 1 a $n$ serían $10^{12}$ pasos (imposible). Hasta $\sqrt{n}$ son $10^6$ (instantáneo).
+Probar todos los $d$ de 1 a $n$ serían $10^{12}$ pasos (imposible), mientras que hasta $\sqrt{n}$ son $10^6$ (instantáneo).
 
 ## Código plantilla
 
@@ -60,7 +60,7 @@ if (a > b) { /* ... */ } else if (a == b) { /* ... */ } else { /* ... */ }
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -81,5 +81,5 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 - **Bucle infinito** por olvidar actualizar la variable.
 - **Error de uno** (*off by one*): $i < n$ frente a `i <= n`.
-- Usar `int` en `d * d <= n` cuando $n$ es grande: `d * d` se desborda. Declara $d$ como `long long`.
+- Usar `int` en `d * d <= n` cuando $n$ es grande: `d * d` hace overflow. Declaremos $d$ como `long long`.
 - Poner `;` justo después del `for` o del `if`.

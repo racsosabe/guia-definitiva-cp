@@ -9,7 +9,7 @@ silabo: "PF3"
 # Arreglos, `vector` y `string`
 
 !!! abstract "En una frase"
-    Guardar muchos datos en una sola estructura y acceder a cada uno por su posición.
+    Con estas estructuras guardamos muchos datos juntos y accedemos a cada uno por su posición.
 
 ## Qué cubre
 
@@ -20,6 +20,8 @@ silabo: "PF3"
 
 ## Concepto
 
+Veamos las operaciones que más vamos a usar:
+
 | Operación | Código | Costo |
 |---|---|---|
 | Crear con $n$ ceros | `vector<int> a(n, 0);` | $O(n)$ |
@@ -29,14 +31,14 @@ silabo: "PF3"
 | Matriz $n \times m$ | `vector<vector<int>> g(n, vector<int>(m));` | $O(nm)$ |
 | Subcadena | `s.substr(pos, len)` | $O(len)$ |
 
-Los índices van de `0` a $n - 1$.
+Notemos que los índices van de `0` a $n - 1$.
 
 !!! tip "Arreglo de conteo"
-    Si los valores son pocos (por ejemplo, letras), un arreglo de frecuencias es más rápido y simple que un `map`: `int cnt[26]` con `cnt[c - 'a']++`.
+    Si los valores son pocos (por ejemplo, letras), un arreglo de frecuencias es más rápido y simple que un `map`, así que podemos usar `int cnt[26]` con `cnt[c - 'a']++`.
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un texto en minúsculas, decir cuántas veces aparece cada letra que sí aparece.
+**Problema.** Dado un texto en minúsculas, diga cuántas veces aparece cada letra que sí aparece.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -54,11 +56,11 @@ int main() {
 }
 ```
 
-Con la entrada `abracadabra` imprime `a 5`, `b 2`, `c 1`, `d 1`, `r 2`.
+Con la entrada `abracadabra`, el programa imprime `a 5`, `b 2`, `c 1`, `d 1`, `r 2`.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -77,7 +79,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Acceder a `a[n]` (fuera de rango): da error de ejecución o basura.
+- Acceder a `a[n]` (fuera de rango): da error de ejecución o basura, así que ten cuidado con los límites.
 - Declarar un arreglo global demasiado pequeño para el máximo del enunciado.
-- Comparar `i < a.size()` con un $i$ negativo: `size()` es sin signo. Convierte con `int(a.size())`.
-- Copiar vectores grandes por valor al pasarlos a una función; pásalos por referencia (`const vector<int> &a`).
+- Comparar `i < a.size()` con un $i$ negativo: `size()` es sin signo, por lo que debemos convertir con `int(a.size())`.
+- Copiar vectores grandes por valor al pasarlos a una función; mejor pasémoslos por referencia (`const vector<int> &a`).

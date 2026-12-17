@@ -9,7 +9,7 @@ silabo: "AL2"
 # DP con máscaras de bits (*bitmask*)
 
 !!! abstract "En una frase"
-    Cuando $n \le 20$, el estado de la DP puede ser "qué elementos ya usé", guardado como un número cuyos bits son 0 o 1.
+    Cuando $n \le 20$, el estado de la DP puede ser "qué elementos ya usamos", guardado como un número cuyos bits son 0 o 1.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "AL2"
 
 ## Intuición
 
-Si hay que decidir el orden en que se usan $n$ elementos y $n$ es chico, probar todos los órdenes ($n!$) es demasiado. Pero muchas veces **no importa el orden** en que usaste los elementos ya usados, solo **cuáles** usaste. Hay $2^n$ subconjuntos, muchos menos que $n!$.
+Si tenemos que decidir el orden en que se usan $n$ elementos y $n$ es chico, probar todos los órdenes ($n!$) es demasiado. Pero muchas veces **no importa el orden** en que usamos los elementos ya usados, solo **cuáles** usamos. Y hay $2^n$ subconjuntos, muchos menos que $n!$.
 
 ## Concepto
 
@@ -34,16 +34,16 @@ mask ^ (1 << i)        // quitar (o alternar) el elemento i
 Planteamiento general:
 
 1. `dp[mask]` = el mejor resultado habiendo usado exactamente los elementos de `mask`.
-2. Para cada `mask` y cada $i$ no usado, mejora `dp[mask | (1 << i)]`.
-3. Recorre las máscaras de menor a mayor: `mask | (1 << i)` siempre es mayor que `mask`.
+2. Para cada `mask` y cada $i$ no usado, mejoramos `dp[mask | (1 << i)]`.
+3. Recorremos las máscaras de menor a mayor: `mask | (1 << i)` siempre es mayor que `mask`.
 
 ## Ejemplo resuelto
 
 **Problema.** Hay $n \le 20$ personas con pesos `w[i]` y un ascensor con capacidad $x$. ¿Cuál es el mínimo de viajes para subir a todos?
 
-**Estado.** `dp[mask]` = el par `(viajes, peso del último viaje)` mínimo (en ese orden) para subir a las personas de `mask`. Comparar pares ya prefiere menos viajes y, a igual cantidad, menos peso en el último.
+**Estado.** `dp[mask]` = el par `(viajes, peso del último viaje)` mínimo (en ese orden) para subir a las personas de `mask`. Al comparar pares, ya preferimos menos viajes y, a igual cantidad, menos peso en el último.
 
-**Transición.** Al añadir a la persona $i$: si cabe en el último viaje, se suma a su peso; si no, se empieza un viaje nuevo con ella.
+**Transición.** Al añadir a la persona $i$: si cabe en el último viaje, la sumamos a su peso; si no, empezamos un viaje nuevo con ella.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -79,7 +79,7 @@ Complejidad: $O(2^n \cdot n)$, unos $2 \times 10^7$ pasos con $n = 20$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -98,7 +98,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Usar `1 << n` con $n \ge 31$: se desborda.
-- Declarar `dp` de tamaño $2^n$ con valores grandes: memoria. Con $n = 20$ y `long long` son 8 MB, y el doble si guardas pares.
+- Usar `1 << n` con $n \ge 31$: hay overflow.
+- Declarar `dp` de tamaño $2^n$ con valores grandes: memoria. Con $n = 20$ y `long long` son 8 MB, y el doble si guardamos pares.
 - No inicializar con "infinito" los estados no alcanzados.
 - Recorrer las máscaras en un orden que usa estados aún no calculados.

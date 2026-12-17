@@ -9,7 +9,7 @@ silabo: "PF3"
 # Listas enlazadas
 
 !!! abstract "En una frase"
-    Una lista enlazada guarda, para cada elemento, quién viene antes y quién viene después, y así puede quitar o insertar un elemento en $O(1)$ sin mover a los demás.
+    Una lista enlazada guarda, para cada elemento, quién viene antes y quién viene después, y así podemos quitar o insertar un elemento en $O(1)$ sin mover a los demás.
 
 ## Qué cubre
 
@@ -20,25 +20,25 @@ silabo: "PF3"
 
 ## Intuición
 
-Piensa en una fila de personas tomadas de la mano. Si una se va, solo hace falta que sus dos vecinos se tomen de la mano: nadie más se mueve. En un `vector`, en cambio, quitar un elemento del medio obliga a correr todos los que están después ($O(n)$).
+Pensemos en una fila de personas tomadas de la mano. Si una se va, solo hace falta que sus dos vecinos se tomen de la mano: nadie más se mueve. En un `vector`, en cambio, quitar un elemento del medio nos obliga a correr todos los que están después ($O(n)$).
 
-Lo que se pierde es el acceso directo: para llegar al elemento número 1000 de una lista hay que **recorrer** 1000 enlaces, mientras que `v[1000]` es inmediato.
+Eso sí, perdemos el acceso directo: para llegar al elemento número 1000 de una lista tenemos que **recorrer** 1000 enlaces, mientras que `v[1000]` es inmediato.
 
 ## Concepto
 
-Cada elemento guarda dos enlaces: su **siguiente** y su **anterior**. Si los elementos son los números $1, \dots, n$, bastan dos arreglos `sig[i]` y `ant[i]`.
+Cada elemento guarda dos enlaces: su **siguiente** y su **anterior**. Si los elementos son los números $1, \dots, n$, nos bastan dos arreglos `sig[i]` y `ant[i]`.
 
 - **Quitar `x`:** `sig[ant[x]] = sig[x]; ant[sig[x]] = ant[x];`, en $O(1)$.
-- **Insertar `y` después de `x`:** se reconectan los cuatro enlaces involucrados, en $O(1)$.
-- **Recorrer:** se sigue `sig` desde el primer elemento.
+- **Insertar `y` después de `x`:** reconectamos los cuatro enlaces involucrados, en $O(1)$.
+- **Recorrer:** seguimos `sig` desde el primer elemento.
 - **Buscar por posición:** no hay atajo, es $O(n)$.
 
 !!! note "Listas enlazadas contra `vector`"
-    En un computador real, un `vector` suele ser **más rápido de lo que su complejidad sugiere**, porque sus elementos están juntos en memoria. Por eso `vector` es la opción por defecto, y la lista enlazada se usa cuando se necesitan **muchas eliminaciones o inserciones en posiciones que ya conoces**.
+    En un computador real, un `vector` suele ser **más rápido de lo que su complejidad sugiere**, porque sus elementos están juntos en memoria. Por eso `vector` es la opción por defecto, y la lista enlazada la usamos cuando necesitamos **muchas eliminaciones o inserciones en posiciones que ya conocemos**.
 
 ## Ejemplo resuelto
 
-**Problema (Josephus).** $n$ personas están en un círculo, numeradas de $1$ a $n$. Empezando por la persona 1, se elimina a **una de cada dos**: se salta a la 1, se elimina a la 2, se salta a la 3, se elimina a la 4, y así hasta que todas queden eliminadas. Imprime el orden en que se eliminan.
+**Problema (Josephus).** $n$ personas están en un círculo, numeradas de $1$ a $n$. Empezando por la persona 1, se elimina a **una de cada dos**: se salta a la 1, se elimina a la 2, se salta a la 3, se elimina a la 4, y así hasta que todas queden eliminadas. Imprima el orden en que se eliminan.
 
 Con un `vector` y `erase`, cada eliminación cuesta $O(n)$ y el total es $O(n^2)$. Con una lista circular, cada eliminación es $O(1)$ y el total es $O(n)$:
 
@@ -80,7 +80,7 @@ Para `n = 7` imprime `2 4 6 1 5 3 7`.
 
 ### Con la STL: `std::list`
 
-La biblioteca estándar trae una lista doblemente enlazada. Se trabaja con **iteradores**, que apuntan a un elemento y siguen siendo válidos aunque se inserten o borren otros:
+La biblioteca estándar trae una lista doblemente enlazada. Trabajamos con **iteradores**, que apuntan a un elemento y siguen siendo válidos aunque se inserten o borren otros:
 
 ```cpp
 #include <bits/stdc++.h>
@@ -114,7 +114,7 @@ Imprime `4 1 2 99 5`. `insert` pone el nuevo valor **antes** del iterador, `eras
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -134,7 +134,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Quitar un elemento y después seguir usando su `sig`: guarda el siguiente **antes** de quitarlo.
+- Quitar un elemento y después seguir usando su `sig`: guardemos el siguiente **antes** de quitarlo.
 - Olvidar la lista de un solo elemento: el elemento es su propio siguiente y su propio anterior.
-- Intentar `l[i]` en un `std::list`: no existe el acceso por posición. Recórrela con un iterador o con `for (int x : l)`.
-- Invalidar un iterador: tras `erase(it)`, el iterador `it` ya no sirve; usa el que devuelve `erase`.
+- Intentar `l[i]` en un `std::list`: no existe el acceso por posición. Recorrámosla con un iterador o con `for (int x : l)`.
+- Invalidar un iterador: tras `erase(it)`, el iterador `it` ya no sirve; usemos el que devuelve `erase`.

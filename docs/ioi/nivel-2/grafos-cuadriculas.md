@@ -9,7 +9,7 @@ silabo: "AL3a"
 # Cuadrículas como grafos
 
 !!! abstract "En una frase"
-    Una cuadrícula con paredes es un grafo en el que cada casilla se conecta con sus vecinas; BFS y DFS funcionan igual.
+    Una cuadrícula con paredes es un grafo en el que cada casilla se conecta con sus vecinas, así que BFS y DFS funcionan igual.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "AL3a"
 
 ## Intuición
 
-No hace falta construir una lista de adyacencia: los vecinos de la casilla `(r, c)` son `(r±1, c)` y `(r, c±1)`, siempre que estén dentro de la cuadrícula y no sean pared.
+Notemos que no hace falta construir una lista de adyacencia: los vecinos de la casilla `(r, c)` son `(r±1, c)` y `(r, c±1)`, siempre que estén dentro de la cuadrícula y no sean pared.
 
 ## Concepto
 
@@ -37,11 +37,11 @@ for (int k = 0; k < 4; k++) {
 }
 ```
 
-Para **reconstruir el camino**, guarda en cada casilla desde qué dirección llegaste y, al final, retrocede desde la meta hasta el inicio.
+Para **reconstruir el camino**, guardamos en cada casilla desde qué dirección llegamos y, al final, retrocedemos desde la meta hasta el inicio.
 
 ## Ejemplo resuelto
 
-**Problema.** Un laberinto de $n \times m$ tiene casillas libres `.`, paredes `#`, el inicio `A` y la meta `B`. Imprimir la menor cantidad de pasos de `A` a `B`, o `-1` si no se puede.
+**Problema.** Un laberinto de $n \times m$ tiene casillas libres `.`, paredes `#`, el inicio `A` y la meta `B`. Imprima la menor cantidad de pasos de `A` a `B`, o `-1` si no se puede.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -88,7 +88,7 @@ Si `B` no es alcanzable, `dist[er][ec]` se queda en `-1`. Complejidad: $O(n \cdo
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -110,4 +110,4 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 - Confundir filas con columnas ($n$ filas, $m$ columnas).
 - No comprobar los límites **antes** de leer `g[nr][nc]`.
 - Olvidar marcar la casilla inicial como visitada.
-- Usar DFS recursivo en una cuadrícula de $10^6$ casillas: desborda la pila. Prefiere BFS.
+- Usar DFS recursivo en una cuadrícula de $10^6$ casillas: desborda la pila. Mejor usemos BFS.

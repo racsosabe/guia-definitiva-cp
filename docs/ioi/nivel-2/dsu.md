@@ -9,7 +9,7 @@ silabo: "AL3b"
 # DSU (*union-find*)
 
 !!! abstract "En una frase"
-    Mantener grupos que se van uniendo, y responder rápido "¿estos dos elementos están en el mismo grupo?".
+    Mantenemos grupos que se van uniendo, y respondemos rápido "¿estos dos elementos están en el mismo grupo?".
 
 ## Qué cubre
 
@@ -19,11 +19,11 @@ silabo: "AL3b"
 
 ## Intuición
 
-Cada grupo tiene un **representante**. Para saber si $a$ y $b$ están juntos, comparas sus representantes. Para unir dos grupos, haces que el representante de uno apunte al del otro.
+Cada grupo tiene un **representante**. Para saber si $a$ y $b$ están juntos, comparamos sus representantes. Para unir dos grupos, hacemos que el representante de uno apunte al del otro.
 
 ## Concepto
 
-Con **compresión de caminos** (al buscar, cada nodo apunta directo a la raíz) y **unión por tamaño** (el grupo menor se cuelga del mayor), cada operación cuesta prácticamente $O(1)$ (en teoría, $O(\alpha (n))$, casi constante).
+Si usamos **compresión de caminos** (al buscar, cada nodo apunta directo a la raíz) y **unión por tamaño** (el grupo menor se cuelga del mayor), cada operación cuesta prácticamente $O(1)$ (en teoría, $O(\alpha (n))$, casi constante).
 
 ```cpp
 struct DSU {
@@ -46,7 +46,7 @@ struct DSU {
 
 ## Ejemplo resuelto
 
-**Problema.** Hay $n$ ciudades sin caminos. Se construyen $m$ caminos uno tras otro. Después de cada camino, imprimir cuántos grupos de ciudades conectadas hay y el tamaño del grupo más grande.
+**Problema.** Hay $n$ ciudades sin caminos. Se construyen $m$ caminos uno tras otro. Después de cada camino, imprima cuántos grupos de ciudades conectadas hay y el tamaño del grupo más grande.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -92,7 +92,7 @@ int main() {
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -113,4 +113,4 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 - Comparar `p[a] == p[b]` en vez de `find(a) == find(b)`: los padres directos no son los representantes.
 - Olvidar actualizar el tamaño al unir.
-- Usar DSU cuando también hay que **separar** grupos: no lo permite.
+- Usar DSU cuando también tenemos que **separar** grupos: no lo permite.

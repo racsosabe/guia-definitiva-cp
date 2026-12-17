@@ -9,18 +9,18 @@ silabo: "AL1"
 # Complejidad
 
 !!! abstract "En una frase"
-    Estimar cuántas operaciones hace tu programa para saber, **antes de escribirlo**, si va a pasar el límite de tiempo.
+    Estimar cuántas operaciones hace nuestro programa para saber, **antes de escribirlo**, si va a pasar el límite de tiempo.
 
 !!! tip "¿Quieres la teoría completa?"
     Esta página es la versión práctica. En [Análisis de complejidad](../../empezar/analisis-complejidad.md) (sección Empezar) están las definiciones formales de $O$, $\Omega$ y $\Theta$, las recurrencias con el teorema maestro y el análisis amortizado.
 
 ## Intuición
 
-Un juez ejecuta unas **$10^8$ operaciones simples por segundo** (como orden de magnitud). Si tu algoritmo hace $10^{10}$, tardará cien veces más de lo permitido. No hace falta medir: basta contar.
+Un juez ejecuta unas **$10^8$ operaciones simples por segundo** (como orden de magnitud). Entonces, si nuestro algoritmo hace $10^{10}$, tardará cien veces más de lo permitido. No hace falta medir: nos basta contar.
 
 ## Concepto
 
-La **notación O** describe cómo crece el número de operaciones cuando crece $n$:
+La **notación O** describe cómo crece el número de operaciones cuando crece $n$. Veamos una tabla de referencia:
 
 | Complejidad | Ejemplo | $n$ máximo aproximado (1 s) |
 |---|---|---|
@@ -33,16 +33,16 @@ La **notación O** describe cómo crece el número de operaciones cuando crece $
 | $O(2^n)$ | probar todos los subconjuntos | 20 a 25 |
 | $O(n!)$ | probar todas las permutaciones | 10 |
 
-!!! tip "Lee los límites como una pista"
-    Si el enunciado dice $n \le 10^5$, el algoritmo esperado es $O(n \log n)$ o mejor. Si dice $n \le 20$, probablemente se espera probar todos los subconjuntos.
+!!! tip "Leamos los límites como una pista"
+    Si el enunciado dice $n \le 10^5$, el algoritmo esperado es $O(n \log n)$ o mejor. Si dice $n \le 20$, lo más probable es que se espere probar todos los subconjuntos.
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un arreglo $a$ de $n$ enteros y un número $x$, ¿hay dos posiciones distintas cuya suma sea $x$? ($n \le 2 \cdot 10^5$)
+**Problema.** Dado un arreglo $a$ de $n$ enteros y un número $x$, determine si hay dos posiciones distintas cuya suma sea $x$ ($n \le 2 \cdot 10^5$).
 
-**Fuerza bruta, $O(n^2)$.** Probar todos los pares: $4 \cdot 10^{10}$ operaciones, demasiado lento.
+**Fuerza bruta, $O(n^2)$.** Si probamos todos los pares, son $4 \cdot 10^{10}$ operaciones, demasiado lento.
 
-**Mejor, $O(n \log n)$.** Ordena y usa dos punteros:
+**Mejor, $O(n \log n)$.** Ordenamos y usamos dos punteros:
 
 ```cpp
 #include <bits/stdc++.h>
@@ -72,11 +72,11 @@ int main() {
 }
 ```
 
-Ordenar cuesta $O(n \log n)$ y el recorrido de dos punteros $O(n)$. Con $n = 2 \cdot 10^5$, son unos $4 \cdot 10^6$ pasos.
+Ordenar cuesta $O(n \log n)$ y el recorrido de dos punteros $O(n)$. Con $n = 2 \cdot 10^5$, son unos $4 \cdot 10^6$ pasos, que es instantáneo.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -97,5 +97,5 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 - Contar solo el bucle externo e ignorar lo que hace dentro (por ejemplo, un `erase` en un `vector` es $O(n)$).
 - Olvidar que `cin` sin `sync_with_stdio(false)` puede ser el cuello de botella.
-- Usar `int` para sumas grandes. La complejidad es correcta pero la respuesta, no.
-- Fiarse solo de los ejemplos pequeños: un programa lento pasa los ejemplos y falla en los casos grandes.
+- Usar `int` para sumas grandes: la complejidad es correcta, pero la respuesta no.
+- Fiarnos solo de los ejemplos pequeños: un programa lento pasa los ejemplos y falla en los casos grandes.

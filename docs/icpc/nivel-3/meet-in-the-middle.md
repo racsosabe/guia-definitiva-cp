@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # *Meet in the middle*
 
 !!! abstract "En una frase"
-    Cuando la búsqueda exhaustiva cuesta $2^n$ y $n$ llega a 40, se parte el problema en **dos mitades de $2^{n/2}$** y se combinan los resultados con ordenamiento o dos punteros: $O(2^{n/2}\,n)$ en lugar de $O(2^n)$.
+    Cuando la búsqueda exhaustiva cuesta $2^n$ y $n$ llega a 40, partimos el problema en **dos mitades de $2^{n/2}$** y combinamos los resultados con ordenamiento o dos punteros: $O(2^{n/2}\,n)$ en lugar de $O(2^n)$.
 
 ## Qué cubre
 
@@ -19,17 +19,17 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-$2^{40} \approx 10^{12}$ es imposible, pero $2^{20} \approx 10^6$ sí. Si los elementos de la solución se reparten en **dos grupos independientes** (los de la primera mitad y los de la segunda), cada mitad se enumera por separado, y combinarlas es un problema de **buscar parejas** entre dos listas.
+$2^{40} \approx 10^{12}$ es imposible, pero $2^{20} \approx 10^6$ sí. Entonces, si los elementos de la solución se reparten en **dos grupos independientes** (los de la primera mitad y los de la segunda), enumeramos cada mitad por separado, y combinarlas es un problema de **buscar parejas** entre dos listas.
 
 ## Concepto
 
 Para "contar subconjuntos con suma $S$":
 
-1. Parte el arreglo en la mitad izquierda y la mitad derecha.
-2. Genera todas las sumas de cada mitad (cada una con hasta $2^{n/2}$ valores) y **ordénalas**.
-3. Para cada suma $A_i$ de la izquierda, cuenta cuántas sumas $B_j$ de la derecha valen $S - A_i$: con **dos punteros** (porque al subir $A_i$ baja el objetivo) o con búsqueda binaria.
+1. Partimos el arreglo en la mitad izquierda y la mitad derecha.
+2. Generamos todas las sumas de cada mitad (cada una con hasta $2^{n/2}$ valores) y las **ordenamos**.
+3. Para cada suma $A_i$ de la izquierda, contamos cuántas sumas $B_j$ de la derecha valen $S - A_i$: con **dos punteros** (porque al subir $A_i$ baja el objetivo) o con búsqueda binaria.
 
-Generar las sumas **ya ordenadas** (mezclando listas) evita el factor $\log$ del ordenamiento.
+Si generamos las sumas **ya ordenadas** (mezclando listas), evitamos el factor $\log$ del ordenamiento.
 
 **Otras aplicaciones del patrón.**
 
@@ -40,7 +40,7 @@ Generar las sumas **ya ordenadas** (mezclando listas) evita el factor $\log$ del
 
 ## Ejemplo resuelto
 
-**Problema.** Dados $n \le 40$ números y un objetivo $S$, contar cuántos subconjuntos suman exactamente $S$.
+**Problema.** Dados $n \le 40$ números y un objetivo $S$, cuente cuántos subconjuntos suman exactamente $S$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -84,7 +84,7 @@ Comprobé el programa contra la enumeración completa en 300 casos con $n \le 14
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -102,12 +102,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Make It Ascending](https://codeforces.com/problemset/problem/1342/F) | Codeforces 1342F | 3000 | máscaras de bits, fuerza bruta, DP <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Contar mal las sumas repetidas**: usa `equal_range` (o cuenta bloques de iguales) en lugar de asumir sumas distintas.
+- **Contar mal las sumas repetidas**: mejor usemos `equal_range` (o contemos bloques de iguales) en lugar de asumir sumas distintas.
 - **Memoria**: $2^{20}$ valores de 8 bytes son 8 MB por mitad; con $n = 44$ ya es el doble de grande por mitad.
-- **Mitades desbalanceadas**: si una tiene 25 elementos y la otra 15, pierdes el beneficio.
-- **Valores negativos o objetivos desbordantes**: usa `long long` y cuidado con $S - A_i$.
-- **Intentar el patrón cuando $n$ es 60**: $2^{30}$ ya es demasiado; busca otra estructura (por ejemplo, DP).
+- **Mitades desbalanceadas**: si una tiene 25 elementos y la otra 15, perdemos el beneficio.
+- **Valores negativos o objetivos desbordantes**: usemos `long long` y ten cuidado con $S - A_i$.
+- **Intentar el patrón cuando $n$ es 60**: $2^{30}$ ya es demasiado; busquemos otra estructura (por ejemplo, DP).

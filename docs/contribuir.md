@@ -1,6 +1,6 @@
 # Cómo contribuir
 
-Esta guía mejora cuando más gente la corrige y la amplía.
+Esta guía mejora cuando más gente la corrige y la amplía, así que toda ayuda cuenta.
 
 ## Formas de ayudar
 
@@ -12,17 +12,17 @@ Esta guía mejora cuando más gente la corrige y la amplía.
 
 ## Flujo de trabajo
 
-1. Haz un *fork* del repositorio.
-2. Crea una rama con el tema (`tema/dijkstra`, `fix/enlace-opi`).
-3. Escribe o corrige en `docs/`.
-4. Prueba que el sitio compila:
+1. Hacemos un *fork* del repositorio.
+2. Creamos una rama con el tema (`tema/dijkstra`, `fix/enlace-opi`).
+3. Escribimos o corregimos en `docs/`.
+4. Probamos que el sitio compila:
 
     ```powershell
     pip install -r requirements.txt
     mkdocs serve
     ```
 
-5. Abre un *pull request* describiendo el cambio.
+5. Abrimos un *pull request* describiendo el cambio.
 
 ## Criterios para aceptar un cambio
 

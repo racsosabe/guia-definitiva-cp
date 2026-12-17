@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Teorema de Lucas
 
 !!! abstract "En una frase"
-    Para un **primo pequeño** $p$, $\binom{n}{k} \bmod p$ se calcula multiplicando los coeficientes binomiales de los **dígitos de $n$ y $k$ en base $p$**, lo que permite manejar $n$ de hasta $10^{18}$.
+    Para un **primo pequeño** $p$, $\binom{n}{k} \bmod p$ lo calculamos multiplicando los coeficientes binomiales de los **dígitos de $n$ y $k$ en base $p$**, lo que nos permite manejar $n$ de hasta $10^{18}$.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Los factoriales $n!$ módulo $p$ se anulan en cuanto $n \ge p$ (contienen el factor $p$), así que la fórmula $\frac{n!}{k!(n-k)!}$ pierde sentido modular para $n$ grande. Lucas arregla eso **descomponiendo** el problema por dígitos en base $p$.
+Los factoriales $n!$ módulo $p$ se anulan en cuanto $n \ge p$ (contienen el factor $p$), así que la fórmula $\frac{n!}{k!(n-k)!}$ pierde sentido modular para $n$ grande. Entonces, Lucas lo arregla **descomponiendo** el problema por dígitos en base $p$.
 
 ## Concepto
 
@@ -29,17 +29,17 @@ $$\binom{n}{k} \equiv \prod_{i=0}^{m} \binom{n_i}{k_i} \pmod p$$
 
 con $\binom{a}{b} = 0$ si $b > a$.
 
-- Precalcula $i! \bmod p$ y su inverso para $i < p$.
+- Precalculamos $i! \bmod p$ y su inverso para $i < p$.
 - Cada consulta cuesta $O(\log_p n)$.
 - Si algún dígito de $k$ es mayor que el de $n$, el binomio vale 0 módulo $p$.
 
-**Si el módulo es compuesto.** Factoriza $M = \prod p_i^{e_i}$, calcula el binomio módulo **cada** $p_i^{e_i}$ (Lucas generalizado, o el método de factoriales ignorando múltiplos de $p$) y combina con el [teorema chino](../nivel-2/teorema-chino.md).
+**Si el módulo es compuesto.** Factorizamos $M = \prod p_i^{e_i}$, calculamos el binomio módulo **cada** $p_i^{e_i}$ (Lucas generalizado, o el método de factoriales ignorando múltiplos de $p$) y combinamos con el [teorema chino](../nivel-2/teorema-chino.md).
 
-**Si $p$ es grande ($\approx 10^9$) y $n < p$.** No hace falta Lucas: factoriales hasta $n$ y un inverso modular, como en [combinatoria](../nivel-2/combinatoria.md).
+**Si $p$ es grande ($\approx 10^9$) y $n < p$.** No hace falta Lucas: nos bastan factoriales hasta $n$ y un inverso modular, como en [combinatoria](../nivel-2/combinatoria.md).
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un primo $p$ (hasta $10^6$) y $q$ consultas $(n, k)$ con $n$ hasta $10^{18}$, imprimir $\binom{n}{k} \bmod p$.
+**Problema.** Dado un primo $p$ (hasta $10^6$) y $q$ consultas $(n, k)$ con $n$ hasta $10^{18}$, imprima $\binom{n}{k} \bmod p$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -93,7 +93,7 @@ Comprobé el programa contra `math.comb` en consultas con $n \le 2000$ para $p \
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -111,12 +111,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Present for Vitalik the Philatelist ](https://codeforces.com/problemset/problem/585/E) | Codeforces 585E | 2900 | combinatoria, matemática, teoría de números <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Aplicarlo con $p$ compuesto**: el teorema solo vale para primos.
 - **Olvidar `k > n`** en un dígito: el binomio de ese dígito es 0, y la respuesta total es 0.
 - **Precalcular factoriales hasta $n$** en lugar de hasta $p - 1$.
-- **Usar `int`** con $n$ de $10^{18}$.
+- **Usar `int`** con $n$ de $10^{18}$: ten cuidado con el overflow.
 - **Pensar que Lucas es lento**: para $p = 2$ equivale a comprobar si $k$ es submáscara de $n$ (`(n & k) == k`).

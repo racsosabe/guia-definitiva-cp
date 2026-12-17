@@ -9,7 +9,7 @@ silabo: "DS1, DS2, DS4, DS5, DS6, NG"
 # Matemática discreta básica
 
 !!! abstract "En una frase"
-    El lenguaje matemático de los algoritmos: lógica, conjuntos, funciones, relaciones, conteo y grafos. Todo lo que usas sin darte cuenta cuando programas, dicho con precisión.
+    El lenguaje matemático de los algoritmos: lógica, conjuntos, funciones, relaciones, conteo y grafos. Todo lo que usamos sin darnos cuenta cuando programamos, dicho con precisión.
 
 ## Qué cubre
 
@@ -23,7 +23,7 @@ silabo: "DS1, DS2, DS4, DS5, DS6, NG"
 - Probabilidad discreta, lo justo.
 
 !!! info "Qué parte pide el sílabo de la IOI"
-    El sílabo incluye la lógica (DS2), los conjuntos, funciones y relaciones (DS1), el conteo (DS4) y los grafos y árboles (DS5), y deja la probabilidad discreta **fuera de foco** (DS6), salvo aplicaciones finitas. Aquí encuentras la base; el conteo con más profundidad está en [Conteo básico](../ioi/nivel-2/conteo.md), y los grafos en el [Nivel 2](../ioi/nivel-2/index.md).
+    El sílabo incluye la lógica (DS2), los conjuntos, funciones y relaciones (DS1), el conteo (DS4) y los grafos y árboles (DS5), y deja la probabilidad discreta **fuera de foco** (DS6), salvo aplicaciones finitas. Aquí vemos la base; el conteo con más profundidad está en [Conteo básico](../ioi/nivel-2/conteo.md), y los grafos en el [Nivel 2](../ioi/nivel-2/index.md).
 
 ## 1. Lógica
 
@@ -63,7 +63,7 @@ Su **tabla de verdad** (1 es verdadero y 0 es falso):
 
 La **conversa** de $p \to q$ es $q \to p$, y **no** es equivalente a la original: "si llueve, hay nubes" es cierta, pero "si hay nubes, llueve" no.
 
-De Morgan es lo que te permite negar una condición compleja en un `if`: la negación de `a > 0 && b > 0` es `a <= 0 || b <= 0`.
+De Morgan es lo que nos permite negar una condición compleja en un `if`: la negación de `a > 0 && b > 0` es `a <= 0 || b <= 0`.
 
 ### Cuantificadores
 
@@ -146,7 +146,7 @@ int main() {
 }
 ```
 
-Imprime `16 256 ok`: hay $2^4 = 16$ subconjuntos y $16 \times 16 = 256$ pares, y todas las identidades se cumplen. Fíjate en el "universo": el complemento de una máscara solo tiene sentido dentro de $U$, por eso se hace `& U`.
+Imprime `16 256 ok`: hay $2^4 = 16$ subconjuntos y $16 \times 16 = 256$ pares, y todas las identidades se cumplen. Fijémonos en el "universo": el complemento de una máscara solo tiene sentido dentro de $U$, por eso hacemos `& U`.
 
 ## 3. Funciones
 
@@ -157,7 +157,7 @@ Una **función** $f : A \to B$ asigna a **cada** elemento de $A$ (el **dominio**
 - **Biyectiva:** inyectiva y sobreyectiva a la vez. Entonces existe la **función inversa** $f^{-1} : B \to A$.
 - **Composición:** $(g \circ f)(x) = g(f(x))$.
 
-Conexiones con lo que ya programas:
+Conexiones con lo que ya programamos:
 
 - Un **arreglo** `a[0..n-1]` es una función de $\{0, \dots, n-1\}$ a los valores guardados. Un `map<K, V>` es una función de las claves a los valores.
 - Una **permutación** de $n$ elementos es una función **biyectiva** de $\{1, \dots, n\}$ en sí mismo. Hay $n!$ de ellas.
@@ -183,7 +183,7 @@ Dos tipos de relación aparecen constantemente:
 - **Orden:** reflexivo, antisimétrico y transitivo. Es **total** si cualquier par de elementos se puede comparar, y **parcial** si no (en la divisibilidad, $2$ y $3$ no se comparan). El **orden lexicográfico** es el del diccionario, el que usa `string` y `pair` para comparar.
 
 !!! warning "El comparador de `sort` debe ser un orden estricto"
-    `sort` necesita un comparador que sea **irreflexivo** (`comp(a, a)` es falso), **transitivo** y que trate bien los empates. Escribir `a <= b` en vez de `a < b` rompe la irreflexividad y produce errores de ejecución que parecen aleatorios. Mira [Ordenamiento](../ioi/nivel-1/ordenamiento.md).
+    `sort` necesita un comparador que sea **irreflexivo** (`comp(a, a)` es falso), **transitivo** y que trate bien los empates. Escribir `a <= b` en vez de `a < b` rompe la irreflexividad y produce errores de ejecución que parecen aleatorios. Podemos ver [Ordenamiento](../ioi/nivel-1/ordenamiento.md).
 
 ## 5. Sumas, potencias, logaritmos, piso y techo
 
@@ -203,7 +203,7 @@ La suma **aritmética** (la primera) es cuadrática; la **geométrica** (la terc
 - $\log_b x = y$ significa $b^y = x$: el logaritmo responde "¿a cuánto elevo $b$ para obtener $x$?".
 - $\log(xy) = \log x + \log y$ y $\log(x^k) = k \log x$.
 - **Cambio de base:** $\log_a x = \dfrac{\log_b x}{\log_b a}$.
-- $\log_2 n$ es la cantidad de veces que puedes **dividir $n$ entre 2** hasta llegar a 1, y también la cantidad de bits de $n$. Por eso aparece en la búsqueda binaria y en toda estructura que "parte a la mitad".
+- $\log_2 n$ es la cantidad de veces que podemos **dividir $n$ entre 2** hasta llegar a 1, y también la cantidad de bits de $n$. Por eso aparece en la búsqueda binaria y en toda estructura que "parte a la mitad".
 
 ### Piso y techo
 
@@ -270,7 +270,7 @@ int main() {
 }
 ```
 
-Imprime `21 21`: las dos formas coinciden. Este hábito (comprobar una fórmula con una fuerza bruta pequeña) es una de las mejores herramientas para no equivocarte. Más técnicas de conteo, como el triángulo de Pascal y la inclusión-exclusión, en [Conteo básico](../ioi/nivel-2/conteo.md).
+Imprime `21 21`: las dos formas coinciden. Este hábito (comprobar una fórmula con una fuerza bruta pequeña) es una de las mejores herramientas para no equivocarnos. Más técnicas de conteo, como el triángulo de Pascal y la inclusión-exclusión, en [Conteo básico](../ioi/nivel-2/conteo.md).
 
 ## 7. Aritmética entera
 
@@ -278,10 +278,10 @@ Imprime `21 21`: las dos formas coinciden. Este hábito (comprobar una fórmula 
 - **División euclidiana:** para $b > 0$, todo entero $a$ se escribe de forma **única** como $a = qb + r$ con $0 \le r < b$. Ese $r$ es $a \bmod b$.
 - **Paridad:** par $\times$ cualquiera es par; impar $\times$ impar es impar. Los restos módulo 2 siguen estas reglas: $\text{par} + \text{par} = \text{par}$, $\text{impar} + \text{impar} = \text{par}$.
 - **Congruencia:** $a \equiv b \pmod m$ significa $m \mid (a - b)$, o sea, que tienen el mismo resto. Se pueden sumar, restar y multiplicar congruencias: [Aritmética modular](../ioi/nivel-2/modular.md). La **división no**.
-- **MCD:** el máximo común divisor, que se calcula con el algoritmo de Euclides: $\gcd(a, b) = \gcd(b, a \bmod b)$. Mira [Divisibilidad, MCD y criba](../ioi/nivel-2/divisibilidad.md).
+- **MCD:** el máximo común divisor, que se calcula con el algoritmo de Euclides: $\gcd(a, b) = \gcd(b, a \bmod b)$. Podemos ver [Divisibilidad, MCD y criba](../ioi/nivel-2/divisibilidad.md).
 
 !!! warning "El `%` de C++ con números negativos"
-    En C++, `-7 % 3` vale `-1`, no `2`. Si necesitas el resto matemático (siempre entre $0$ y $m-1$), usa `((a % m) + m) % m`.
+    En C++, `-7 % 3` vale `-1`, no `2`. Si necesitamos el resto matemático (siempre entre $0$ y $m-1$), usemos `((a % m) + m) % m`.
 
 ## 8. Grafos y árboles: el vocabulario
 
@@ -322,7 +322,7 @@ sin necesidad de calcular la distribución completa.
 ## Ejercicios
 
 ???+ question "Ejercicio 1"
-    Escribe la negación de "para todo $i$ de $1$ a $n$, $a_i > 0$" y dala en forma de `if`.
+    Escriba la negación de "para todo $i$ de $1$ a $n$, $a_i > 0$" y exprésela en forma de `if`.
 
     ??? success "Respuesta"
 
@@ -343,7 +343,7 @@ sin necesidad de calcular la distribución completa.
         Suele ser reflexiva (tú eres tu propio amigo, por convención) y simétrica, pero **no transitiva**: el amigo de mi amigo no tiene por qué ser mi amigo. Por eso "ser amigo" no es de equivalencia, y en cambio "estar conectado por cadenas de amistades" sí lo es.
 
 ???+ question "Ejercicio 4"
-    Calcula $\lceil 17 / 5 \rceil$ con enteros y compruébalo.
+    Calcule $\lceil 17 / 5 \rceil$ con enteros y compruébelo.
 
     ??? success "Respuesta"
 

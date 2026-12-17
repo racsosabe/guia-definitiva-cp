@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Esperanza, método de la contribución y cadenas de Markov
 
 !!! abstract "En una frase"
-    La **esperanza** es lineal: el valor esperado de una suma es la suma de los valores esperados, aunque las partes no sean independientes. Eso permite resolver, **sumando contribuciones**, problemas que parecen exigir recorrer todos los casos.
+    La **esperanza** es lineal: el valor esperado de una suma es la suma de los valores esperados, aunque las partes no sean independientes. Eso nos permite resolver, **sumando contribuciones**, problemas que parecen exigir recorrer todos los casos.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-"¿Cuántas inversiones tiene en promedio una permutación aleatoria?" No necesitas las $n!$ permutaciones. Cada par de posiciones $(i, j)$ está invertido con probabilidad $1/2$; hay $\binom{n}{2}$ pares, así que la respuesta es $\binom{n}{2}/2$.
+"¿Cuántas inversiones tiene en promedio una permutación aleatoria?" No necesitamos las $n!$ permutaciones: cada par de posiciones $(i, j)$ está invertido con probabilidad $1/2$, y hay $\binom{n}{2}$ pares, así que la respuesta es $\binom{n}{2}/2$.
 
 ## Concepto
 
@@ -31,21 +31,21 @@ Esto vale **siempre**, sin independencia. Para una variable indicadora $I$ (vale
 
 ### Método de la contribución
 
-Para una **suma sobre muchos objetos**, en lugar de enumerar los objetos, pregunta **cuánto aporta cada elemento** a la suma total y suma esas aportaciones. Ejemplo: la suma del máximo de **todos** los subconjuntos no vacíos de un conjunto de $n$ números. Ordenados de menor a mayor, el $i$-ésimo ($i$ desde 0) es el máximo de exactamente $2^i$ subconjuntos (los que lo incluyen y usan solo elementos más pequeños). La suma es $\sum_i a_i\, 2^i$.
+Para una **suma sobre muchos objetos**, en lugar de enumerar los objetos, nos preguntamos **cuánto aporta cada elemento** a la suma total y sumamos esas aportaciones. Ejemplo: la suma del máximo de **todos** los subconjuntos no vacíos de un conjunto de $n$ números. Ordenados de menor a mayor, el $i$-ésimo ($i$ desde 0) es el máximo de exactamente $2^i$ subconjuntos (los que lo incluyen y usan solo elementos más pequeños). La suma es $\sum_i a_i\, 2^i$.
 
 ### Cadenas de Markov
 
-Un proceso que pasa por **estados**, donde la probabilidad de la transición depende solo del estado actual. Si te piden la **esperanza de pasos hasta llegar a un estado final**, escribe una ecuación por estado:
+Un proceso que pasa por **estados**, donde la probabilidad de la transición depende solo del estado actual. Si nos piden la **esperanza de pasos hasta llegar a un estado final**, escribimos una ecuación por estado:
 
 $$E_s = 1 + \sum_{t} P(s \to t)\,E_t, \qquad E_{\text{final}} = 0$$
 
-- Si los estados forman un **orden** (el proceso avanza), se resuelve hacia atrás, como una DP.
-- Si hay **ciclos** (se puede volver atrás), es un sistema lineal: se resuelve con [eliminación gaussiana](gauss.md), o con el truco $E_i = a_i + b_i E_0$ cuando solo se puede volver a un estado.
+- Si los estados forman un **orden** (el proceso avanza), lo resolvemos hacia atrás, como una DP.
+- Si hay **ciclos** (se puede volver atrás), es un sistema lineal: lo resolvemos con [eliminación gaussiana](gauss.md), o con el truco $E_i = a_i + b_i E_0$ cuando solo se puede volver a un estado.
 
-**Ejemplo.** Lanzamientos esperados hasta ver $k$ caras seguidas: si llevas $i$ caras, un lanzamiento te sube a $i + 1$ (prob. $1/2$) o te baja a $0$ (prob. $1/2$). La respuesta es $2^{k+1} - 2$.
+**Ejemplo.** Lanzamientos esperados hasta ver $k$ caras seguidas: si llevamos $i$ caras, un lanzamiento nos sube a $i + 1$ (prob. $1/2$) o nos baja a $0$ (prob. $1/2$). La respuesta es $2^{k+1} - 2$.
 
 !!! note "Módulos"
-    Cuando el enunciado pide una probabilidad módulo $p$, escribe la fracción $a/b$ como $a \cdot b^{-1} \bmod p$ con el inverso modular.
+    Cuando el enunciado pide una probabilidad módulo $p$, escribimos la fracción $a/b$ como $a \cdot b^{-1} \bmod p$ con el inverso modular.
 
 ## Ejemplo resuelto
 
@@ -102,7 +102,7 @@ El primer bloque calcula $E[0]$ despejando $E_i = a_i + b_i E_0$ de atrás hacia
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -120,11 +120,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Vasya and Magic Matrix](https://codeforces.com/problemset/problem/1042/E) | Codeforces 1042E | 2300 | DP, matemática, probabilidades <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Pensar que la linealidad exige independencia**: no la exige; la suma de esperanzas siempre funciona. (El **producto** sí la exige.)
 - **Olvidar que $E_{\text{final}} = 0$** al plantear el sistema, o contar mal los pasos (un paso por transición).
-- **Dividir con `double` cuando piden módulo**: usa inversos modulares.
+- **Dividir con `double` cuando piden módulo**: usemos inversos modulares.
 - **Confundir probabilidad con esperanza**: $P$ está entre 0 y 1; $E$ puede ser cualquier número.

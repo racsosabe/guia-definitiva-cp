@@ -11,7 +11,7 @@ Lista corta y comentada. Todos los enlaces se revisaron en diciembre de 2026.
 
 ## Libros gratuitos y de referencia
 
-- [Competitive Programmer's Handbook](https://cses.fi/book/book.pdf) (Laaksonen): gratis y corto. Es la mejor primera lectura.
+- [Competitive Programmer's Handbook](https://cses.fi/book/book.pdf) (Laaksonen): gratis y corto. Es una muy buena primera lectura.
 - *Competitive Programming* (Halim): más extenso; hay edición con traducción al español.
 - *Introduction to Algorithms* (Cormen et al.): referencia teórica.
 

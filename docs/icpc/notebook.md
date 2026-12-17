@@ -1,6 +1,6 @@
 # Notebook del equipo
 
-En muchos regionales se permite llevar material impreso (por ejemplo, un cuaderno de código). **Lee las reglas de tu regional (en Perú, las de la PUCP) para saber qué se permite y cuántas páginas.**
+En muchos regionales se permite llevar material impreso (por ejemplo, un cuaderno de código). **Leamos las reglas de nuestro regional (en Perú, las de la PUCP) para saber qué se permite y cuántas páginas.**
 
 ## Qué incluir
 
@@ -12,15 +12,15 @@ En muchos regionales se permite llevar material impreso (por ejemplo, un cuadern
 - Un resumen de errores comunes (desbordamiento, índices, inicialización).
 
 !!! warning "Se teclea desde cero"
-    El notebook va **impreso**: en el concurso no puedes copiar y pegar de él, así que cada algoritmo lo escribes de nuevo con el teclado. Por eso conviene que sea corto y que ya lo hayas tecleado muchas veces en práctica. Esa es también la razón por la que esta guía no recomienda una plantilla de inicio.
+    El notebook va **impreso**: en el concurso no podemos copiar y pegar de él, así que cada algoritmo lo escribimos de nuevo con el teclado. Por eso conviene que sea corto y que ya lo hayamos tecleado muchas veces en práctica. Esa es también la razón por la que esta guía no recomienda una plantilla de inicio.
 
 ## Reglas para un buen notebook
 
-1. **Solo código que probaste.** Un código sin probar en tu notebook es una trampa.
+1. **Solo código que probaste.** Un código sin probar en nuestro notebook es una trampa.
 2. **Corto y legible.** Si no cabe en la hoja, no sirve.
 3. **Mismos nombres de variables en todo el notebook.**
 4. **Ordenado por tema** con un índice al inicio.
-5. **Actualízalo después de cada práctica.**
+5. **Actualicémoslo después de cada práctica.**
 
 ## Ejemplo: potencia rápida
 

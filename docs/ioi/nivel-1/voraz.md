@@ -9,7 +9,7 @@ silabo: "AL2"
 # Voraz (*greedy*)
 
 !!! abstract "En una frase"
-    Resolver paso a paso eligiendo siempre la mejor opción local, cuando se puede demostrar que eso lleva a la mejor solución global.
+    Resolvemos paso a paso eligiendo siempre la mejor opción local, cuando podemos demostrar que eso lleva a la mejor solución global.
 
 ## Qué cubre
 
@@ -19,24 +19,24 @@ silabo: "AL2"
 
 ## Intuición
 
-Para asistir a la mayor cantidad de funciones sin que se crucen, conviene elegir siempre la que **termina antes**: te deja más tiempo libre para el resto. Esa regla local lleva a la mejor respuesta global, y se puede demostrar.
+Para asistir a la mayor cantidad de funciones sin que se crucen, conviene elegir siempre la que **termina antes**, ya que nos deja más tiempo libre para el resto. Esa regla local lleva a la mejor respuesta global, y se puede demostrar.
 
 ## Concepto
 
 Un voraz suele tener tres pasos:
 
 1. **Ordenar** los elementos por un criterio (hora de fin, costo, plazo…).
-2. **Recorrer** en ese orden, tomando cada elemento si es compatible con lo ya elegido.
-3. **Justificar**: si una solución óptima eligiera otra cosa, podrías **intercambiarla** por la elección voraz sin empeorar. Si no puedes argumentarlo, desconfía.
+2. **Recorrer** en ese orden, tomando cada elemento si es compatible con lo que ya elegimos.
+3. **Justificar**: si una solución óptima eligiera otra cosa, podríamos **intercambiarla** por la elección voraz sin empeorar. Si no podemos argumentarlo, desconfiemos.
 
 !!! warning "Un voraz no siempre funciona"
-    Con monedas de 1, 3 y 4 y suma 6, elegir siempre la moneda más grande da 4+1+1 (3 monedas), pero la mejor es 3+3 (2 monedas). Ahí hace falta [programación dinámica](../nivel-2/dp-intro.md). Prueba tu idea con casos pequeños antes de confiar en ella.
+    Con monedas de 1, 3 y 4 y suma 6, elegir siempre la moneda más grande da 4+1+1 (3 monedas), pero la mejor es 3+3 (2 monedas). Ahí hace falta [programación dinámica](../nivel-2/dp-intro.md). Por eso, prueba tu idea con casos pequeños antes de confiar en ella.
 
 ## Ejemplo resuelto
 
 **Problema.** Hay $n$ películas con hora de inicio y fin. Solo puedes ver una a la vez. ¿Cuál es el máximo de películas que puedes ver completas?
 
-**Idea.** Ordena por hora de **fin**. Toma una película si empieza al mismo tiempo o después de que terminó la última que tomaste.
+**Idea.** Ordenemos por hora de **fin** y tomemos una película si empieza al mismo tiempo o después de que terminó la última que tomamos.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -68,7 +68,7 @@ Complejidad: $O(n \log n)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -88,5 +88,5 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 ## Errores comunes
 
 - Ordenar por el criterio equivocado (por inicio en lugar de por fin).
-- Confiar en un voraz sin probarlo con contraejemplos pequeños.
+- Confiar en un voraz sin probarlo con contraejemplos pequeños: ten cuidado, que a veces parece funcionar.
 - Usar `>` en lugar de `>=` y perder los eventos que empiezan justo cuando otro termina.

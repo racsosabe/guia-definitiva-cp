@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Algoritmo húngaro
 
 !!! abstract "En una frase"
-    El **algoritmo húngaro** resuelve el problema de **asignación**: dadas $n$ filas y $m \ge n$ columnas con un costo en cada celda, elige una columna distinta para cada fila minimizando el costo total, en $O(n^2 m)$.
+    El **algoritmo húngaro** resuelve el problema de **asignación**: dadas $n$ filas y $m \ge n$ columnas con un costo en cada celda, elegimos una columna distinta para cada fila minimizando el costo total, en $O(n^2 m)$.
 
 ## Qué cubre
 
@@ -19,28 +19,28 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Se puede modelar la asignación como un emparejamiento perfecto de costo mínimo en un grafo bipartito completo. El húngaro lo hace **sin construir la red** y con una constante pequeña: mantiene **potenciales** $u_i$ (filas) y $v_j$ (columnas) tales que el **costo reducido** $a_{ij} - u_i - v_j$ siempre es $\ge 0$; las celdas con costo reducido 0 son las aristas "apretadas" por las que se pueden formar los emparejamientos.
+Podemos modelar la asignación como un emparejamiento perfecto de costo mínimo en un grafo bipartito completo. El húngaro lo hace **sin construir la red** y con una constante pequeña: mantiene **potenciales** $u_i$ (filas) y $v_j$ (columnas) tales que el **costo reducido** $a_{ij} - u_i - v_j$ siempre es $\ge 0$; las celdas con costo reducido 0 son las aristas "apretadas" por las que se pueden formar los emparejamientos.
 
 ## Concepto
 
-Se agrega una fila a la vez. Para cada nueva fila $i$:
+Agregamos una fila a la vez. Para cada nueva fila $i$:
 
-1. Se explora desde $i$ como en **Dijkstra**: `minv[j]` guarda el menor costo reducido para llegar a la columna $j$ desde las filas ya visitadas.
-2. Se escoge la columna no usada con menor `minv`; el valor $\delta$ se **resta** del exceso de las filas visitadas y se **suma** a las columnas visitadas (se ajustan los potenciales), de modo que aparece una arista nueva con costo reducido 0.
-3. Si esa columna está libre, se encontró un **camino aumentante**; si no, se pasa a la fila asignada a esa columna y se repite.
-4. Al terminar, se **invierte** el camino para actualizar las asignaciones.
+1. Exploramos desde $i$ como en **Dijkstra**: `minv[j]` guarda el menor costo reducido para llegar a la columna $j$ desde las filas ya visitadas.
+2. Escogemos la columna no usada con menor `minv`; el valor $\delta$ lo **restamos** del exceso de las filas visitadas y lo **sumamos** a las columnas visitadas (ajustamos los potenciales), de modo que aparece una arista nueva con costo reducido 0.
+3. Si esa columna está libre, encontramos un **camino aumentante**; si no, pasamos a la fila asignada a esa columna y repetimos.
+4. Al terminar, **invertimos** el camino para actualizar las asignaciones.
 
 El costo mínimo es $-v_0$ (el potencial acumulado de la columna ficticia 0).
 
 **Variantes.**
 
-- **Máximo en lugar de mínimo**: niega los costos.
-- **Más filas que columnas**: transpón la matriz.
-- **Prohibir celdas**: asigna un costo muy grande (pero que no desborde).
+- **Máximo en lugar de mínimo**: negamos los costos.
+- **Más filas que columnas**: transponemos la matriz.
+- **Prohibir celdas**: asignamos un costo muy grande (pero que no desborde).
 
 ## Ejemplo resuelto
 
-**Problema.** Una matriz de costos $n \times m$ con $n \le m$. Imprimir el costo mínimo de una asignación y la columna elegida por cada fila.
+**Problema.** Dada una matriz de costos $n \times m$ con $n \le m$, imprima el costo mínimo de una asignación y la columna elegida por cada fila.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -98,7 +98,7 @@ Comprobé el programa contra todas las permutaciones en 400 casos con $n \le 6$ 
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -116,12 +116,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Rectangle Painting 2](https://codeforces.com/problemset/problem/1198/E) | Codeforces 1198E | 2500 | flujos, emparejamientos, grafos <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Más filas que columnas**: el algoritmo asume $n \le m$.
 - **Un "infinito" demasiado grande** en las celdas prohibidas: los potenciales desbordan.
 - **Olvidar que la columna 0 es ficticia**: los índices empiezan en 1.
-- **Pensar que el húngaro maneja capacidades**: solo una asignación por fila y columna; para capacidades, usa flujo de costo mínimo.
+- **Pensar que el húngaro maneja capacidades**: solo una asignación por fila y columna; para capacidades, usamos flujo de costo mínimo.
 - **No usar la versión por potenciales** y escribir la de matrices con líneas tachadas ($O(n^4)$): es muy lenta para $n \ge 200$.

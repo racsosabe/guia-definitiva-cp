@@ -19,8 +19,8 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-- **Vecino más cercano.** Buscar entre $n$ puntos es $O(n)$. Si los organizas en un árbol que **parte el plano** y descartas las regiones que no pueden ganar, la búsqueda esperada es $O(\log n)$.
-- **Consultas de rango sin actualizaciones.** La [*sparse table*](../nivel-2/sparse-table.md) solo funciona para mínimo, máximo y MCD (operaciones donde repetir un elemento no cambia el resultado). Con **suma** o **producto** los intervalos solapados cuentan dos veces. La *disjoint sparse table* evita el solapamiento.
+- **Vecino más cercano.** Buscar entre $n$ puntos es $O(n)$. Pero si los organizamos en un árbol que **parte el plano** y descartamos las regiones que no pueden ganar, la búsqueda esperada es $O(\log n)$.
+- **Consultas de rango sin actualizaciones.** La [*sparse table*](../nivel-2/sparse-table.md) solo funciona para mínimo, máximo y MCD (operaciones donde repetir un elemento no cambia el resultado). Con **suma** o **producto** los intervalos solapados cuentan dos veces, y justo ese solapamiento es lo que evita la *disjoint sparse table*.
 
 ## Concepto
 
@@ -28,14 +28,14 @@ silabo: "Fuera del sílabo"
 
 En el nivel $d$ se parte por la coordenada $d \bmod 2$ (x o y), con la **mediana** como raíz del subárbol (`nth_element` lo hace en $O(n)$ por nivel). Construcción total: $O(n \log n)$.
 
-**Vecino más cercano de $q$.** Baja primero por el lado donde cae $q$. Al volver, **solo visita el otro lado** si la distancia de $q$ a la recta de corte es menor que la mejor distancia encontrada hasta el momento. Esa poda es la que da el $O(\log n)$ esperado.
+**Vecino más cercano de $q$.** Bajamos primero por el lado donde cae $q$. Al volver, **solo visitamos el otro lado** si la distancia de $q$ a la recta de corte es menor que la mejor distancia encontrada hasta el momento. Esa poda es la que nos da el $O(\log n)$ esperado.
 
 !!! warning "Peor caso"
     En el peor caso (y con datos adversos, por ejemplo puntos en un círculo) la búsqueda puede degenerar a $O(\sqrt{n})$ o peor. Para $k$ dimensiones grandes, el KD-tree pierde su ventaja.
 
 ### *Disjoint sparse table*
 
-Para el nivel $k$, el arreglo se parte en bloques de tamaño $2^{k+1}$ con una mitad izquierda y otra derecha. Para cada bloque se guardan los acumulados **partiendo del centro** hacia afuera: hacia la izquierda desde el centro y hacia la derecha desde el centro.
+Para el nivel $k$, el arreglo se parte en bloques de tamaño $2^{k+1}$ con una mitad izquierda y otra derecha. Para cada bloque guardamos los acumulados **partiendo del centro** hacia afuera: hacia la izquierda desde el centro y hacia la derecha desde el centro.
 
 **Consulta $[l, r]$:** el nivel correcto es el del bit más alto donde $l$ y $r$ difieren (`31 - clz(l ^ r)`). En ese nivel, $l$ y $r$ caen en mitades distintas de un mismo bloque, así que la respuesta es la combinación de **un** valor guardado para $l$ y **uno** para $r$:
 
@@ -47,7 +47,7 @@ Construcción $O(n \log n)$, consulta $O(1)$, sin repetir elementos.
 
 ### Vecino más cercano de cada punto
 
-**Problema.** Para cada uno de $n$ puntos, imprimir el cuadrado de la distancia al punto más cercano (distinto de él).
+**Problema.** Para cada uno de $n$ puntos, imprima el cuadrado de la distancia al punto más cercano (distinto de él).
 
 ```cpp
 #include <bits/stdc++.h>
@@ -106,7 +106,7 @@ Comprobé el programa contra la fuerza bruta en 300 conjuntos aleatorios; con $1
 
 ### Producto de un rango en $O(1)$
 
-**Problema.** $n$ números y $q$ consultas $[l, r]$; imprimir el producto módulo $10^9 + 7$ de cada rango (sin usar inversos modulares, por si hubiera ceros).
+**Problema.** $n$ números y $q$ consultas $[l, r]$; imprima el producto módulo $10^9 + 7$ de cada rango (sin usar inversos modulares, por si hubiera ceros).
 
 ```cpp
 #include <bits/stdc++.h>
@@ -159,7 +159,7 @@ Comprobé el programa contra el producto directo en 400 casos.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -177,12 +177,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Sum of Prefix Sums](https://codeforces.com/problemset/problem/1303/G) | Codeforces 1303G | 2700 | estructuras de datos, divide y vencerás, geometría, árboles <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **No excluir el propio punto** al buscar el vecino más cercano: la respuesta siempre es 0.
 - **Podar con la distancia sin elevar al cuadrado** (o al revés): mezcla de escalas.
 - **Usar la *sparse table* normal para sumas o productos**: da resultados incorrectos por el solapamiento.
-- **Tamaño no potencia de dos** en la *disjoint sparse table*: rellénalo hasta la potencia siguiente con el elemento neutro.
-- **Consultas con $l = r$**: no hay bit distinto; trátalas aparte.
+- **Tamaño no potencia de dos** en la *disjoint sparse table*: rellenémoslo hasta la potencia siguiente con el elemento neutro.
+- **Consultas con $l = r$**: no hay bit distinto; tratémoslas aparte.

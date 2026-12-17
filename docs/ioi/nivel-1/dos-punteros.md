@@ -9,7 +9,7 @@ silabo: "AL2, AL3a"
 # Dos punteros
 
 !!! abstract "En una frase"
-    Recorrer un arreglo con dos índices que avanzan en un solo sentido, para evitar un bucle doble y bajar de $O(n^2)$ a $O(n)$.
+    Recorremos un arreglo con dos índices que avanzan en un solo sentido, para evitar un bucle doble y bajar de $O(n^2)$ a $O(n)$.
 
 ## Qué cubre
 
@@ -19,20 +19,20 @@ silabo: "AL2, AL3a"
 
 ## Intuición
 
-Con un arreglo ordenado y un objetivo, si la suma de los extremos es demasiado grande, el extremo derecho nunca podrá ser parte de una solución con ese izquierdo ni con ninguno mayor: lo descartas y avanzas. Cada puntero se mueve a lo sumo $n$ veces, así que el total es $O(n)$.
+Con un arreglo ordenado y un objetivo, si la suma de los extremos es demasiado grande, el extremo derecho nunca podrá ser parte de una solución con ese izquierdo ni con ninguno mayor: lo descartamos y avanzamos. Como cada puntero se mueve a lo sumo $n$ veces, el total es $O(n)$.
 
 ## Concepto
 
 Hay dos formas habituales:
 
-1. **Extremos que se acercan:** $i = 0$, $j = n - 1$, y según una comparación mueves uno de los dos. Requiere el arreglo ordenado.
+1. **Extremos que se acercan:** $i = 0$, $j = n - 1$, y según una comparación movemos uno de los dos. Requiere el arreglo ordenado.
 2. **Ventana `[l, r]` que se desliza:** $r$ avanza siempre; $l$ avanza cuando la ventana deja de cumplir la condición. Funciona cuando agregar elementos "empeora" la condición de forma monótona (por ejemplo, con números **positivos**, la suma solo crece).
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un arreglo de enteros **positivos** y un número $x$, contar los subarreglos (tramos consecutivos) cuya suma es exactamente $x$. ($n \le 2 \times 10^5$)
+**Problema.** Dado un arreglo de enteros **positivos** y un número $x$, cuente los subarreglos (tramos consecutivos) cuya suma es exactamente $x$. ($n \le 2 \times 10^5$)
 
-**Idea.** Mantén una ventana `[l, r]` con suma $s$. Al sumar `a[r]`, si $s > x$ mueve $l$ hacia la derecha restando. Como todos son positivos, la suma de la ventana solo baja al quitar elementos, y cada elemento entra y sale una vez.
+**Idea.** Mantengamos una ventana `[l, r]` con suma $s$. Al sumar `a[r]`, si $s > x$ movemos $l$ hacia la derecha restando. Como todos son positivos, la suma de la ventana solo baja al quitar elementos, y cada elemento entra y sale una vez.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -64,7 +64,7 @@ Complejidad: $O(n)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -83,6 +83,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Aplicar la ventana con números negativos: la suma ya no es monótona y el método falla (para eso se usan [sumas de prefijos](prefijos.md)).
+- Aplicar la ventana con números negativos: la suma ya no es monótona y el método falla (para eso usamos [sumas de prefijos](prefijos.md)).
 - Olvidar la condición `l <= r` y dejar que $l$ se pase de $r$.
-- Usar `int` para sumas que pasan de $2 \times 10^9$.
+- Usar `int` para sumas que pasan de $2 \times 10^9$: ten cuidado con el overflow.

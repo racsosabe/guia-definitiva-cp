@@ -19,20 +19,20 @@ silabo: "DS5, AL3a"
 
 ## Intuición
 
-- En un grafo **dirigido**, dos nodos están en la misma **componente fuertemente conexa** si cada uno puede llegar al otro. Es como un grupo de ciudades donde siempre puedes ir y volver. Si "colapsas" cada grupo en un solo nodo, queda un grafo sin ciclos (un DAG), con el que se puede hacer [orden topológico](../nivel-2/orden-topologico.md) o DP.
+- En un grafo **dirigido**, dos nodos están en la misma **componente fuertemente conexa** si cada uno puede llegar al otro. Es como un grupo de ciudades donde siempre podemos ir y volver. Si "colapsamos" cada grupo en un solo nodo, nos queda un grafo sin ciclos (un DAG), con el que podemos hacer [orden topológico](../nivel-2/orden-topologico.md) o DP.
 - En un grafo **no dirigido**, un **puente** es una arista que, si se quita, aumenta el número de componentes: el único puente entre dos regiones. Un **punto de articulación** es un nodo con esa misma propiedad.
 
 ## Concepto
 
 **Kosaraju (SCC).**
 
-1. Haz un DFS en el grafo original y anota los nodos **en el orden en que terminan** (cuando se acaba de visitar todo lo que se alcanza desde ellos).
-2. Construye el grafo **invertido** (todas las aristas al revés).
-3. Recorre los nodos en el orden **inverso** de terminación. Cada DFS que empiezas en un nodo sin visitar, sobre el grafo invertido, recorre exactamente **una** componente.
+1. Hacemos un DFS en el grafo original y anotamos los nodos **en el orden en que terminan** (cuando se acaba de visitar todo lo que se alcanza desde ellos).
+2. Construimos el grafo **invertido** (todas las aristas al revés).
+3. Recorremos los nodos en el orden **inverso** de terminación. Cada DFS que empezamos en un nodo sin visitar, sobre el grafo invertido, recorre exactamente **una** componente.
 
 Cuesta $O(n + m)$.
 
-**Puentes y puntos de articulación (*lowlink*).** En un DFS, `tin[v]` es el momento en que llegas a $v$, y `low[v]` es el menor `tin` al que se puede llegar desde el subárbol de $v$ usando a lo sumo **una** arista que no sea del árbol del DFS. Sea $u$ el hijo de $v$ en el DFS:
+**Puentes y puntos de articulación (*lowlink*).** En un DFS, `tin[v]` es el momento en que llegamos a $v$, y `low[v]` es el menor `tin` al que se puede llegar desde el subárbol de $v$ usando a lo sumo **una** arista que no sea del árbol del DFS. Sea $u$ el hijo de $v$ en el DFS:
 
 - La arista $(v, u)$ es un **puente** si `low[u] > tin[v]` (desde $u$ no se puede volver a $v$ ni a un ancestro sin esa arista).
 - $v$ es un **punto de articulación** si algún hijo $u$ cumple `low[u] >= tin[v]`; el nodo raíz lo es solo si tiene dos o más hijos en el DFS.
@@ -40,11 +40,11 @@ Cuesta $O(n + m)$.
 Cuesta $O(n + m)$.
 
 !!! warning "La recursión puede desbordar la pila"
-    Estos programas usan DFS recursivo, que es lo más claro. Con $n = 10^5$ nodos en cadena, el límite de pila del juez puede no alcanzar. Si el límite es ajustado, reescribe el DFS con una pila propia.
+    Estos programas usan DFS recursivo, que es lo más claro. Con $n = 10^5$ nodos en cadena, el límite de pila del juez puede no alcanzar. Si el límite es ajustado, reescribamos el DFS con una pila propia.
 
 ## Ejemplo resuelto 1: SCC con Kosaraju
 
-**Problema.** Dado un grafo dirigido, imprimir cuántas componentes fuertemente conexas tiene y a cuál pertenece cada nodo.
+**Problema.** Dado un grafo dirigido, imprima cuántas componentes fuertemente conexas tiene y a cuál pertenece cada nodo.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -96,11 +96,11 @@ int main() {
 }
 ```
 
-Con `5 6` y las aristas `1 2`, `2 3`, `3 1`, `3 4`, `4 5`, `5 4` imprime `2` y luego `1 1 1 2 2`: los nodos $\{1, 2, 3\}$ forman una componente y $\{4, 5\}$ otra. Complejidad: $O(n + m)$.
+Con `5 6` y las aristas `1 2`, `2 3`, `3 1`, `3 4`, `4 5`, `5 4`, el programa imprime `2` y luego `1 1 1 2 2`: los nodos $\{1, 2, 3\}$ forman una componente y $\{4, 5\}$ otra. Complejidad: $O(n + m)$.
 
 ## Ejemplo resuelto 2: puentes y puntos de articulación
 
-**Problema.** Dado un grafo no dirigido, imprimir cuántos puentes y cuántos puntos de articulación tiene.
+**Problema.** Dado un grafo no dirigido, imprima cuántos puentes y cuántos puntos de articulación tiene.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -154,13 +154,13 @@ int main() {
 }
 ```
 
-Con `5 5` y las aristas `1 2`, `2 3`, `3 1`, `3 4`, `4 5` imprime `2 2`: los puentes son `3 4` y `4 5`, y los puntos de articulación son los nodos 3 y 4. Con un ciclo de 4 nodos imprime `0 0`. Complejidad: $O(n + m)$.
+Con `5 5` y las aristas `1 2`, `2 3`, `3 1`, `3 4`, `4 5`, el programa imprime `2 2`: los puentes son `3 4` y `4 5`, y los puntos de articulación son los nodos 3 y 4. Con un ciclo de 4 nodos imprime `0 0`. Complejidad: $O(n + m)$.
 
-Se usa el **id de la arista** (y no el nodo padre) para no regresar por la misma arista, para que funcione bien con aristas repetidas entre dos nodos.
+Usamos el **id de la arista** (y no el nodo padre) para no regresar por la misma arista, y así funcione bien con aristas repetidas entre dos nodos.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|

@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Funciones multiplicativas, criba lineal y teoremas de Euler y Fermat
 
 !!! abstract "En una frase"
-    Una función es **multiplicativa** si $f(nm) = f(n)f(m)$ cuando $\gcd(n, m) = 1$; con una criba lineal se calculan $\varphi$, $\mu$ y el número de divisores de todos los $n \le 10^6$ en $O(n)$.
+    Una función es **multiplicativa** si $f(nm) = f(n)f(m)$ cuando $\gcd(n, m) = 1$; con una criba lineal calculamos $\varphi$, $\mu$ y el número de divisores de todos los $n \le 10^6$ en $O(n)$.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Si conoces $f$ en las **potencias de primos**, la conoces en todo $n$: basta factorizar. Y si calcular $f(n)$ para **todos** los $n$ hasta $10^6$ con una factorización cada uno sería lento, la criba lineal lo hace marcando cada compuesto **una sola vez**, con su primo más pequeño.
+Si conocemos $f$ en las **potencias de primos**, la conocemos en todo $n$: nos basta factorizar. Y como calcular $f(n)$ para **todos** los $n$ hasta $10^6$ con una factorización cada uno sería lento, usamos la criba lineal, que marca cada compuesto **una sola vez**, con su primo más pequeño.
 
 ## Concepto
 
@@ -36,10 +36,10 @@ Si $n = p_1^{e_1} \cdots p_k^{e_k}$:
 
 ### Criba lineal
 
-Para cada $i$ y cada primo $p \le \text{menor}(i)$ (el primo más pequeño de $i$) se marca $i \cdot p$, cuyo primo más pequeño es $p$. Cada compuesto se marca exactamente una vez, y en ese momento se calcula $f(i p)$ según si $p$ **divide o no** a $i$:
+Para cada $i$ y cada primo $p \le \text{menor}(i)$ (el primo más pequeño de $i$) marcamos $i \cdot p$, cuyo primo más pequeño es $p$. Cada compuesto se marca exactamente una vez, y en ese momento calculamos $f(i p)$ según si $p$ **divide o no** a $i$:
 
 - si $p \nmid i$: $f(ip) = f(i) f(p)$ (multiplicativa);
-- si $p \mid i$: hay que usar la fórmula de la potencia (por ejemplo, $\varphi(ip) = \varphi(i)\,p$ y $\mu(ip) = 0$).
+- si $p \mid i$: tenemos que usar la fórmula de la potencia (por ejemplo, $\varphi(ip) = \varphi(i)\,p$ y $\mu(ip) = 0$).
 
 ### Teoremas
 
@@ -49,7 +49,7 @@ Para cada $i$ y cada primo $p \le \text{menor}(i)$ (el primo más pequeño de $i
 
 ### Inversión de Möbius
 
-Como $\sum_{d \mid n} \mu(d) = [n = 1]$, se puede **filtrar los coprimos**:
+Como $\sum_{d \mid n} \mu(d) = [n = 1]$, podemos **filtrar los coprimos**:
 
 $$\#\{(a, b) \le N : \gcd(a, b) = 1\} = \sum_{d=1}^{N} \mu(d) \left\lfloor \tfrac{N}{d} \right\rfloor^2$$
 
@@ -57,7 +57,7 @@ $$\#\{(a, b) \le N : \gcd(a, b) = 1\} = \sum_{d=1}^{N} \mu(d) \left\lfloor \tfra
 
 ### $\varphi$, $\mu$ y $d$ hasta $10^6$
 
-**Problema.** Responder consultas de $\varphi(n)$, $\mu(n)$ y $d(n)$ para $n \le 10^6$.
+**Problema.** Responda consultas de $\varphi(n)$, $\mu(n)$ y $d(n)$ para $n \le 10^6$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -112,7 +112,7 @@ int main() {
 
 ### Parejas coprimas por Möbius
 
-**Problema.** Contar parejas $(a, b)$, $1 \le a, b \le N$, con $\gcd(a, b) = 1$.
+**Problema.** Cuente parejas $(a, b)$, $1 \le a, b \le N$, con $\gcd(a, b) = 1$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -142,11 +142,11 @@ int main() {
 }
 ```
 
-Para $N = 10^6$ responde `607927104783`. Es $\approx \frac{6}{\pi^2} N^2$, como se espera.
+Para $N = 10^6$, el programa responde `607927104783`. Es $\approx \frac{6}{\pi^2} N^2$, como se espera.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -164,11 +164,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Prefix Product Sequence](https://codeforces.com/problemset/problem/487/C) | Codeforces 487C | 2300 | constructivo, matemática, teoría de números <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Aplicar Euler sin coprimalidad**: $a^{\varphi(m)} \equiv 1$ solo si $\gcd(a, m) = 1$.
 - **Olvidar el caso $p \mid i$ en la criba lineal**: el producto $f(i) f(p)$ solo vale si son coprimos.
-- **Desbordar `int`** al calcular $i \cdot p$ en la criba (usa `long long` para el producto).
+- **Desbordar `int`** al calcular $i \cdot p$ en la criba (usemos `long long` para el producto).
 - **Reducir el exponente módulo $p$ en vez de módulo $p - 1$**: la base va módulo $m$ y el exponente módulo $\varphi(m)$.

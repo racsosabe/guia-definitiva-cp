@@ -9,7 +9,7 @@ silabo: "AL3a"
 # Juegos: posiciones ganadoras y *minimax*
 
 !!! abstract "En una frase"
-    En un juego de dos jugadores que juegan bien, cada posición es **ganadora** o **perdedora** para quien mueve, y se calcula con programación dinámica empezando por las posiciones donde nadie puede mover.
+    En un juego de dos jugadores que juegan bien, cada posición es **ganadora** o **perdedora** para quien mueve, y la calculamos con programación dinámica empezando por las posiciones donde nadie puede mover.
 
 ## Qué cubre
 
@@ -28,11 +28,11 @@ La idea es retroceder desde el final:
 - Una posición es **ganadora** si existe **una** jugada que deja al rival en una posición perdedora.
 - Una posición es **perdedora** si **todas** las jugadas dejan al rival en una posición ganadora.
 
-Es un mecanismo parecido al de la DP: el resultado de cada posición depende de las posiciones a las que se puede llegar desde ella.
+Es un mecanismo parecido al de la DP: el resultado de cada posición depende de las posiciones a las que podemos llegar desde ella.
 
 ## Concepto
 
-Si el juego **termina siempre** (no hay ciclos), las posiciones forman un grafo dirigido acíclico, y se pueden calcular en orden. Con un solo montón, el estado es la cantidad $i$ de objetos que quedan:
+Si el juego **termina siempre** (no hay ciclos), las posiciones forman un grafo dirigido acíclico, y podemos calcularlas en orden. Con un solo montón, el estado es la cantidad $i$ de objetos que quedan:
 
 $$\text{gana}[i] = \bigvee_{x \in \text{jugadas},\; x \le i} \neg\,\text{gana}[i - x]$$
 
@@ -40,16 +40,16 @@ Es decir, `gana[i]` es verdadero si **alguna** jugada $x$ lleva a una posición 
 
 ### Cuando hay puntos: *minimax*
 
-Si los jugadores no solo quieren ganar sino **acumular puntos**, se define la mejor **diferencia** que puede lograr quien mueve (sus puntos menos los del rival). Si tu jugada te da $v$ puntos, entonces el rival, en la posición que queda, logra una diferencia $d$ para él. Para ti, el resultado es $v - d$. Tú eliges la jugada que **maximiza** eso, y el rival elige la suya para **minimizar tu resultado**: de ahí el nombre *minimax*.
+Si los jugadores no solo quieren ganar sino **acumular puntos**, definimos la mejor **diferencia** que puede lograr quien mueve (sus puntos menos los del rival). Si una jugada nos da $v$ puntos, entonces el rival, en la posición que queda, logra una diferencia $d$ para él, y para nosotros el resultado es $v - d$. Elegimos la jugada que **maximiza** eso, y el rival elige la suya para **minimizar nuestro resultado**: de ahí el nombre *minimax*.
 
 !!! note "Por qué la diferencia y no los puntos"
-    Con una sola cantidad (la diferencia) la jugada del rival se resume con el mismo cálculo, y los dos roles quedan intercambiados con un signo. Con los puntos de cada jugador por separado hay que cargar dos cantidades.
+    Con una sola cantidad (la diferencia) la jugada del rival se resume con el mismo cálculo, y los dos roles quedan intercambiados con un signo. Con los puntos de cada jugador por separado tenemos que cargar dos cantidades.
 
 ## Ejemplo resuelto
 
 ### Un montón de palitos
 
-**Problema.** Hay $n$ palitos. En cada turno se quitan $x$ palitos, con $x$ en un conjunto de $k$ jugadas permitidas. Para cada $i$ de $1$ a $n$, decir si quien empieza con $i$ palitos gana (`W`) o pierde (`L`).
+**Problema.** Hay $n$ palitos. En cada turno se quitan $x$ palitos, con $x$ en un conjunto de $k$ jugadas permitidas. Para cada $i$ de $1$ a $n$, indique si quien empieza con $i$ palitos gana (`W`) o pierde (`L`).
 
 ```cpp
 #include <bits/stdc++.h>
@@ -80,7 +80,7 @@ Con `n = 10`, `k = 3` y jugadas `1 3 4`, imprime `WLWWWWLWLW`. En $i = 2$, la ú
 
 ### Tomar de los extremos
 
-**Problema.** Hay $n$ números en fila. Dos jugadores alternan: en cada turno, quien mueve toma el número de uno de los **dos extremos** de la fila y lo suma a su total. Ambos juegan para maximizar su total. Imprimir el total máximo que asegura quien empieza.
+**Problema.** Hay $n$ números en fila. Dos jugadores alternan: en cada turno, quien mueve toma el número de uno de los **dos extremos** de la fila y lo suma a su total. Ambos juegan para maximizar su total. Imprima el total máximo que asegura quien empieza.
 
 `dp[l][r]` es la mejor diferencia que logra quien mueve cuando solo quedan los números de `l` a `r`. Si toma `a[l]`, el rival queda con el segmento `l+1..r`, de modo que el resultado es `a[l] - dp[l+1][r]`; análogamente por la derecha.
 
@@ -120,7 +120,7 @@ El sílabo incluye solo lo básico: **posiciones ganadoras y perdedoras** y el a
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -140,8 +140,8 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Calcular quién gana a partir del **estado actual** sin ver que el rival también juega bien: la jugada "buena" para ti debe seguir siéndolo con la mejor respuesta del rival.
-- Olvidar la base: quien no puede mover **pierde**, así que `gana[0] = falso`. En algunos juegos "no poder mover" es una victoria (juego *misère*): lee el enunciado.
+- Calcular quién gana a partir del **estado actual** sin ver que el rival también juega bien: una jugada "buena" para nosotros debe seguir siéndolo con la mejor respuesta del rival.
+- Olvidar la base: quien no puede mover **pierde**, así que `gana[0] = falso`. En algunos juegos "no poder mover" es una victoria (juego *misère*): leamos bien el enunciado.
 - Confundir "gana el que quita el último" con "pierde el que quita el último".
 - Mezclar los signos en *minimax*: el valor del rival entra **restando**.
 - Querer simular el juego jugada por jugada, que crece exponencialmente, en vez de calcular la tabla de estados.

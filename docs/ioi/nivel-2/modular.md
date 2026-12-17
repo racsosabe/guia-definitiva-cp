@@ -9,7 +9,7 @@ silabo: "NG, AL3a"
 # Aritmética modular y potencia rápida
 
 !!! abstract "En una frase"
-    Trabajar con restos para que los resultados enormes quepan en un `long long`, y calcular potencias grandes en $O(\log n)$.
+    Trabajamos con restos para que los resultados enormes quepan en un `long long`, y calculamos potencias grandes en $O(\log n)$.
 
 ## Qué cubre
 
@@ -22,7 +22,7 @@ silabo: "NG, AL3a"
 
 ## Intuición
 
-Cuando una respuesta tiene millones de dígitos (por ejemplo, $2^{100000000}$), el enunciado te pide solo el **resto** al dividir entre un número $m$, casi siempre $10^9 + 7$. La clave: puedes sacar el resto **en cada paso**, sin cambiar el resultado final.
+Cuando una respuesta tiene millones de dígitos (por ejemplo, $2^{100000000}$), el enunciado nos pide solo el **resto** al dividir entre un número $m$, casi siempre $10^9 + 7$. La clave es que podemos sacar el resto **en cada paso**, sin cambiar el resultado final.
 
 ## Concepto
 
@@ -34,7 +34,7 @@ $$
 \end{aligned}
 $$
 
-**Potencia rápida.** En vez de multiplicar $b$ veces, usa la binaria de $b$. Cuesta $O(\log b)$:
+**Potencia rápida.** En vez de multiplicar $b$ veces, usamos la representación binaria de $b$. Cuesta $O(\log b)$:
 
 $$
 a^b =
@@ -61,7 +61,7 @@ long long power(long long a, long long b, long long m = MOD) {
 
 ## Ejemplo resuelto
 
-**Problema.** Dados $t$ casos, cada uno con $a$ y $b$, imprimir $a^b \bmod (10^9 + 7)$.
+**Problema.** Dados $t$ casos, cada uno con $a$ y $b$, imprima $a^b \bmod (10^9 + 7)$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -95,11 +95,11 @@ int main() {
 }
 ```
 
-Para `3 4` imprime `81`; para `2 10`, `1024`.
+Para `3 4`, el programa imprime `81`; para `2 10`, `1024`.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -118,6 +118,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Olvidar el `% MOD` en alguna operación y desbordar.
+- Olvidar el `% MOD` en alguna operación y desbordar: ten cuidado, que a veces solo falla con casos grandes.
 - Restar sin sumar `MOD` antes: puede dar un resultado negativo.
-- Calcular el producto de dos números cercanos a $10^9$ en `int`: usa `long long`.
+- Calcular el producto de dos números cercanos a $10^9$ en `int`: usemos `long long`.

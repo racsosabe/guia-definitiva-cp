@@ -9,7 +9,7 @@ silabo: "AL3b"
 # Pilas, colas y *heaps*
 
 !!! abstract "En una frase"
-    Tres estructuras para procesar datos en un orden especial: el último en entrar sale primero (pila), el primero en entrar sale primero (cola), o siempre sale el mayor (*heap*).
+    Con estas tres estructuras procesamos datos en un orden especial: el último en entrar sale primero (pila), el primero en entrar sale primero (cola), o siempre sale el mayor (*heap*).
 
 ## Qué cubre
 
@@ -19,9 +19,11 @@ silabo: "AL3b"
 
 ## Intuición
 
-- **Pila:** una pila de platos. Agregas y quitas por arriba.
-- **Cola:** la fila de un banco. Entras por atrás y sales por delante.
-- ***Heap*:** una sala de emergencias. No atienden por orden de llegada, sino al más grave primero.
+- **Pila:** pensemos en una pila de platos. Agregamos y quitamos por arriba.
+- **Cola:** pensemos en la fila de un banco. Entramos por atrás y salimos por delante.
+- ***Heap*:** pensemos en una sala de emergencias. No atienden por orden de llegada, sino al más grave primero.
+
+Con estas tres imágenes en la cabeza, ya es más fácil decidir cuál usar en cada problema.
 
 ## Concepto
 
@@ -31,14 +33,14 @@ silabo: "AL3b"
 | Cola | `push`, `pop`, `front` | $O(1)$ | `queue<T>` |
 | *Heap* | `push`, `pop`, `top` (el mayor) | $O(\log n)$ | `priority_queue<T>` |
 
-- Un *heap* binario guarda los datos en un arreglo con forma de árbol: el padre siempre es mayor que sus hijos, así que el mayor está arriba. `priority_queue` ya lo implementa; para que devuelva el **menor**, usa `priority_queue<T, vector<T>, greater<T>>`.
-- La **pila monótona** mantiene la pila siempre ordenada (por ejemplo, de menor a mayor) sacando los elementos que ya no sirven. Sirve para responder "¿cuál es el elemento anterior más cercano que sea menor?" en $O(n)$ en total, porque cada elemento entra y sale **una sola vez**.
+- Un *heap* binario guarda los datos en un arreglo con forma de árbol: el padre siempre es mayor que sus hijos, así que el mayor está arriba. `priority_queue` ya lo implementa; para que devuelva el **menor**, usamos `priority_queue<T, vector<T>, greater<T>>`.
+- La **pila monótona** mantiene la pila siempre ordenada (por ejemplo, de menor a mayor) sacando los elementos que ya no sirven. Nos sirve para responder "¿cuál es el elemento anterior más cercano que sea menor?" en $O(n)$ en total, porque cada elemento entra y sale **una sola vez**.
 
 ## Ejemplo resuelto 1: pila monótona
 
-**Problema.** Dado un arreglo $a$ de $n$ enteros, para cada posición $i$ imprimir la posición $j < i$ más cercana tal que $a_j < a_i$, o `0` si no existe. ($n \le 2 \times 10^5$)
+**Problema.** Dado un arreglo $a$ de $n$ enteros, para cada posición $i$ imprima la posición $j < i$ más cercana tal que $a_j < a_i$, o `0` si no existe. ($n \le 2 \times 10^5$)
 
-**Idea.** Recorre de izquierda a derecha con una pila de posiciones. Antes de decidir la respuesta de $i$, saca de la pila todo lo que sea mayor o igual a $a_i$: esos valores nunca serán la respuesta de nadie posterior, porque $a_i$ es menor o igual y está más cerca. Lo que queda arriba es la respuesta.
+**Idea.** Recorremos de izquierda a derecha con una pila de posiciones. Antes de decidir la respuesta de $i$, sacamos de la pila todo lo que sea mayor o igual a $a_i$: notemos que esos valores nunca serán la respuesta de nadie posterior, porque $a_i$ es menor o igual y está más cerca. Lo que queda arriba es la respuesta.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -63,13 +65,13 @@ int main() {
 }
 ```
 
-Para `8` y `2 5 1 4 8 3 2 5` imprime `0 1 0 3 4 3 3 7`. Complejidad: $O(n)$.
+Para `8` y `2 5 1 4 8 3 2 5`, el programa imprime `0 1 0 3 4 3 3 7`. Complejidad: $O(n)$.
 
 ## Ejemplo resuelto 2: *heap*
 
 **Problema.** Hay $n$ cuerdas con longitudes dadas. Unir dos cuerdas cuesta la suma de sus longitudes. ¿Cuál es el costo mínimo para unirlas todas en una?
 
-**Idea.** Conviene unir siempre las **dos más cortas**, porque su costo se vuelve a pagar cada vez que la cuerda resultante participe en otra unión. Un *heap* de mínimos te da las dos más cortas en $O(\log n)$.
+**Idea.** Conviene unir siempre las **dos más cortas**, ya que su costo se vuelve a pagar cada vez que la cuerda resultante participe en otra unión. Un *heap* de mínimos nos da las dos más cortas en $O(\log n)$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -100,11 +102,11 @@ int main() {
 }
 ```
 
-Con `4` cuerdas de `4 3 2 6` imprime `29` (2+3=5, 4+5=9, 6+9=15; total 5+9+15). Complejidad: $O(n \log n)$.
+Con `4` cuerdas de `4 3 2 6`, imprime `29` (2+3=5, 4+5=9, 6+9=15; total 5+9+15). Complejidad: $O(n \log n)$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -130,4 +132,4 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 - Llamar a `top()` o `pop()` en una pila, cola o *heap* **vacíos**: comportamiento indefinido.
 - Olvidar que `priority_queue` devuelve el **mayor** por defecto.
 - En la pila monótona, usar `>` en vez de `>=` al sacar elementos (cambia qué pasa con los valores repetidos).
-- Usar `int` para sumas que pasan de $2 \times 10^9$.
+- Usar `int` para sumas que pasan de $2 \times 10^9$: ten cuidado con el overflow.

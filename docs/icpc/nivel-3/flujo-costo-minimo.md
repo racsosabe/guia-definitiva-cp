@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Flujo de costo mínimo y circulaciones
 
 !!! abstract "En una frase"
-    El **flujo de costo mínimo** manda la mayor cantidad posible de flujo de $s$ a $t$ al menor costo total, eligiendo siempre el **camino más barato** de la red residual; con una transformación sencilla, resuelve también **circulaciones** con costos negativos.
+    Con el **flujo de costo mínimo** mandamos la mayor cantidad posible de flujo de $s$ a $t$ al menor costo total, eligiendo siempre el **camino más barato** de la red residual; con una transformación sencilla, resolvemos también **circulaciones** con costos negativos.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-El flujo máximo ([flujo y emparejamiento](flujo-matching.md)) no distingue entre unos caminos y otros. Si cada arista tiene un **costo por unidad**, se puede ir **aumentando por el camino más barato disponible**: es el mismo esquema del flujo máximo, pero cambiando la búsqueda del camino (BFS o DFS) por un camino **mínimo** (en costo).
+El flujo máximo ([flujo y emparejamiento](flujo-matching.md)) no distingue entre unos caminos y otros. Si cada arista tiene un **costo por unidad**, podemos ir **aumentando por el camino más barato disponible**: es el mismo esquema del flujo máximo, pero cambiando la búsqueda del camino (BFS o DFS) por un camino **mínimo** (en costo).
 
 ## Concepto
 
@@ -27,21 +27,21 @@ El flujo máximo ([flujo y emparejamiento](flujo-matching.md)) no distingue entr
 
 Mientras exista camino de $s$ a $t$ con capacidad residual positiva:
 
-1. Busca el **camino de menor costo** en la red residual (Bellman-Ford con cola, SPFA, o Dijkstra con potenciales).
-2. Empuja por él el flujo máximo que permita (el mínimo de sus capacidades residuales).
-3. Acumula `flujo += f` y `costo += f * dist[t]`.
+1. Buscamos el **camino de menor costo** en la red residual (Bellman-Ford con cola, SPFA, o Dijkstra con potenciales).
+2. Empujamos por él el flujo máximo que permita (el mínimo de sus capacidades residuales).
+3. Acumulamos `flujo += f` y `costo += f * dist[t]`.
 
-Las aristas inversas tienen **costo negativo** (deshacer flujo devuelve su costo), por eso hace falta Bellman-Ford o potenciales; Dijkstra puro no sirve. Se garantiza que no hay ciclos de costo negativo mientras los costos iniciales sean $\ge 0$.
+Las aristas inversas tienen **costo negativo** (deshacer flujo devuelve su costo), por eso necesitamos Bellman-Ford o potenciales; Dijkstra puro no sirve. Está garantizado que no hay ciclos de costo negativo mientras los costos iniciales sean $\ge 0$.
 
-**Flujo máximo de costo mínimo, o costo mínimo con un flujo fijado.** Si piden exactamente $k$ unidades, detén el bucle al llegar a $k$. Si no es obligatorio el flujo máximo (solo aprovechar caminos con costo negativo), detente cuando `dist[t] >= 0`.
+**Flujo máximo de costo mínimo, o costo mínimo con un flujo fijado.** Si piden exactamente $k$ unidades, detenemos el bucle al llegar a $k$. Si no es obligatorio el flujo máximo (solo aprovechar caminos con costo negativo), nos detenemos cuando `dist[t] >= 0`.
 
 ### Circulación de costo mínimo
 
 Una **circulación** conserva el flujo en **todos** los vértices (no hay $s$ ni $t$). Con costos negativos, puede haber ciclos que conviene recorrer. El truco:
 
-1. **Satura** cada arista de costo negativo (usa toda su capacidad y cobra ese costo de inmediato). Reemplázala por su inversa con costo positivo ("deshacer").
-2. Esto deja **excesos** y **déficits** en los vértices. Conéctalos con un súper origen y un súper destino.
-3. Resuelve un flujo de costo mínimo para reparar los excesos. Ahora **todas** las aristas residuales tienen costo $\ge 0$.
+1. **Saturamos** cada arista de costo negativo (usamos toda su capacidad y cobramos ese costo de inmediato). La reemplazamos por su inversa con costo positivo ("deshacer").
+2. Esto deja **excesos** y **déficits** en los vértices, que conectamos con un súper origen y un súper destino.
+3. Resolvemos un flujo de costo mínimo para reparar los excesos. Ahora **todas** las aristas residuales tienen costo $\ge 0$.
 
 La respuesta es el costo de lo saturado más el costo del flujo de reparación.
 
@@ -52,7 +52,7 @@ La respuesta es el costo de lo saturado más el costo del flujo de reparación.
 
 ### Flujo de costo mínimo
 
-**Problema.** Una red con capacidades y costos por unidad, un origen $s$ y un destino $t$. Imprimir el flujo máximo y su costo mínimo.
+**Problema.** Una red con capacidades y costos por unidad, un origen $s$ y un destino $t$. Imprima el flujo máximo y su costo mínimo.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -123,7 +123,7 @@ Comprobé el programa contra una enumeración exhaustiva de flujos enteros en 30
 
 ### Circulación de costo mínimo
 
-**Problema.** Una red con costos que pueden ser negativos y sin origen ni destino. Imprimir el costo mínimo de una circulación (0 si no conviene mover nada).
+**Problema.** Una red con costos que pueden ser negativos y sin origen ni destino. Imprima el costo mínimo de una circulación (0 si no conviene mover nada).
 
 ```cpp
 #include <bits/stdc++.h>
@@ -209,7 +209,7 @@ Comprobé el programa contra una enumeración exhaustiva de circulaciones en 300
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -227,12 +227,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Anti-Palindromize](https://codeforces.com/problemset/problem/884/F) | Codeforces 884F | 2500 | flujos, grafos, voraz <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Dijkstra sin potenciales** sobre aristas inversas de costo negativo: da caminos incorrectos.
 - **Olvidar el costo $-c$ en la arista inversa**.
 - **Usar `int` para el costo total**: capacidad × costo × caminos desborda con facilidad.
-- **Ciclos de costo negativo en la red inicial**: los caminos mínimos sucesivos no los eliminan; usa la transformación de circulación.
-- **SPFA en el peor caso**: existen redes que lo hacen exponencial en teoría; si los límites son altos, usa Dijkstra con potenciales.
+- **Ciclos de costo negativo en la red inicial**: los caminos mínimos sucesivos no los eliminan; usemos la transformación de circulación.
+- **SPFA en el peor caso**: existen redes que lo hacen exponencial en teoría; si los límites son altos, usemos Dijkstra con potenciales.

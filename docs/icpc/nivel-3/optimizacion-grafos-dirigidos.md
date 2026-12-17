@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Ciclo de promedio mínimo y arborescencia de costo mínimo
 
 !!! abstract "En una frase"
-    **Karp** encuentra el ciclo de menor costo promedio con una DP sobre "caminos de exactamente $k$ aristas"; **Chu-Liu/Edmonds** construye el árbol dirigido de costo mínimo desde una raíz, contrayendo ciclos.
+    Con **Karp** encontramos el ciclo de menor costo promedio usando una DP sobre "caminos de exactamente $k$ aristas"; con **Chu-Liu/Edmonds** construimos el árbol dirigido de costo mínimo desde una raíz, contrayendo ciclos.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 ## Intuición
 
 - En un grafo dirigido con costos, ¿qué ciclo da el menor costo **por arista**? Es un problema típico de "mejor ritmo sostenible" (un robot que repite un ciclo para siempre).
-- Kruskal sirve para árboles **no dirigidos**. Si las aristas tienen dirección y el árbol debe partir de una raíz, Kruskal falla: hace falta otro algoritmo.
+- Kruskal sirve para árboles **no dirigidos**. Si las aristas tienen dirección y el árbol debe partir de una raíz, Kruskal falla y necesitamos otro algoritmo.
 
 ## Concepto
 
@@ -29,18 +29,18 @@ Sea $d_k(v)$ el costo mínimo de un camino de **exactamente** $k$ aristas que te
 
 $$\mu^* = \min_{v} \max_{0 \le k < n} \frac{d_n(v) - d_k(v)}{n - k}$$
 
-sobre los $v$ con $d_n(v)$ finito. Se calcula la tabla $d$ en $O(nm)$. Si ningún vértice tiene $d_n$ finito, el grafo es acíclico.
+sobre los $v$ con $d_n(v)$ finito. Calculamos la tabla $d$ en $O(nm)$. Si ningún vértice tiene $d_n$ finito, el grafo es acíclico.
 
 !!! note "Si piden maximizar"
-    Cambia el signo de los costos y niega el resultado. Con costos fraccionarios o para saber **cuál** es el ciclo, se usa búsqueda binaria sobre $\mu$ con Bellman-Ford: ¿hay un ciclo negativo si resto $\mu$ a cada arista?
+    Cambiamos el signo de los costos y negamos el resultado. Con costos fraccionarios o para saber **cuál** es el ciclo, usamos búsqueda binaria sobre $\mu$ con Bellman-Ford: ¿hay un ciclo negativo si resto $\mu$ a cada arista?
 
 ### Arborescencia mínima (Chu-Liu/Edmonds)
 
-Dada una raíz $r$, buscar un conjunto de aristas donde **cada vértice distinto de $r$** tiene exactamente una arista de entrada y todos son alcanzables desde $r$, con el menor costo.
+Dada una raíz $r$, buscamos un conjunto de aristas donde **cada vértice distinto de $r$** tiene exactamente una arista de entrada y todos son alcanzables desde $r$, con el menor costo.
 
-1. Para cada vértice $v \ne r$, elige su arista de entrada **más barata**.
-2. Si esas aristas **no forman ciclos**, ya es la respuesta.
-3. Si forman un ciclo, **contráelo** a un solo vértice. Las aristas que entran al ciclo por $v$ ahora cuestan $w - \text{entra}[v]$ (se descuenta la arista del ciclo que se reemplaza). Repite.
+1. Para cada vértice $v \ne r$, elegimos su arista de entrada **más barata**.
+2. Si esas aristas **no forman ciclos**, ya tenemos la respuesta.
+3. Si forman un ciclo, lo **contraemos** a un solo vértice. Las aristas que entran al ciclo por $v$ ahora cuestan $w - \text{entra}[v]$ (descontamos la arista del ciclo que se reemplaza). Repetimos.
 
 Con $O(n)$ contracciones, cada una de $O(m)$, el total es $O(nm)$. Si algún vértice no tiene aristas de entrada, no existe la arborescencia.
 
@@ -48,7 +48,7 @@ Con $O(n)$ contracciones, cada una de $O(m)$, el total es $O(nm)$. Si algún vé
 
 ### Ciclo de promedio mínimo
 
-**Problema.** Un grafo dirigido con costos (posiblemente negativos); imprimir el menor promedio de costo por arista entre todos los ciclos, o `SIN CICLO`.
+**Problema.** Un grafo dirigido con costos (posiblemente negativos); imprima el menor promedio de costo por arista entre todos los ciclos, o `SIN CICLO`.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -88,7 +88,7 @@ Lo comprobé contra la enumeración de todos los ciclos simples en 300 grafos pe
 
 ### Arborescencia mínima
 
-**Problema.** Dado un grafo dirigido con costos, una raíz y $m$ aristas, imprimir el costo mínimo de una arborescencia con esa raíz, o $-1$ si no existe.
+**Problema.** Dado un grafo dirigido con costos, una raíz y $m$ aristas, imprima el costo mínimo de una arborescencia con esa raíz, o $-1$ si no existe.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -152,7 +152,7 @@ Lo comprobé contra una búsqueda exhaustiva sobre todas las elecciones de arist
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -170,12 +170,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [The Classic Problem](https://codeforces.com/problemset/problem/464/E) | Codeforces 464E | 3000 | estructuras de datos, grafos, caminos mínimos <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Aplicar Kruskal a un grafo dirigido**: ignora las direcciones y produce un resultado inválido.
 - **No descontar `entra[v]`** al contraer ciclos en Edmonds: se paga dos veces la arista que se reemplaza.
-- **Dividir enteros en Karp**: calcula el promedio como `double` (o como fracción).
+- **Dividir enteros en Karp**: calculemos el promedio como `double` (o como fracción).
 - **Olvidar el caso sin ciclo** en Karp: $d_n(v)$ infinito en todos los vértices.
-- **Raíz no alcanzable**: si algún vértice no tiene arista de entrada tras contraer, devuelve $-1$.
+- **Raíz no alcanzable**: si algún vértice no tiene arista de entrada tras contraer, devolvemos $-1$.

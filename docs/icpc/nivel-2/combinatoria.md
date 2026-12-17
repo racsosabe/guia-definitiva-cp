@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo (división modular)"
 # Combinatoria con factoriales e inversos
 
 !!! abstract "En una frase"
-    Calcular coeficientes binomiales enormes módulo un primo, respondiendo cada consulta en $O(1)$.
+    Calculamos coeficientes binomiales enormes módulo un primo, y respondemos cada consulta en $O(1)$.
 
 !!! warning "Este tema NO está en el sílabo de la IOI"
     Esta técnica depende de la **división modular**, que el sílabo de la IOI excluye. El conteo que sí está en el sílabo (factoriales, binomiales, triángulo de Pascal, inclusión-exclusión) está en [Conteo básico](conteo.md). Esta página sirve para el ICPC y Codeforces.
@@ -29,11 +29,11 @@ silabo: "Fuera del sílabo (división modular)"
 | Ordenar $n$ elementos con repetidos (cantidades $c_1, c_2, \dots$) | $\dfrac{n!}{c_1!\,c_2!\cdots}$ |
 | Repartir $n$ objetos iguales entre $k$ personas | $\dbinom{n+k-1}{k-1}$ |
 
-Como las respuestas son enormes, se piden módulo $p = 10^9 + 7$. La división se hace con el **inverso modular** (ver [Inverso modular](inverso-modular.md)):
+Como las respuestas son enormes, nos las piden módulo $p = 10^9 + 7$. La división la hacemos con el **inverso modular** (ver [Inverso modular](inverso-modular.md)):
 
 $$\frac{a}{b} \equiv a \cdot b^{\,p-2} \pmod p$$
 
-**Precalcular una vez:**
+**Precalculamos una vez:**
 
 1. `fact[i]` $= i! \bmod p$ para $i$ hasta $N$.
 2. `inv_fact[N]` $= N!^{\,p-2} \bmod p$ y luego `inv_fact[i-1]` $=$ `inv_fact[i]` $\cdot\, i \bmod p$.
@@ -41,7 +41,7 @@ $$\frac{a}{b} \equiv a \cdot b^{\,p-2} \pmod p$$
 
 ## Ejemplo resuelto
 
-**Problema.** Responder $q$ consultas `a b`: calcular $\binom{a}{b} \bmod (10^9 + 7)$, con $a \le 10^6$.
+**Problema.** Responda $q$ consultas `a b`: calcule $\binom{a}{b} \bmod (10^9 + 7)$, con $a \le 10^6$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -83,11 +83,11 @@ int main() {
 }
 ```
 
-Preparación: $O(N)$. Cada consulta: $O(1)$. Para $\binom{5}{2}$ imprime `10`.
+Preparación: $O(N)$. Cada consulta: $O(1)$. Para $\binom{5}{2}$, el programa imprime `10`.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -106,7 +106,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Calcular $n!$ sin módulo y desbordar.
+- Calcular $n!$ sin módulo y desbordar: ten cuidado con el overflow.
 - Multiplicar tres números sin aplicar `% MOD` entre cada producto.
 - Calcular el inverso de cada factorial por separado con potencia rápida: es $O(N \log \text{MOD})$; el truco de ir hacia atrás es $O(N)$.
 - No tratar el caso $b > a$ (la respuesta es 0).

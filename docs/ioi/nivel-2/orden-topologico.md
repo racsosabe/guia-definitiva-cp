@@ -20,14 +20,14 @@ silabo: "DS5, AL3a"
 
 ## Intuición
 
-Para llevar los cursos de una malla, algunos tienen prerrequisitos. Un **orden topológico** es una secuencia en la que nunca llevas un curso antes de sus prerrequisitos. Existe si y solo si no hay ciclos.
+Pensemos en los cursos de una malla, donde algunos tienen prerrequisitos. Un **orden topológico** es una secuencia en la que nunca llevamos un curso antes de sus prerrequisitos, y existe si y solo si no hay ciclos.
 
 ## Concepto
 
-**Algoritmo de Kahn.** Cuenta para cada nodo cuántos prerrequisitos le faltan (grado de entrada).
+**Algoritmo de Kahn.** Contamos para cada nodo cuántos prerrequisitos le faltan (grado de entrada).
 
-1. Mete en una cola todos los nodos con grado de entrada 0.
-2. Saca un nodo, agrégalo al orden y resta 1 al grado de cada nodo al que apunta.
+1. Metemos en una cola todos los nodos con grado de entrada 0.
+2. Sacamos un nodo, lo agregamos al orden y restamos 1 al grado de cada nodo al que apunta.
 3. Los que lleguen a 0 entran a la cola.
 4. Si al final el orden no tiene los $n$ nodos, **hay un ciclo**.
 
@@ -35,7 +35,7 @@ Complejidad: $O(n + m)$.
 
 ## Ejemplo resuelto
 
-**Problema.** Hay $n$ cursos y $m$ pares `a b` que significan "el curso $a$ es prerrequisito de $b$". Imprimir un orden válido para llevarlos, o `IMPOSSIBLE` si no existe.
+**Problema.** Hay $n$ cursos y $m$ pares `a b` que significan "el curso $a$ es prerrequisito de $b$". Imprima un orden válido para llevarlos, o `IMPOSSIBLE` si no existe.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -80,11 +80,11 @@ int main() {
 
 ## Aplicación: DP sobre un DAG
 
-Con el orden topológico puedes calcular, por ejemplo, el camino más largo o la cantidad de caminos: procesas los nodos en ese orden y cada nodo ya tiene resueltos a todos sus predecesores.
+Con el orden topológico podemos calcular, por ejemplo, el camino más largo o la cantidad de caminos: procesamos los nodos en ese orden y cada nodo ya tiene resueltos a todos sus predecesores.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|

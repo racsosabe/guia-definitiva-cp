@@ -9,7 +9,7 @@ silabo: "AL2, PF4"
 # Fuerza bruta y backtracking
 
 !!! abstract "En una frase"
-    Probar todas las posibilidades cuando $n$ es pequeño, y descartar pronto las ramas que ya no pueden llevar a una solución.
+    Probamos todas las posibilidades cuando $n$ es pequeño, y descartamos pronto las ramas que ya no pueden llevar a una solución.
 
 ## Qué cubre
 
@@ -19,12 +19,14 @@ silabo: "AL2, PF4"
 
 ## Intuición
 
-Si el enunciado dice $n \le 20$, probablemente se espera revisar los $2^n$ subconjuntos (unos $10^6$). Si dice $n \le 10$, las $n!$ permutaciones (unos $3.6 \times 10^6$). Los límites chicos son la pista de que la fuerza bruta es el camino.
+Si el enunciado dice $n \le 20$, probablemente podemos revisar los $2^n$ subconjuntos (unos $10^6$). Si dice $n \le 10$, las $n!$ permutaciones (unos $3.6 \times 10^6$). Notemos que los límites chicos son la pista de que la fuerza bruta es el camino.
 
 !!! tip "En la OPI"
-    La fuerza bruta es la primera subtarea de casi todos los problemas. Dominarla da puntos aunque no veas la solución completa.
+    La fuerza bruta es la primera subtarea de casi todos los problemas. Dominarla nos da puntos aunque no veamos la solución completa.
 
 ## Concepto
+
+Veamos las tres herramientas que más vamos a usar.
 
 **Subconjuntos con máscara.** Cada número de `0` a $2^n - 1$ representa un subconjunto: el bit $i$ encendido significa "tomo el elemento $i$".
 
@@ -45,13 +47,13 @@ do {
 } while (next_permutation(a.begin(), a.end()));
 ```
 
-**Backtracking.** Construyes la solución elemento a elemento y **abandonas** una rama apenas se rompe una condición. Por ejemplo, al colocar reinas en un tablero, no sigues si dos ya se atacan.
+**Backtracking.** Construimos la solución elemento a elemento y **abandonamos** una rama apenas se rompe una condición. Por ejemplo, al colocar reinas en un tablero, no seguimos si dos ya se atacan.
 
 ## Ejemplo resuelto
 
-**Problema.** Hay $n \le 20$ manzanas con pesos dados. Repártelas en dos grupos para que la diferencia de pesos sea la mínima posible.
+**Problema.** Hay $n \le 20$ manzanas con pesos dados. Repártalas en dos grupos para que la diferencia de pesos sea la mínima posible.
 
-**Idea.** Prueba los $2^n$ subconjuntos. Si el grupo A pesa $s$ y el total es $T$, el grupo B pesa $T - s$ y la diferencia es $\lvert T - 2s \rvert$.
+**Idea.** Probemos los $2^n$ subconjuntos. Si el grupo A pesa $s$ y el total es $T$, el grupo B pesa $T - s$ y la diferencia es $\lvert T - 2s \rvert$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -83,7 +85,7 @@ Complejidad: $O(2^n \cdot n)$, unos $2 \times 10^7$ pasos con $n = 20$.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -102,7 +104,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Calcular el costo de antemano: $2^n$ con $n = 30$ ya son mil millones.
-- Olvidar ordenar antes de usar `next_permutation` y perder permutaciones.
-- Usar `1 << n` con $n \ge 31$: se desborda. Usa `1LL << n`.
+- No calcular el costo de antemano: $2^n$ con $n = 30$ ya son mil millones.
+- Olvidar ordenar antes de usar `next_permutation`, con lo que perdemos permutaciones.
+- Usar `1 << n` con $n \ge 31$: hay overflow. Usa `1LL << n`.
 - Backtracking sin poda: es equivalente a la fuerza bruta completa.

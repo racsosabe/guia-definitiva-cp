@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # DP de dígitos
 
 !!! abstract "En una frase"
-    Para contar cuántos números de un rango cumplen una propiedad de sus **dígitos**, se arma el número dígito a dígito con una DP cuyo estado incluye si el prefijo sigue **pegado** al límite superior.
+    Para contar cuántos números de un rango cumplen una propiedad de sus **dígitos**, armamos el número dígito a dígito con una DP cuyo estado incluye si el prefijo sigue **pegado** al límite superior.
 
 ## Qué cubre
 
@@ -19,20 +19,20 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-"¿Cuántos números entre $1$ y $10^{18}$ tienen suma de dígitos múltiplo de $7$?" No se pueden recorrer. Pero un número es una **cadena de a lo sumo 18 dígitos**, y la propiedad depende de pocos datos de esa cadena. Se decide dígito a dígito, de izquierda a derecha, **sin pasarse** del límite $N$.
+"¿Cuántos números entre $1$ y $10^{18}$ tienen suma de dígitos múltiplo de $7$?" No podemos recorrerlos todos. Pero un número es una **cadena de a lo sumo 18 dígitos**, y la propiedad depende de pocos datos de esa cadena. Entonces decidimos dígito a dígito, de izquierda a derecha, **sin pasarnos** del límite $N$.
 
 ## Concepto
 
 Sea $N$ con dígitos $d_0 d_1 \dots d_{k-1}$. Al construir $x \le N$:
 
 - Mientras los dígitos puestos **igualen** el prefijo de $N$ (estado "pegado"), el siguiente dígito no puede superar $d_{pos}$.
-- En cuanto se pone un dígito **menor** que el de $N$, el resto es libre (0 a 9): se "despega" y ya no importa $N$.
+- En cuanto ponemos un dígito **menor** que el de $N$, el resto es libre (0 a 9): nos "despegamos" y ya no importa $N$.
 
 El estado es:
 
 $$\text{f}(\text{pos},\; \text{resumen},\; \text{pegado})$$
 
-y se memoriza solo lo necesario. Con 18 posiciones, a lo sumo unos cientos de valores de resumen y 2 de `pegado`, son miles de estados.
+y memorizamos solo lo necesario. Con 18 posiciones, a lo sumo unos cientos de valores de resumen y 2 de `pegado`, tenemos miles de estados.
 
 **Elegir el resumen.** Lo mínimo para decidir al final si el número sirve:
 
@@ -44,7 +44,7 @@ y se memoriza solo lo necesario. Con 18 posiciones, a lo sumo unos cientos de va
 | sin dígitos repetidos | máscara de 10 bits |
 
 !!! note "Ceros a la izquierda"
-    Si la propiedad depende de **dónde empieza** el número (por ejemplo, "último dígito distinto del anterior"), los ceros iniciales cuentan como dígitos y estropean el resultado. Agrega un indicador "ya empezó" al estado.
+    Si la propiedad depende de **dónde empieza** el número (por ejemplo, "último dígito distinto del anterior"), los ceros iniciales cuentan como dígitos y estropean el resultado. Agreguemos un indicador "ya empezó" al estado.
 
 ## Ejemplo resuelto
 
@@ -91,7 +91,7 @@ El recorrido por posiciones con `justo` es la DP; `contar(R) - contar(L - 1)` re
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -109,7 +109,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Another Filling the Grid](https://codeforces.com/problemset/problem/1228/E) | Codeforces 1228E | 2300 | combinatoria, DP, matemática <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 

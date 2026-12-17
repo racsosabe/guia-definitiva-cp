@@ -1,10 +1,10 @@
 # Nivel 3 · Temas avanzados
 
-**Meta:** resolver los problemas difíciles de una Fase 2 y sacar puntaje parcial incluso en los que no dominas.
+**Meta:** resolver los problemas difíciles de una Fase 2 y sacar puntaje parcial incluso en los que no dominamos.
 
-**En el sílabo de la IOI:** AL3a, AL3b, AL10 y DS5. Mira la [cobertura completa](../silabo.md).
+**En el sílabo de la IOI:** AL3a, AL3b, AL10 y DS5. Podemos ver la [cobertura completa](../silabo.md).
 
-**Duración:** continua. Este nivel no se "termina": se sigue entrenando mientras compites.
+**Duración:** continua. Este nivel no se "termina": seguimos entrenando mientras competimos.
 
 ## Temas de este nivel
 
@@ -61,4 +61,4 @@
 - [ ] Escribes de memoria tus estructuras de datos más usadas, sin errores (en la IOI no hay código preparado)
 - [ ] Puedes dar una charla de 10 minutos sobre un tema a alguien del nivel 1
 
-Seguir creciendo ya depende de competir seguido. Mira [Rutina y upsolving](../../entrenar.md) y [Recursos](../../recursos.md).
+Seguir creciendo ya depende de competir seguido. Para eso, podemos revisar [Rutina y upsolving](../../entrenar.md) y [Recursos](../../recursos.md).

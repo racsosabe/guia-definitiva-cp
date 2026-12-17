@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Factorización con *Pollard's rho*
 
 !!! abstract "En una frase"
-    Para factorizar un número de hasta $10^{18}$ no se pueden probar todos los divisores hasta $\sqrt{n}$; *Pollard's rho* encuentra un factor en unos $O(n^{1/4})$ pasos usando una sucesión pseudoaleatoria que termina en un ciclo.
+    Para factorizar un número de hasta $10^{18}$ no podemos probar todos los divisores hasta $\sqrt{n}$; con *Pollard's rho* encontramos un factor en unos $O(n^{1/4})$ pasos usando una sucesión pseudoaleatoria que termina en un ciclo.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Probar divisores hasta $\sqrt{n}$ cuesta $10^9$ operaciones con $n = 10^{18}$. Pero si $n = p\,q$, existe una forma de **encontrar $p$ sin saber cuál es**: genera números pseudoaleatorios módulo $n$ y espera a que dos coincidan **módulo $p$** (sin coincidir módulo $n$). Entonces su diferencia es múltiplo de $p$, y `gcd(diferencia, n)` revela $p$.
+Probar divisores hasta $\sqrt{n}$ cuesta $10^9$ operaciones con $n = 10^{18}$. Pero si $n = p\,q$, existe una forma de **encontrar $p$ sin saber cuál es**: generamos números pseudoaleatorios módulo $n$ y esperamos a que dos coincidan **módulo $p$** (sin coincidir módulo $n$). Entonces su diferencia es múltiplo de $p$, y `gcd(diferencia, n)` revela $p$.
 
 Por la paradoja del cumpleaños, hacen falta unos $\sqrt{p}$ números para que dos coincidan módulo $p$: si $p \le \sqrt{n}$ son unos $n^{1/4}$ pasos.
 
@@ -27,19 +27,19 @@ Por la paradoja del cumpleaños, hacen falta unos $\sqrt{p}$ números para que d
 
 La sucesión $x_{i+1} = (x_i^2 + c) \bmod n$ es determinista, así que tarde o temprano **se repite** y entra en un ciclo (la forma de la letra griega $\rho$). Módulo $p$ el ciclo es más corto que módulo $n$.
 
-**Floyd.** Se avanza $x$ un paso y $y$ dos pasos en cada vuelta. Cuando $x \equiv y \pmod p$, `gcd(|x - y|, n)` es un múltiplo de $p$. Si el `gcd` es $n$, ambos factores se cerraron a la vez: se reintenta con otro $c$.
+**Floyd.** Avanzamos $x$ un paso y $y$ dos pasos en cada vuelta. Cuando $x \equiv y \pmod p$, `gcd(|x - y|, n)` es un múltiplo de $p$. Si el `gcd` es $n$, ambos factores se cerraron a la vez, y reintentamos con otro $c$.
 
 **Factorización completa.**
 
-1. Quita los factores pequeños por división directa.
-2. Si $n$ es primo (**Miller-Rabin**), termina.
-3. Si no, `rho(n)` da un divisor $d$; factoriza $d$ y $n / d$ recursivamente.
+1. Quitamos los factores pequeños por división directa.
+2. Si $n$ es primo (**Miller-Rabin**), terminamos.
+3. Si no, `rho(n)` nos da un divisor $d$; factorizamos $d$ y $n / d$ recursivamente.
 
-Las multiplicaciones modulares usan `__int128`.
+Las multiplicaciones modulares las hacemos con `__int128`.
 
 ## Ejemplo resuelto
 
-**Problema.** Para cada uno de $q$ números ($< 2^{64}$), imprimir su factorización en primos, en orden creciente.
+**Problema.** Para cada uno de $q$ números ($< 2^{64}$), imprima su factorización en primos, en orden creciente.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -126,7 +126,7 @@ Comparé el resultado con la factorización por división directa en los primero
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -144,12 +144,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Two Arithmetic Progressions](https://codeforces.com/problemset/problem/710/D) | Codeforces 710D | 2500 | matemática, teoría de números <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **No probar la primalidad primero**: *rho* sobre un primo no termina (el `gcd` siempre es $n$).
-- **`gcd` igual a $n$**: no es un fallo; hay que reintentar con otra constante $c$ (o semilla).
+- **`gcd` igual a $n$**: no es un fallo; tenemos que reintentar con otra constante $c$ (o semilla).
 - **Multiplicar sin `__int128`** cuando $n > 2^{32}$: se desborda.
-- **Números pares**: `rho` no funciona bien con $n$ par; quita los factores 2 antes.
+- **Números pares**: `rho` no funciona bien con $n$ par; quitemos los factores 2 antes.
 - **Usarlo para muchos números pequeños**: para $n \le 10^7$ una criba de menor primo es más rápida y simple.

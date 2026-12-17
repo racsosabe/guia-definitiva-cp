@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Árbol de Gomory-Hu
 
 !!! abstract "En una frase"
-    El **árbol de Gomory-Hu** resume **todos los cortes mínimos** de un grafo no dirigido en un árbol de $n$ vértices: el corte mínimo entre $u$ y $v$ es el **mínimo de los pesos del camino** entre ellos, y se construye con solo $n - 1$ flujos máximos.
+    El **árbol de Gomory-Hu** resume **todos los cortes mínimos** de un grafo no dirigido en un árbol de $n$ vértices: el corte mínimo entre $u$ y $v$ es el **mínimo de los pesos del camino** entre ellos, y lo construimos con solo $n - 1$ flujos máximos.
 
 ## Qué cubre
 
@@ -19,18 +19,18 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Para un grafo con capacidades en sus aristas, hay $\binom{n}{2}$ pares de vértices, cada uno con su corte mínimo. Parece que habría que calcular todos. Pero **muchos cortes se comparten**: dos pares distintos pueden tener el mismo corte mínimo. El árbol de Gomory-Hu captura esa estructura con $n - 1$ aristas.
+Para un grafo con capacidades en sus aristas, hay $\binom{n}{2}$ pares de vértices, cada uno con su corte mínimo. Parece que tendríamos que calcular todos, ¿verdad? Pero **muchos cortes se comparten**: dos pares distintos pueden tener el mismo corte mínimo. El árbol de Gomory-Hu captura esa estructura con $n - 1$ aristas.
 
 ## Concepto
 
 **Propiedad.** Existe un árbol $T$ sobre los mismos vértices tal que, para todo par $(u, v)$, el valor del flujo máximo $u \to v$ en el grafo original es el **mínimo peso** de las aristas del camino $u$–$v$ en $T$. Más aún, cada arista del árbol representa un corte mínimo real del grafo.
 
-**Algoritmo de Gusfield** (el más sencillo): empieza con todos los vértices apuntando a la raíz 0 como padre. Para cada $i = 1 \dots n - 1$:
+**Algoritmo de Gusfield** (el más sencillo): empezamos con todos los vértices apuntando a la raíz 0 como padre. Para cada $i = 1 \dots n - 1$:
 
-1. Calcula el flujo máximo entre $i$ y `padre[i]`; ese valor es el peso de la arista del árbol.
-2. Mira el **lado de $i$** del corte mínimo. Todo $j > i$ que esté de ese lado y tenga el mismo padre que $i$, pasa a tener a $i$ como padre.
+1. Calculamos el flujo máximo entre $i$ y `padre[i]`; ese valor es el peso de la arista del árbol.
+2. Miramos el **lado de $i$** del corte mínimo. Todo $j > i$ que esté de ese lado y tenga el mismo padre que $i$ pasa a tener a $i$ como padre.
 
-Se hacen $n - 1$ flujos: con Dinic, $O(n \cdot \text{flujo})$.
+Hacemos $n - 1$ flujos: con Dinic, $O(n \cdot \text{flujo})$.
 
 **Usos.**
 
@@ -40,7 +40,7 @@ Se hacen $n - 1$ flujos: con Dinic, $O(n \cdot \text{flujo})$.
 
 ## Ejemplo resuelto
 
-**Problema.** Un grafo no dirigido con capacidades y $q$ consultas $(u, v)$. Imprimir el flujo máximo (corte mínimo) para cada una.
+**Problema.** Un grafo no dirigido con capacidades y $q$ consultas $(u, v)$. Imprima el flujo máximo (corte mínimo) para cada una.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -136,11 +136,11 @@ int main() {
 }
 ```
 
-Comprobé el programa contra un flujo máximo directo por consulta en 300 grafos aleatorios pequeños. La respuesta por consulta se calcula recorriendo el árbol; para muchas consultas, precalcula la tabla de mínimos.
+Comprobé el programa contra un flujo máximo directo por consulta en 300 grafos aleatorios pequeños. La respuesta por consulta se calcula recorriendo el árbol; para muchas consultas, precalculamos la tabla de mínimos.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -158,7 +158,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Tourists](https://codeforces.com/problemset/problem/487/E) | Codeforces 487E | 3200 | estructuras de datos, DFS, grafos, árboles <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
@@ -166,4 +166,4 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 - **Capacidades de las aristas inversas mal puestas**: en una arista no dirigida de capacidad $c$, ambos sentidos tienen $c$.
 - **Leer mal el lado del corte**: debe ser el conjunto alcanzable desde $i$ **tras** el último flujo, no el de $s$ original en cualquier etapa.
 - **Olvidar que los pesos son flujos entre pares específicos**: no son la capacidad de la arista original.
-- **Intentar el algoritmo cuando $n$ es muy grande** y los flujos son costosos: busca una condición adicional (grafos planares, capacidades pequeñas).
+- **Intentar el algoritmo cuando $n$ es muy grande** y los flujos son costosos: busquemos una condición adicional (grafos planares, capacidades pequeñas).

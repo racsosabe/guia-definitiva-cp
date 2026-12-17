@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # DP: reconstruir la solución, ahorrar memoria y *subset sum* con `bitset`
 
 !!! abstract "En una frase"
-    La tabla de DP casi siempre da **cuánto** vale la mejor solución; para saber **cuál** es, se guarda una decisión por estado y se recorre hacia atrás, y si la memoria sobra se conservan solo las filas que hacen falta.
+    La tabla de DP casi siempre da **cuánto** vale la mejor solución; para saber **cuál** es, guardamos una decisión por estado y recorremos hacia atrás, y si la memoria no alcanza, conservamos solo las filas que hacen falta.
 
 ## Qué cubre
 
@@ -22,30 +22,30 @@ silabo: "Fuera del sílabo"
 Los problemas de DP piden dos tipos de respuesta:
 
 - **Valor**: "¿cuál es el mínimo de monedas?". Basta la tabla.
-- **Solución**: "imprime las monedas". Hay que saber **qué decisión** llevó a cada estado.
+- **Solución**: "imprima las monedas". Tenemos que saber **qué decisión** llevó a cada estado.
 
-Y a veces la tabla no cabe en memoria: $5000 \times 5000$ enteros son 100 MB. Pero si cada fila solo usa la anterior, no hace falta guardarlas todas.
+Y a veces la tabla no cabe en memoria: $5000 \times 5000$ enteros son 100 MB. Pero, ¿y si cada fila solo usa la anterior? Entonces no hace falta guardarlas todas.
 
 ## Concepto
 
 ### Recuperar la solución
 
-Dos formas, equivalentes:
+Veamos dos formas, equivalentes:
 
-1. **Guardar la decisión** en cada estado (`ultima[s]` = la moneda con la que se llegó a $s$) y retroceder desde el estado final.
-2. **No guardar nada** y, al retroceder, volver a probar las transiciones: se pregunta "¿qué opción da exactamente `dp[estado]`?". Ahorra memoria, a costa de tiempo.
+1. **Guardar la decisión** en cada estado (`ultima[s]` = la moneda con la que llegamos a $s$) y retroceder desde el estado final.
+2. **No guardar nada** y, al retroceder, volver a probar las transiciones: nos preguntamos "¿qué opción da exactamente `dp[estado]`?". Ahorramos memoria, a costa de tiempo.
 
-Para empates, cualquier opción vale, salvo que el problema pida la **lexicográficamente menor**; entonces conviene calcular la DP "desde el final" para decidir de adelante hacia atrás.
+Si hay empates, cualquier opción vale, salvo que el problema pida la **lexicográficamente menor**; entonces conviene calcular la DP "desde el final" para decidir de adelante hacia atrás.
 
 ### Ahorrar memoria
 
-- **Dos filas** (como en LCS): si `dp[i][j]` solo usa la fila `i - 1` y la `i`, se alternan dos arreglos.
-- **Una fila** (mochila 0/1): si recorres el peso **de mayor a menor**, `dp[w] = max(dp[w], dp[w - p] + v)` usa los valores del paso anterior sin pisarlos.
-- **Qué se pierde**: sin la tabla completa no puedes retroceder para reconstruir. La técnica de **Hirschberg** reconstruye una solución de LCS con memoria lineal dividiendo el problema a la mitad (el costo en tiempo se duplica).
+- **Dos filas** (como en LCS): si `dp[i][j]` solo usa la fila `i - 1` y la `i`, alternamos dos arreglos.
+- **Una fila** (mochila 0/1): si recorremos el peso **de mayor a menor**, `dp[w] = max(dp[w], dp[w - p] + v)` usa los valores del paso anterior sin pisarlos.
+- **Qué se pierde**: sin la tabla completa no podemos retroceder para reconstruir. Para eso existe la técnica de **Hirschberg**, que reconstruye una solución de LCS con memoria lineal dividiendo el problema a la mitad (a costa de duplicar el tiempo).
 
 ### *Subset sum* con `bitset`
 
-¿Qué sumas se pueden formar con un subconjunto de los números? Un `bitset` `posible` donde el bit $s$ indica "la suma $s$ se puede formar". Al agregar $x$, las sumas nuevas son las anteriores desplazadas $x$ posiciones:
+¿Qué sumas podemos formar con un subconjunto de los números? Usamos un `bitset` `posible` donde el bit $s$ indica "la suma $s$ se puede formar". Al agregar $x$, las sumas nuevas son las anteriores desplazadas $x$ posiciones:
 
 ```cpp
 posible |= posible << x;
@@ -57,7 +57,7 @@ Es una sola operación sobre palabras de 64 bits: $O(S / 64)$ por número, en lu
 
 ### Monedas, con las monedas usadas
 
-**Problema.** Con monedas de valores dados (cantidad ilimitada), formar el monto $T$ con el mínimo de monedas e imprimir cuáles.
+**Problema.** Con monedas de valores dados (cantidad ilimitada), forme el monto $T$ con el mínimo de monedas e imprima cuáles.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -114,11 +114,11 @@ int main() {
 }
 ```
 
-Dos arreglos de tamaño $|b| + 1$ en lugar de una matriz: entra incluso con $|a| = |b| = 10^4$ a 10^8 operaciones.
+Usamos dos arreglos de tamaño $|b| + 1$ en lugar de una matriz, así que entra incluso con $|a| = |b| = 10^4$ (unas $10^8$ operaciones).
 
 ### *Subset sum* con `bitset`
 
-**Problema.** Dados $n$ números, imprimir cuántas sumas positivas distintas se pueden formar con un subconjunto y cuáles son (cada suma está acotada por $10^5$).
+**Problema.** Dados $n$ números, imprima cuántas sumas positivas distintas se pueden formar con un subconjunto y cuáles son (cada suma está acotada por $10^5$).
 
 ```cpp
 #include <bits/stdc++.h>
@@ -146,7 +146,7 @@ int main() {
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -164,11 +164,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Earn or Unlock](https://codeforces.com/problemset/problem/1854/B) | Codeforces 1854B | 2200 | máscaras de bits, fuerza bruta, DP <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Recorrer los pesos de menor a mayor en la mochila de una fila**: el mismo objeto se usa varias veces (eso es la mochila **sin límite**, otro problema).
 - **Retroceder con una desigualdad en lugar de la igualdad** cuando se reconstruye sin guardar decisiones.
-- **`bitset` con tamaño variable**: el tamaño es una constante de compilación; declara la cota máxima.
-- **Compararlo con la DP normal**: si la suma máxima es $10^9$, el `bitset` tampoco sirve; hay que cambiar de técnica (por ejemplo, *meet in the middle*).
+- **`bitset` con tamaño variable**: el tamaño es una constante de compilación; declaremos la cota máxima.
+- **Compararlo con la DP normal**: si la suma máxima es $10^9$, el `bitset` tampoco sirve; tenemos que cambiar de técnica (por ejemplo, *meet in the middle*).

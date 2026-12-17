@@ -19,24 +19,24 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-En un grafo bipartito, buscar un camino aumentante con BFS funciona porque un vértice solo puede tener una "paridad" (nivel par o impar). En un grafo general, un ciclo **impar** hace que un mismo vértice sea alcanzable por un camino par **y** otro impar, y la búsqueda queda ciega. La salida: tratar todo el ciclo como **un solo super-vértice**.
+En un grafo bipartito, buscar un camino aumentante con BFS funciona porque un vértice solo puede tener una "paridad" (nivel par o impar). En un grafo general, un ciclo **impar** hace que un mismo vértice sea alcanzable por un camino par **y** otro impar, y la búsqueda queda ciega. La salida es tratar todo el ciclo como **un solo super-vértice**.
 
 ## Concepto
 
-Se busca un camino aumentante desde un vértice libre $r$, construyendo un **árbol alternante**: los vértices a distancia par desde $r$ ("externos") y los de distancia impar ("internos").
+Buscamos un camino aumentante desde un vértice libre $r$, construyendo un **árbol alternante**: los vértices a distancia par desde $r$ ("externos") y los de distancia impar ("internos").
 
-- Si desde un vértice **externo** $v$ hay una arista a un vértice libre $u$: **camino aumentante**, se invierte.
-- Si hay una arista entre dos vértices **externos** $v$ y $u$, se cerró un ciclo impar (el *blossom*). Se encuentra su base (el ancestro común más bajo en el árbol) y **todos sus vértices pasan a ser externos** con esa misma base.
-- Si lleva a un vértice no visitado, que está emparejado, se agrega a él y a su pareja al árbol.
+- Si desde un vértice **externo** $v$ hay una arista a un vértice libre $u$: **camino aumentante**, y lo invertimos.
+- Si hay una arista entre dos vértices **externos** $v$ y $u$, se cerró un ciclo impar (el *blossom*). Encontramos su base (el ancestro común más bajo en el árbol) y **todos sus vértices pasan a ser externos** con esa misma base.
+- Si lleva a un vértice no visitado, que está emparejado, lo agregamos a él y a su pareja al árbol.
 
 Cada fase cuesta $O(V^2)$ o $O(E + V\,\cdot\,\text{contracciones})$ y hay $V$ fases: $O(V^3)$ con la versión con arreglos; suficiente para $V \le 500$–$2000$ en ICPC.
 
 !!! tip "Cuándo importa"
-    Si el grafo es bipartito, usa [flujo o Kuhn](flujo-matching.md). Si no lo es (por ejemplo, "parejas de estudiantes que se llevan bien", sin sexos), necesitas esta versión. Un emparejamiento perfecto en grafos generales también se puede decidir con el **determinante de la matriz de Tutte** módulo un primo (aleatorizado), útil cuando solo piden saber si existe.
+    Si el grafo es bipartito, usemos [flujo o Kuhn](flujo-matching.md). Si no lo es (por ejemplo, "parejas de estudiantes que se llevan bien", sin sexos), necesitamos esta versión. Un emparejamiento perfecto en grafos generales también se puede decidir con el **determinante de la matriz de Tutte** módulo un primo (aleatorizado), útil cuando solo piden saber si existe.
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un grafo no dirigido, imprimir el tamaño del emparejamiento máximo y las parejas.
+**Problema.** Dado un grafo no dirigido, imprima el tamaño del emparejamiento máximo y las parejas.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -139,7 +139,7 @@ Comprobé el programa contra una búsqueda exhaustiva en 500 grafos de hasta 9 v
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -157,7 +157,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Double Sort II](https://codeforces.com/problemset/problem/1783/F) | Codeforces 1783F | 2500 | DFS, flujos, emparejamientos, grafos <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 

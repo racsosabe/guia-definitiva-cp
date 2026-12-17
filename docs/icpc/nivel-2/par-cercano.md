@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Par de puntos más cercano
 
 !!! abstract "En una frase"
-    Con divide y vencerás, el par de puntos más cercano de un conjunto se encuentra en $O(n \log n)$: se resuelve cada mitad y solo hay que revisar, en una franja estrecha alrededor de la línea divisoria, unos pocos vecinos por punto.
+    Con divide y vencerás, encontramos el par de puntos más cercano de un conjunto en $O(n \log n)$: resolvemos cada mitad y solo tenemos que revisar, en una franja estrecha alrededor de la línea divisoria, unos pocos vecinos por punto.
 
 ## Qué cubre
 
@@ -19,25 +19,25 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Con $n = 2 \cdot 10^5$ puntos, comparar todas las parejas son $2 \cdot 10^{10}$ distancias. La idea: parte los puntos por una recta vertical en dos mitades, encuentra la mejor distancia $\delta$ dentro de cada mitad, y revisa solo las parejas que **cruzan** la recta **y** podrían mejorar $\delta$.
+Con $n = 2 \cdot 10^5$ puntos, comparar todas las parejas son $2 \cdot 10^{10}$ distancias. La idea es partir los puntos por una recta vertical en dos mitades, encontrar la mejor distancia $\delta$ dentro de cada mitad, y revisar solo las parejas que **cruzan** la recta **y** podrían mejorar $\delta$.
 
 ## Concepto
 
-1. Ordena los puntos por $x$.
-2. Resuelve recursivamente la mitad izquierda y la derecha; sea $\delta$ el mejor de los dos (en distancia).
-3. Solo importan los puntos a distancia $< \delta$ de la recta: la **franja**.
-4. Ordena la franja por $y$. Cada punto solo necesita compararse con los que están a menos de $\delta$ en $y$.
+1. Ordenamos los puntos por $x$.
+2. Resolvemos recursivamente la mitad izquierda y la derecha; sea $\delta$ el mejor de los dos (en distancia).
+3. Solo nos importan los puntos a distancia $< \delta$ de la recta: la **franja**.
+4. Ordenamos la franja por $y$. Cada punto solo necesita compararse con los que están a menos de $\delta$ en $y$.
 
-**Por qué son pocos.** Para un punto de la franja, los candidatos caben en un rectángulo de $2\delta \times \delta$; como cada mitad tiene puntos a distancia $\ge \delta$ entre sí, en ese rectángulo caben **como mucho 8** (en la práctica, menos de 6). Entonces la franja se procesa en $O(n)$ y el total es $T(n) = 2T(n/2) + O(n) = O(n \log n)$.
+**Por qué son pocos.** Para un punto de la franja, los candidatos caben en un rectángulo de $2\delta \times \delta$; como cada mitad tiene puntos a distancia $\ge \delta$ entre sí, en ese rectángulo caben **como mucho 8** (en la práctica, menos de 6). Entonces la franja se procesa en $O(n)$ y, con esto, el total es $T(n) = 2T(n/2) + O(n) = O(n \log n)$.
 
 Para que la fusión por $y$ no cueste $O(n \log n)$ en cada nivel, la recursión **devuelve el rango ordenado por $y$** (un *merge sort* integrado).
 
 !!! note "Trabajar con el cuadrado de la distancia"
-    Se maneja $d^2$ en enteros para evitar raíces y errores. La comparación `(x - xm)^2 < mejor` es exacta.
+    Manejamos $d^2$ en enteros para evitar raíces y errores. La comparación `(x - xm)^2 < mejor` es exacta.
 
 ## Ejemplo resuelto
 
-**Problema.** Dados $n \le 2 \cdot 10^5$ puntos de coordenadas enteras, imprimir el **cuadrado** de la distancia mínima entre dos de ellos.
+**Problema.** Dados $n \le 2 \cdot 10^5$ puntos de coordenadas enteras, imprima el **cuadrado** de la distancia mínima entre dos de ellos.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -92,7 +92,7 @@ Comparé el programa con la fuerza bruta en 500 conjuntos aleatorios (incluyendo
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -110,12 +110,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Divide Square](https://codeforces.com/problemset/problem/1401/E) | Codeforces 1401E | 2400 | estructuras de datos, geometría, implementación, ordenamiento <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Revisar todos los puntos de la franja con todos**: sin el corte por $y$ vuelve a ser $O(n^2)$ en el peor caso.
 - **No ordenar por $y$ al volver de la recursión**: el corte por $y$ solo es válido sobre una franja ordenada.
 - **Puntos con la misma $x$**: la división por posición (índice del medio) funciona; dividir por el valor de $x$ puede dejar mitades vacías.
-- **Usar `double` y comparar con una tolerancia**: aquí no hace falta; con enteros es exacto.
+- **Usar `double` y comparar con una tolerancia**: aquí no hace falta, ya que con enteros es exacto.
 - **Olvidar los puntos repetidos**: la distancia es $0$ y debe aparecer como respuesta.

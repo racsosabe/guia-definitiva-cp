@@ -3,14 +3,14 @@
 El Track IOI de esta guía sigue el **sílabo oficial de la IOI**. Esta página muestra qué parte del sílabo cubre cada tema de la guía, qué falta por escribir y qué queda fuera a propósito.
 
 !!! info "Versión del sílabo"
-    La versión vigente es la de **2025**, que según el propio documento se mantiene sin cambios para 2026 y 2027. Puedes leerla en la [página oficial de la IOI](https://ioinformatics.org/page/syllabus/12) o en la [versión mantenida por la comunidad](https://algo.sk/ioi-syllabus/), que incluye el PDF y el código fuente.
+    La versión vigente es la de **2025**, que según el propio documento se mantiene sin cambios para 2026 y 2027. Podemos leerla en la [página oficial de la IOI](https://ioinformatics.org/page/syllabus/12) o en la [versión mantenida por la comunidad](https://algo.sk/ioi-syllabus/), que incluye el PDF y el código fuente.
 
 !!! warning "El sílabo no es vinculante"
-    El sílabo describe lo que se espera que aparezca, pero el comité científico de la IOI puede aceptar un problema que no lo cumpla del todo. Úsalo como mapa, no como garantía. La OPI y la OII tampoco están obligadas a seguirlo al pie de la letra.
+    El sílabo describe lo que se espera que aparezca, pero el comité científico de la IOI puede aceptar un problema que no lo cumpla del todo. Usémoslo como mapa, no como garantía. La OPI y la OII tampoco están obligadas a seguirlo al pie de la letra.
 
 ## Las seis categorías del sílabo
 
-Cada tema del sílabo tiene una etiqueta que dice **cuánto se espera de ti**:
+Cada tema del sílabo tiene una etiqueta que dice **cuánto se espera de nosotros**:
 
 | Categoría | Qué significa |
 |---|---|
@@ -21,7 +21,7 @@ Cada tema del sílabo tiene una etiqueta que dice **cuánto se espera de ti**:
 | **Excluido, abierto a discusión** | Casi no aparece |
 | **Excluido** | No aparecerá |
 
-Esta guía cubre todo lo **incluido** y, en las páginas propias del [track ICPC](../icpc/index.md), algunos temas excluidos que sí te serán útiles para el ICPC o Codeforces. Cada página de tema muestra en su cabecera el código del sílabo que cubre.
+Esta guía cubre todo lo **incluido** y, en las páginas propias del [track ICPC](../icpc/index.md), algunos temas excluidos que sí nos serán útiles para el ICPC o Codeforces. Cada página de tema muestra en su cabecera el código del sílabo que cubre.
 
 ## Cobertura por área
 
@@ -94,12 +94,12 @@ Estos temas están **explícitamente excluidos** del sílabo. La guía no los en
 - **P y NP, computabilidad.**
 
 !!! note "Tablas hash y `unordered_map`"
-    Como las tablas hash están excluidas, los problemas de la IOI no deberían **requerirlas**. Eso no te impide usar `unordered_map` si lo prefieres, pero `map` siempre es suficiente, y es más seguro porque no se puede atacar con entradas adversas.
+    Como las tablas hash están excluidas, los problemas de la IOI no deberían **requerirlas**. Eso no nos impide usar `unordered_map` si lo preferimos, pero `map` siempre es suficiente, y es más seguro porque no se puede atacar con entradas adversas.
 
 También queda **fuera de foco** (no se espera, y rara vez aparece): algoritmos aleatorizados, heurísticas, autómatas finitos, expresiones regulares, asignación dinámica de memoria, notaciones $o$, $\Omega$ y $\Theta$, y algoritmos distribuidos, paralelos o criptográficos. En esta guía, la [*sparse table*](../icpc/nivel-2/sparse-table.md) cae en esta categoría porque el sílabo no la menciona.
 
 ## Cómo usar esta página
 
-1. Mira la columna "Dónde se cubre" y avanza por la ruta de cada [nivel](index.md).
-2. Si falta algún tema, está en el [catálogo](../temas.md#temas-por-escribir). Si quieres escribir uno, mira la [plantilla de tema](../base/plantilla-tema.md) y [cómo contribuir](../contribuir.md).
-3. Antes de una competencia, repasa la columna de **incluido, no para el enunciado**: es lo que más hace falta y menos se anuncia.
+1. Miremos la columna "Dónde se cubre" y avancemos por la ruta de cada [nivel](index.md).
+2. Si falta algún tema, está en el [catálogo](../temas.md#temas-por-escribir). Y si queremos escribir uno, miremos la [plantilla de tema](../base/plantilla-tema.md) y [cómo contribuir](../contribuir.md).
+3. Antes de una competencia, repasemos la columna de **incluido, no para el enunciado**: es lo que más hace falta y menos se anuncia.

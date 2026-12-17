@@ -9,7 +9,7 @@ silabo: "PF1, PF3"
 # Tipos de datos y desbordamiento
 
 !!! abstract "En una frase"
-    Elegir el tipo de dato correcto para que los números no se salgan de rango y la división haga lo que esperas.
+    Elegir el tipo de dato correcto para que los números no se salgan de rango y la división haga lo que esperamos.
 
 ## Qué cubre
 
@@ -23,7 +23,7 @@ silabo: "PF1, PF3"
 | Tipo | Rango aproximado | Cuándo usarlo |
 |---|---|---|
 | `int` | $\pm 2 \times 10^9$ (±2 147 483 647) | Contadores, índices, valores pequeños |
-| `long long` | $\pm 9 \times 10^{18}$ | Sumas y productos grandes; el valor por defecto si dudas |
+| `long long` | $\pm 9 \times 10^{18}$ | Sumas y productos grandes; el valor por defecto si dudamos |
 | `double` | ~15 dígitos de precisión | Medias, geometría; **no** para contar |
 | `char` | un carácter | Letras y símbolos |
 | `bool` | verdadero o falso | Marcas |
@@ -31,13 +31,13 @@ silabo: "PF1, PF3"
 !!! warning "Desbordamiento"
     Si un `int` pasa de 2 147 483 647, el resultado es incorrecto **sin avisar** (en C++ es comportamiento indefinido). La suma de dos números de $10^9$ ya no cabe en un `int`.
 
-**Regla práctica.** Si la respuesta puede pasar de $2 \times 10^9$, usa `long long` para las variables que acumulan. Si multiplicas dos `int`, convierte antes: `1LL * a * b`.
+**Regla práctica.** Si la respuesta puede pasar de $2 \times 10^9$, usemos `long long` para las variables que acumulan. Y si multiplicamos dos `int`, convirtamos antes: `1LL * a * b`.
 
-**División y módulo.** `7 / 2 = 3` (descarta la parte decimal). Con negativos, `-7 / 2 = -3` y `-7 % 2 = -1`. Para un módulo siempre positivo: `((x % m) + m) % m`.
+**División y módulo.** `7 / 2 = 3` (descarta la parte decimal). Con negativos, `-7 / 2 = -3` y `-7 % 2 = -1`. Si queremos un módulo siempre positivo, usamos `((x % m) + m) % m`.
 
 ## Ejemplo resuelto
 
-**Problema.** Dado $n$ (hasta $10^9$), calcular $1 + 2 + \dots + n$.
+**Problema.** Dado $n$ (hasta $10^9$), calcule $1 + 2 + \dots + n$.
 
 La fórmula es $\frac{n(n+1)}{2}$. Con $n = 10^9$, $n(n+1)$ es unos $10^{18}$, que **no cabe en `int`** pero sí en `long long`.
 
@@ -55,7 +55,7 @@ int main() {
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -75,6 +75,6 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 ## Errores comunes
 
 - Declarar `int` la suma que acumula muchos valores.
-- Escribir `long long x = a * b;` con $a$ y $b$ enteros: el producto ya se desbordó antes de guardarse. Usa `1LL * a * b`.
-- Comparar decimales con `==`. Usa `abs(a - b) < 1e-9`.
+- Escribir `long long x = a * b;` con $a$ y $b$ enteros: el producto ya hizo overflow antes de guardarse. Usemos `1LL * a * b`.
+- Comparar decimales con `==`. Mejor usemos `abs(a - b) < 1e-9`.
 - Olvidar que `/` entre enteros es división entera.

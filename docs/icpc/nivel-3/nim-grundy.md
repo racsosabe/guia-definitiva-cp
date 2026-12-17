@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Nim y valores de Grundy
 
 !!! abstract "En una frase"
-    En un juego **imparcial** (ambos jugadores tienen las mismas jugadas), cada posición equivale a un montón de **Nim** de tamaño igual a su **valor de Grundy** (el *mex* de los valores alcanzables); una **suma** de juegos se resuelve haciendo el **XOR** de los valores.
+    En un juego **imparcial** (ambos jugadores tienen las mismas jugadas), cada posición equivale a un montón de **Nim** de tamaño igual a su **valor de Grundy** (el *mex* de los valores alcanzables); una **suma** de juegos la resolvemos haciendo el **XOR** de los valores.
 
 ## Qué cubre
 
@@ -38,13 +38,13 @@ Si el juego está formado por componentes independientes (varios montones, table
 
 $$g(\text{total}) = g_1 \oplus g_2 \oplus \cdots \oplus g_n$$
 
-Gana el primer jugador si y solo si ese XOR es distinto de 0. Para **hallar una jugada ganadora**, busca una componente $i$ y una jugada que la lleve a un valor $g_i'$ tal que $g_i' = g_i \oplus X$ (donde $X$ es el XOR total).
+Gana el primer jugador si y solo si ese XOR es distinto de 0. Para **hallar una jugada ganadora**, buscamos una componente $i$ y una jugada que la lleve a un valor $g_i'$ tal que $g_i' = g_i \oplus X$ (donde $X$ es el XOR total).
 
 ### En la práctica
 
-1. Define el estado de **una componente** (por ejemplo, el tamaño del montón).
-2. Calcula $g$ con DP para todos los tamaños (por fuerza bruta si son pequeños, o detectando un **patrón periódico** y verificándolo).
-3. Haz el XOR sobre las componentes.
+1. Definimos el estado de **una componente** (por ejemplo, el tamaño del montón).
+2. Calculamos $g$ con DP para todos los tamaños (por fuerza bruta si son pequeños, o detectando un **patrón periódico** y verificándolo).
+3. Hacemos el XOR sobre las componentes.
 
 !!! warning "Misère y juegos parciales"
     La variante **misère** (pierde quien toma la última) y los juegos **parciales** (cada jugador tiene jugadas distintas) **no** se resuelven con Grundy. El misère de Nim es casi igual al normal (gana el XOR, salvo cuando todos los montones son de tamaño 1); para otros juegos hay que analizarlos aparte. Para el **Nim de $k$ montones con retiros fijos**, el DP de valores de Grundy sí aplica.
@@ -54,7 +54,7 @@ Gana el primer jugador si y solo si ese XOR es distinto de 0. Para **hallar una 
 
 ## Ejemplo resuelto
 
-**Problema.** Hay $n$ montones. En cada turno se escoge un montón y se retira $k$ piedras, con $k$ en un conjunto dado. Imprimir `pierde` si el primer jugador no puede ganar, o `gana i k` con una jugada ganadora.
+**Problema.** Hay $n$ montones. En cada turno se escoge un montón y se retira $k$ piedras, con $k$ en un conjunto dado. Imprima `pierde` si el primer jugador no puede ganar, o `gana i k` con una jugada ganadora.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -98,7 +98,7 @@ Comprobé el programa contra una búsqueda exhaustiva de ganadores en 300 casos 
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -116,7 +116,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [The Sum of the k-th Powers](https://codeforces.com/problemset/problem/622/F) | Codeforces 622F | 2600 | matemática <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
@@ -124,4 +124,4 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 - **Aplicar XOR a juegos que no son independientes** (por ejemplo, si una jugada toca dos componentes).
 - **Usar Grundy en juegos parciales**: cada jugador debe tener las mismas jugadas.
 - **No tratar el misère aparte**.
-- **Asumir un patrón periódico sin comprobar** suficientes términos: verifica contra el DP completo para tamaños medianos.
+- **Asumir un patrón periódico sin comprobar** suficientes términos: verifiquemos contra el DP completo para tamaños medianos.

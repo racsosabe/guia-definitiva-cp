@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Lema de Burnside
 
 !!! abstract "En una frase"
-    Para contar configuraciones **distintas salvo simetría** (collares que se pueden rotar o voltear, tableros que se pueden girar), el **lema de Burnside** dice que el número de órbitas es el promedio, sobre las simetrías, de las configuraciones que cada una deja fijas.
+    Para contar configuraciones **distintas salvo simetría** (collares que se pueden rotar o voltear, tableros que se pueden girar), el **lema de Burnside** nos dice que el número de órbitas es el promedio, sobre las simetrías, de las configuraciones que cada una deja fijas.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Quieres contar colorear $n$ cuentas en círculo con $k$ colores, **considerando iguales** dos collares que se obtienen rotando. Contar las coloraciones $k^n$ cuenta cada collar varias veces (hasta $n$). Pero dividir entre $n$ **no** funciona, porque algunos collares tienen simetría propia (se repiten menos veces). Burnside corrige eso.
+Supongamos que queremos contar las formas de colorear $n$ cuentas en círculo con $k$ colores, **considerando iguales** dos collares que se obtienen rotando. Si contamos las $k^n$ coloraciones, cada collar se cuenta varias veces (hasta $n$). Pero dividir entre $n$ **no** funciona, porque algunos collares tienen simetría propia (se repiten menos veces). Justo eso es lo que Burnside corrige.
 
 ## Concepto
 
@@ -35,7 +35,7 @@ La rotación por $r$ posiciones parte las $n$ cuentas en $\gcd(n, r)$ **ciclos**
 
 $$\#\text{collares} = \frac{1}{n} \sum_{r=0}^{n-1} k^{\gcd(n, r)} = \frac{1}{n} \sum_{d \mid n} \varphi(d)\, k^{n/d}$$
 
-(agrupando por $d = n / \gcd(n, r)$, hay $\varphi(d)$ rotaciones con esa propiedad). Con esto, $n$ de hasta $10^9$ o más se resuelve en $O(\sqrt{n}\,\log)$.
+(agrupando por $d = n / \gcd(n, r)$, hay $\varphi(d)$ rotaciones con esa propiedad). Con esto, resolvemos $n$ de hasta $10^9$ o más en $O(\sqrt{n}\,\log)$.
 
 ### Con reflexiones
 
@@ -46,11 +46,11 @@ Hay $n$ reflexiones más, y el grupo tiene $2n$ elementos.
 
 ### Otros grupos
 
-La receta es siempre la misma: enumerar los elementos del grupo, contar los **ciclos** de cada uno sobre las "posiciones" y usar $k^{\text{ciclos}}$. Para el cubo (24 rotaciones), un tablero $n \times n$ (4 rotaciones) o los *grafos con $n$ vértices salvo isomorfismo* (grupo $S_n$), se clasifican los elementos por su **estructura de ciclos**.
+La receta es siempre la misma: enumeramos los elementos del grupo, contamos los **ciclos** de cada uno sobre las "posiciones" y usamos $k^{\text{ciclos}}$. Para el cubo (24 rotaciones), un tablero $n \times n$ (4 rotaciones) o los *grafos con $n$ vértices salvo isomorfismo* (grupo $S_n$), clasificamos los elementos por su **estructura de ciclos**.
 
 ## Ejemplo resuelto
 
-**Problema.** Contar los collares de $n$ cuentas con $k$ colores, salvo rotaciones (o rotaciones y reflexiones), módulo $10^9 + 7$.
+**Problema.** Cuente los collares de $n$ cuentas con $k$ colores, salvo rotaciones (o rotaciones y reflexiones), módulo $10^9 + 7$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -106,7 +106,7 @@ Comprobé el programa contra una enumeración de todas las coloraciones con su f
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -124,15 +124,15 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [On the Bench](https://codeforces.com/problemset/problem/840/C) | Codeforces 840C | 2500 | combinatoria, DP <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 !!! note "Sobre estas filas"
     En CSES y Codeforces casi no hay problemas que exijan Burnside de forma explícita. Estas filas son de **conteo combinatorio** de dificultad creciente (la base para aplicar el lema), y no he comprobado que alguna requiera el lema. Los problemas de collares y de tableros salvo simetría aparecen sobre todo en regionales y en el *gym*.
 
 ## Errores comunes
 
-- **Dividir entre el módulo $|G|$ sin inverso modular**: usa el inverso de $|G|$ (el módulo debe ser primo y no dividir a $|G|$).
+- **Dividir entre el módulo $|G|$ sin inverso modular**: usemos el inverso de $|G|$ (el módulo debe ser primo y no dividir a $|G|$).
 - **Contar ciclos mal** en las reflexiones: depende de la paridad de $n$.
-- **Sumar sobre $r$ hasta $n$** cuando $n$ es enorme: agrupa por divisores con $\varphi$.
+- **Sumar sobre $r$ hasta $n$** cuando $n$ es enorme: agrupemos por divisores con $\varphi$.
 - **Confundir "iguales salvo rotación" con "iguales salvo rotación y reflexión"**: el grupo cambia.
 - **Olvidar la identidad**: contribuye $k^n$.

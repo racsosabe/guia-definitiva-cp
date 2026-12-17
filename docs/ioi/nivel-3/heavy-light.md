@@ -9,7 +9,7 @@ silabo: "AL3b"
 # Descomposición *heavy-light*
 
 !!! abstract "En una frase"
-    Se parte el árbol en cadenas verticales de forma que cualquier camino cruce solo $O(\log n)$ de ellas, y así las consultas de camino se resuelven con un *segment tree* sobre un arreglo.
+    Partimos el árbol en cadenas verticales de forma que cualquier camino cruce solo $O(\log n)$ de ellas, y así resolvemos las consultas de camino con un *segment tree* sobre un arreglo.
 
 ## Qué cubre
 
@@ -19,29 +19,29 @@ silabo: "AL3b"
 
 ## Intuición
 
-Los [*segment trees*](segment-tree.md) responden rangos de un **arreglo**, pero un árbol no es un arreglo. Si cada camino del árbol se pudiera "estirar" en un puñado de tramos consecutivos, se podría usar un *segment tree*.
+Los [*segment trees*](segment-tree.md) responden rangos de un **arreglo**, pero un árbol no es un arreglo. Pero si pudiéramos "estirar" cada camino del árbol en un puñado de tramos consecutivos, podríamos usar un *segment tree*.
 
-La solución: de cada vértice, **el hijo con el subárbol más grande** (el hijo pesado) continúa la cadena del padre. Los demás hijos (ligeros) empiezan cadenas nuevas. Como un hijo ligero tiene un subárbol de **menos de la mitad** del de su padre, subir desde cualquier vértice hasta la raíz atraviesa a lo sumo $\log_2 n$ aristas ligeras, y por tanto cruza a lo sumo $\log_2 n + 1$ cadenas.
+La solución es que, de cada vértice, **el hijo con el subárbol más grande** (el hijo pesado) continúe la cadena del padre. Los demás hijos (ligeros) empiezan cadenas nuevas. Como un hijo ligero tiene un subárbol de **menos de la mitad** del de su padre, subir desde cualquier vértice hasta la raíz atraviesa a lo sumo $\log_2 n$ aristas ligeras, y por lo tanto cruza a lo sumo $\log_2 n + 1$ cadenas.
 
 ## Concepto
 
-1. **Tamaños.** Calcula $tam(v)$ para todo vértice.
+1. **Tamaños.** Calculamos $tam(v)$ para todo vértice.
 2. **Hijo pesado.** `pesado[v]` es el hijo con mayor $tam$ (ninguno si $v$ es una hoja).
 3. **Cabezas.** `cabeza[v]` es el vértice más alto de la cadena de $v$. El hijo pesado hereda la cabeza del padre; un hijo ligero es su propia cabeza.
-4. **Posiciones.** Recorre el árbol en preorden dejando **siempre primero al hijo pesado**. Así, cada cadena ocupa posiciones consecutivas, con la cabeza al inicio. Como es un preorden, **el subárbol de $v$ ocupa también un tramo continuo**: `pos[v] .. pos[v] + tam[v] - 1`.
+4. **Posiciones.** Recorremos el árbol en preorden dejando **siempre primero al hijo pesado**. Así, cada cadena ocupa posiciones consecutivas, con la cabeza al inicio. Como es un preorden, **el subárbol de $v$ ocupa también un tramo continuo**: `pos[v] .. pos[v] + tam[v] - 1`.
 
 ### Consulta de camino
 
 Para el camino entre $a$ y $b$:
 
-1. Mientras $a$ y $b$ estén en cadenas distintas, toma el que tenga la **cabeza más profunda**, consulta el tramo `pos[cabeza] .. pos[vértice]` y salta al padre de la cabeza.
-2. Cuando estén en la misma cadena, consulta el tramo entre ambos.
+1. Mientras $a$ y $b$ estén en cadenas distintas, tomamos el que tenga la **cabeza más profunda**, consultamos el tramo `pos[cabeza] .. pos[vértice]` y saltamos al padre de la cabeza.
+2. Cuando estén en la misma cadena, consultamos el tramo entre ambos.
 
-Son $O(\log n)$ cadenas y cada consulta de tramo cuesta $O(\log n)$, de modo que cada consulta de camino toma $O(\log^2 n)$. Para un camino se puede usar cualquier operación que el *segment tree* sepa resumir (máximo, suma, etc.).
+Son $O(\log n)$ cadenas y cada consulta de tramo cuesta $O(\log n)$, de modo que cada consulta de camino toma $O(\log^2 n)$. Para un camino podemos usar cualquier operación que el *segment tree* sepa resumir (máximo, suma, etc.).
 
 ## Ejemplo resuelto
 
-**Problema.** Un árbol de $n$ vértices con un valor en cada uno. Hay $q$ operaciones: `1 a x` cambia el valor del vértice $a$ a $x$, y `2 a b` pide el **máximo** de los valores en el camino de $a$ a $b$.
+**Problema.** Un árbol de $n$ vértices con un valor en cada uno. Hay $q$ operaciones: `1 a x` cambia el valor del vértice $a$ a $x$, y `2 a b` pide imprimir el **máximo** de los valores en el camino de $a$ a $b$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -141,14 +141,14 @@ int main() {
 }
 ```
 
-El código calcula todo con **BFS y una pila explícita**, no con recursión, porque una cadena de $2 \times 10^5$ vértices desbordaría la pila. El preproceso es $O(n)$, la actualización es $O(\log n)$ y cada consulta de camino es $O(\log^2 n)$.
+El código lo calcula todo con **BFS y una pila explícita**, no con recursión, porque una cadena de $2 \times 10^5$ vértices desbordaría la pila. El preproceso es $O(n)$, la actualización es $O(\log n)$ y cada consulta de camino es $O(\log^2 n)$.
 
 !!! tip "Sobre aristas y sobre subárboles"
-    Si los valores están en las **aristas**, se guarda cada valor en su vértice **hijo** y, en el último tramo de la consulta, se excluye el vértice más alto (el ancestro común). Para consultas de **subárbol** no hace falta recorrer cadenas: basta una consulta sobre `pos[v] .. pos[v] + tam[v] - 1`.
+    Si los valores están en las **aristas**, guardamos cada valor en su vértice **hijo** y, en el último tramo de la consulta, excluimos el vértice más alto (el ancestro común). Para consultas de **subárbol** no hace falta recorrer cadenas: nos basta una consulta sobre `pos[v] .. pos[v] + tam[v] - 1`.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -169,7 +169,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 ## Errores comunes
 
 - Mezclar el orden: dejar de poner primero al hijo pesado rompe la continuidad de las cadenas.
-- Subir el vértice con **menor profundidad de cabeza**: debe subir el que tiene la cabeza **más profunda**.
+- Subir el vértice con **menor profundidad de cabeza**: debemos subir el que tiene la cabeza **más profunda**.
 - Olvidar el tramo final cuando $a$ y $b$ ya están en la misma cadena.
 - Usar recursión en un árbol con forma de cadena y desbordar la pila.
 - Olvidar que los valores están por **posición** (`pos[v]`), no por número de vértice, en el *segment tree*.

@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Teorema chino del resto
 
 !!! abstract "En una frase"
-    Un sistema $x \equiv r_i \pmod{m_i}$ tiene una **única solución módulo $\operatorname{lcm}(m_i)$** si los módulos son coprimos entre sí, y se resuelve combinando las congruencias de dos en dos con Euclides extendido.
+    Un sistema $x \equiv r_i \pmod{m_i}$ tiene una **única solución módulo $\operatorname{lcm}(m_i)$** si los módulos son coprimos entre sí, y lo resolvemos combinando las congruencias de dos en dos con Euclides extendido.
 
 ## Qué cubre
 
@@ -19,24 +19,24 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-"Un número que deja resto 2 al dividir entre 3, resto 3 al dividir entre 5 y resto 2 al dividir entre 7." Cada condición reduce los candidatos a una progresión aritmética; juntarlas da otra progresión con período $3 \cdot 5 \cdot 7 = 105$.
+"Un número que deja resto 2 al dividir entre 3, resto 3 al dividir entre 5 y resto 2 al dividir entre 7." Notemos que cada condición reduce los candidatos a una progresión aritmética, y al juntarlas obtenemos otra progresión con período $3 \cdot 5 \cdot 7 = 105$.
 
 ## Concepto
 
 **Teorema.** Si $m_1, \dots, m_k$ son coprimos dos a dos, para cualesquiera $r_i$ existe un único $x \in [0, M)$ con $x \equiv r_i \pmod{m_i}$ para todo $i$, donde $M = \prod m_i$.
 
-**Combinar dos congruencias** $x \equiv r_1 \pmod{m_1}$ y $x \equiv r_2 \pmod{m_2}$: busca $x = r_1 + m_1 t$. Debe cumplirse $m_1 t \equiv r_2 - r_1 \pmod{m_2}$. Sea $g = \gcd(m_1, m_2)$:
+**Combinar dos congruencias** $x \equiv r_1 \pmod{m_1}$ y $x \equiv r_2 \pmod{m_2}$: buscamos $x = r_1 + m_1 t$. Debe cumplirse $m_1 t \equiv r_2 - r_1 \pmod{m_2}$. Sea $g = \gcd(m_1, m_2)$:
 
 - si $g \nmid (r_2 - r_1)$, **no hay solución**;
 - si no, $t \equiv \dfrac{r_2 - r_1}{g} \cdot \left(\dfrac{m_1}{g}\right)^{-1} \pmod{\dfrac{m_2}{g}}$, y el nuevo módulo es $\operatorname{lcm}(m_1, m_2) = \dfrac{m_1 m_2}{g}$.
 
-Repitiendo, se absorben todas las congruencias. Los números intermedios pueden pasar de 64 bits: se usa `__int128`.
+Repitiendo esto, absorbemos todas las congruencias. Los números intermedios pueden pasar de 64 bits, así que usamos `__int128`.
 
 **Uso típico: módulo compuesto.** Si $m = p_1^{e_1} \cdots p_k^{e_k}$, calcular algo módulo $m$ equivale a calcularlo módulo cada $p_i^{e_i}$ y juntar los resultados (por ejemplo, un binomial módulo un número que no es primo).
 
 ## Ejemplo resuelto
 
-**Problema.** Dadas $k$ congruencias $x \equiv r_i \pmod{m_i}$ (módulos cualesquiera), imprimir la menor solución no negativa y el período, o decir que no hay.
+**Problema.** Dadas $k$ congruencias $x \equiv r_i \pmod{m_i}$ (módulos cualesquiera), imprima la menor solución no negativa y el período, o diga que no hay.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -82,11 +82,11 @@ int main() {
 }
 ```
 
-Con `2 3`, `3 5`, `2 7` imprime `23 105`. Probé el programa contra una búsqueda directa en 400 sistemas pequeños, con módulos no coprimos incluidos.
+Con `2 3`, `3 5`, `2 7`, el programa imprime `23 105`. Probé el programa contra una búsqueda directa en 400 sistemas pequeños, con módulos no coprimos incluidos.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -104,11 +104,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Dyn-scripted Robot (Easy Version)](https://codeforces.com/problemset/problem/1993/F1) | Codeforces 1993F1 | 2400 | fuerza bruta, teorema chino del resto, constructivo, matemática, teoría de números <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Aplicar la fórmula de módulos coprimos cuando no lo son**: hay que revisar la compatibilidad con $g$.
-- **Restos negativos**: normaliza `r = ((r % m) + m) % m` antes de combinar.
-- **Desbordamiento al multiplicar**: el producto de dos números de $10^{18}$ no cabe en 64 bits; usa `__int128`.
+- **Aplicar la fórmula de módulos coprimos cuando no lo son**: tenemos que revisar la compatibilidad con $g$.
+- **Restos negativos**: normalicemos `r = ((r % m) + m) % m` antes de combinar.
+- **Desbordamiento al multiplicar**: el producto de dos números de $10^{18}$ no cabe en 64 bits; usemos `__int128`.
 - **Olvidar que el período es el mínimo común múltiplo**, no el producto, cuando los módulos comparten factores.

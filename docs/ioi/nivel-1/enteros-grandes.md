@@ -9,7 +9,7 @@ silabo: "AL3a"
 # Enteros grandes y otras bases
 
 !!! abstract "En una frase"
-    Cuando un número no cabe en 64 bits (como $100!$ o $2^{1000}$), se guarda como una lista de "dígitos" grandes y se suma, resta y multiplica con el mismo algoritmo que usas en el colegio.
+    Cuando un número no cabe en 64 bits (como $100!$ o $2^{1000}$), lo guardamos como una lista de "dígitos" grandes y lo sumamos, restamos y multiplicamos con el mismo algoritmo que usamos en el colegio.
 
 ## Qué cubre
 
@@ -20,16 +20,16 @@ silabo: "AL3a"
 
 ## Intuición
 
-Un `long long` llega a unos $9 \times 10^{18}$, es decir, 19 cifras. $25!$ ya no cabe, y $100!$ tiene 158 cifras. Aun así, **sumar a mano** dos números de 158 cifras es fácil: se suman cifra por cifra, de derecha a izquierda, llevando el "me llevo uno".
+Un `long long` llega a unos $9 \times 10^{18}$, es decir, 19 cifras. $25!$ ya no cabe, y $100!$ tiene 158 cifras. Aun así, **sumar a mano** dos números de 158 cifras es fácil: sumamos cifra por cifra, de derecha a izquierda, llevando el "me llevo uno".
 
-Un entero grande es exactamente eso: un arreglo de dígitos y los mismos algoritmos de primaria. La única diferencia es que cada "dígito" no es de 0 a 9 sino de 0 a $10^9 - 1$ (nueve cifras decimales de una sola vez), lo que reduce nueve veces la cantidad de pasos y todavía deja espacio para que el producto de dos dígitos quepa en un `long long`.
+Entonces, un entero grande es exactamente eso: un arreglo de dígitos y los mismos algoritmos de primaria. La única diferencia es que cada "dígito" no va de 0 a 9 sino de 0 a $10^9 - 1$ (nueve cifras decimales de una sola vez), lo que reduce nueve veces la cantidad de pasos y todavía deja espacio para que el producto de dos dígitos quepa en un `long long`.
 
 !!! info "Qué pide el sílabo de la IOI"
     El sílabo incluye las operaciones sobre enteros de precisión arbitraria **suma, resta y multiplicación simple**, y aclara que la necesidad de implementarlas debe quedar clara en el enunciado. La división de enteros grandes no está incluida.
 
 ## Concepto
 
-El número se guarda en un `vector<int>` con el dígito **menos significativo primero**. Así, el dígito de la posición $i$ vale $a_i \cdot (10^9)^i$ y las operaciones recorren de la posición 0 hacia arriba, que es el orden en que se propaga el acarreo. Por ejemplo, $1\,234\,567\,890\,123$ se guarda como `{567890123, 1234}`.
+Guardamos el número en un `vector<int>` con el dígito **menos significativo primero**. Así, el dígito de la posición $i$ vale $a_i \cdot (10^9)^i$ y las operaciones recorren de la posición 0 hacia arriba, que es el orden en que se propaga el acarreo. Por ejemplo, $1\,234\,567\,890\,123$ se guarda como `{567890123, 1234}`.
 
 | Operación | Idea | Costo |
 |---|---|---|
@@ -45,7 +45,7 @@ Con $L$ la cantidad de dígitos en base $10^9$. El producto de dos dígitos es m
 
 ## Ejemplo resuelto
 
-**Problema.** Dados dos enteros no negativos $a$ y $b$ de hasta mil cifras, imprimir $a + b$, $a - b$ y $a \cdot b$.
+**Problema.** Dados dos enteros no negativos $a$ y $b$ de hasta mil cifras, imprima $a + b$, $a - b$ y $a \cdot b$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -145,7 +145,7 @@ Con `a = 99999999999999999999` y `b = 1` imprime `100000000000000000000`, `99999
 
 ### Multiplicar por un entero pequeño: el factorial
 
-Para $n!$ no hace falta multiplicar dos números grandes: en cada paso se multiplica el número grande por un entero pequeño $k$, en $O(L)$. Calcular $n!$ cuesta entonces $O(n \cdot L)$.
+Para $n!$ no hace falta multiplicar dos números grandes: en cada paso multiplicamos el número grande por un entero pequeño $k$, en $O(L)$. Calcular $n!$ cuesta entonces $O(n \cdot L)$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -181,7 +181,7 @@ Para `100` imprime las 158 cifras de $100!$, que empiezan con `93326215443944152
 
 ## Cambio de base
 
-El mismo número se puede escribir en cualquier base $b$. Para pasar de decimal a base $b$ se divide repetidamente entre $b$: **los restos, leídos al revés**, son los dígitos. Para el camino inverso se usa el **método de Horner**: $d_k d_{k-1} \dots d_0$ en base $b$ vale $((d_k \cdot b + d_{k-1}) \cdot b + \dots) \cdot b + d_0$.
+El mismo número se puede escribir en cualquier base $b$. Para pasar de decimal a base $b$ dividimos repetidamente entre $b$: **los restos, leídos al revés**, son los dígitos. Para el camino inverso usamos el **método de Horner**: $d_k d_{k-1} \dots d_0$ en base $b$ vale $((d_k \cdot b + d_{k-1}) \cdot b + \dots) \cdot b + d_0$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -220,14 +220,14 @@ int main() {
 }
 ```
 
-Con `255 16` imprime `ff` y `255`. Con `10 2` imprime `1010` y `10`. En C++ también puedes imprimir en hexadecimal con `printf("%x", n)`, pero escribir tu propia conversión sirve para cualquier base y para estudiar los dígitos.
+Con `255 16` imprime `ff` y `255`. Con `10 2` imprime `1010` y `10`. En C++ también podemos imprimir en hexadecimal con `printf("%x", n)`, pero escribir nuestra propia conversión sirve para cualquier base y para estudiar los dígitos.
 
 !!! tip "Una alternativa corta: `__int128`"
-    Con GCC existe `__int128`, que guarda hasta unos $1.7 \times 10^{38}$. Sirve como un "`long long` más grande" para productos intermedios (por ejemplo, $a \cdot b \bmod m$ con $m$ cerca de $10^{18}$), pero no se puede leer ni imprimir con `scanf` ni `cout`, y no alcanza para números de cientos de cifras.
+    Con GCC existe `__int128`, que guarda hasta unos $1.7 \times 10^{38}$. Nos sirve como un "`long long` más grande" para productos intermedios (por ejemplo, $a \cdot b \bmod m$ con $m$ cerca de $10^{18}$), pero no se puede leer ni imprimir con `scanf` ni `cout`, y no alcanza para números de cientos de cifras.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -244,13 +244,13 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Segment Sum](https://codeforces.com/problemset/problem/1073/E) | Codeforces 1073E | 2300 | máscaras de bits, combinatoria, DP, matemática |
 | <input type="checkbox" disabled> | Muy difícil | [The Child and Sequence](https://codeforces.com/problemset/problem/438/D) | Codeforces 438D | 2300 | estructuras de datos, matemática <!-- sugerido por etiquetas: revisar --> |
 
-Casi ningún problema de Codeforces o CSES **exige** números enormes: los de esta tabla practican el trabajo dígito a dígito (cadenas, sumas, factoriales, bases). Para practicar la aritmética grande de verdad, programa tu propia `big` y compárala contra Python en casos aleatorios (ver [pruebas y depuración](../nivel-0/pruebas-depuracion.md)).
+Casi ningún problema de Codeforces o CSES **exige** números enormes: los de esta tabla practican el trabajo dígito a dígito (cadenas, sumas, factoriales, bases). Para practicar la aritmética grande de verdad, programemos nuestra propia `big` y comparémosla contra Python en casos aleatorios (ver [pruebas y depuración](../nivel-0/pruebas-depuracion.md)).
 
 
 ## Errores comunes
 
-- Imprimir los dígitos internos sin rellenar con ceros: $1\,000\,000\,005$ se guarda como `{5, 1}` y hay que escribir `1` y luego `000000005`, no `15`.
+- Imprimir los dígitos internos sin rellenar con ceros: $1\,000\,000\,005$ se guarda como `{5, 1}` y tenemos que escribir `1` y luego `000000005`, no `15`.
 - Olvidar quitar los ceros a la izquierda tras una resta o un producto (`limpiar`): rompe la comparación y la impresión.
 - Usar `int` para el acarreo: el producto de dos dígitos necesita `long long`.
-- Restar con $a < b$: la función de resta supone $a \ge b$. Compara primero.
-- Multiplicar dos números de $10^5$ cifras con el algoritmo de primaria: son $10^{10}$ pasos. Para eso el sílabo no pide nada más rápido.
+- Restar con $a < b$: la función de resta supone $a \ge b$. Comparemos primero.
+- Multiplicar dos números de $10^5$ cifras con el algoritmo de primaria: son $10^{10}$ pasos. Para eso, el sílabo no pide nada más rápido.

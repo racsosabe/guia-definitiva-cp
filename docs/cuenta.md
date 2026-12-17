@@ -1,10 +1,10 @@
 # Mi cuenta y progreso
 
-Las casillas de la guía (los niveles, las listas de problemas y los "ya puedes pasar al siguiente si…") guardan tu avance. Hay dos formas de usarlas.
+Las casillas de la guía (los niveles, las listas de problemas y los "ya puedes pasar al siguiente si…") guardan tu avance, y hay dos formas de usarlas.
 
 ## Sin cuenta
 
-Tu progreso se guarda **solo en este navegador**. Funciona sin registrarte, pero se pierde si borras los datos del navegador y no se ve en tu otro dispositivo.
+Tu progreso se guarda **solo en este navegador**. Funciona sin registrarte, pero ten en cuenta que se pierde si borras los datos del navegador y no se ve en tu otro dispositivo.
 
 ## Con cuenta
 

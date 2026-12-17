@@ -1,25 +1,25 @@
 # Setup de C++
 
-Al terminar esta página tendrás **un programa en C++ funcionando en tu computadora**. Toma unos 15 minutos y no necesitas saber nada de terminales ni de programación.
+Al terminar esta página tendremos **un programa en C++ funcionando en nuestra computadora**. Toma unos 15 minutos y no hace falta saber nada de terminales ni de programación.
 
 !!! abstract "Lo que vas a lograr"
-    1. Elegir cómo quieres programar (hay un camino que no pide instalar nada).
+    1. Elegir cómo queremos programar (hay un camino que no pide instalar nada).
     2. Instalar lo necesario, y comprobar que funciona.
     3. Escribir, compilar y ejecutar tu primer programa.
     4. Saber qué hacer si algo sale mal.
 
 ## ¿Por qué C++? { #por-que-cpp }
 
-Porque es el lenguaje de la **IOI** y del **ICPC**: es muy rápido y su biblioteca estándar (la STL) trae casi todo lo que necesitas.
+Porque es el lenguaje de la **IOI** y del **ICPC**: es muy rápido y su biblioteca estándar (la STL) trae casi todo lo que necesitamos.
 
 !!! info "En la OPI"
     Según la página oficial de la OPI (edición 2025), la **Fase 1** admite C++ o Python, pero la **Fase 2 es solo C++**. Si tu meta es llegar a la Fase 2, aprende C++ desde el inicio.
 
-Python sirve para aprender la lógica al principio, pero se vuelve lento en problemas grandes. No lo uses como lenguaje principal si quieres competir en serio.
+Python sirve para aprender la lógica al principio, pero se vuelve lento en problemas grandes. Por eso, si queremos competir en serio, mejor no lo usemos como lenguaje principal.
 
 ## Paso 0 · Elige tu camino { #paso-0 }
 
-Los tres caminos llegan al mismo lugar. Elige el que te quede más cómodo; siempre puedes cambiar después.
+Los tres caminos llegan al mismo lugar. Elige el que te quede más cómodo; siempre podemos cambiar después.
 
 <div class="grid cards" markdown>
 
@@ -279,7 +279,7 @@ El `3 4` lo escribes tú (en Windows, ejecútalo con `.\suma.exe`). Si tu progra
 
 ## Cuando algo sale mal { #cuando-algo-sale-mal }
 
-Equivocarse es normal: a todos nos pasa. Estos son los problemas más frecuentes y cómo resolverlos.
+Equivocarse es normal: a todos nos pasa. Veamos los problemas más frecuentes y cómo resolverlos.
 
 | Lo que ves | Qué pasó | Qué hacer |
 |---|---|---|
@@ -311,7 +311,7 @@ error.cpp:7:17: error: 'b' was not declared in this scope
       |                 ^
 ```
 
-Dice `error.cpp`, línea 6, columna 5. Fíjate en que el error real está en la línea **anterior** (el `;` que falta), pero el compilador solo se da cuenta al llegar a `cin`. Dos consejos:
+Dice `error.cpp`, línea 6, columna 5. Fijémonos en que el error real está en la línea **anterior** (el `;` que falta), pero el compilador solo se da cuenta al llegar a `cin`. Dos consejos:
 
 - **Corrige siempre el primer error** y vuelve a compilar: los demás suelen ser consecuencia de él (aquí, `b` "no existe" porque la declaración falló).
 - Si el error apunta a una línea que se ve bien, revisa la línea de arriba.
@@ -364,11 +364,11 @@ Cualquiera sirve: CLion, VS Code, Code::Blocks o incluso un editor simple. Lo im
     - **IOI:** no se permite llevar código preparado. Todo lo que uses lo debes **saber de memoria**.
     - **ICPC:** puedes llevar material impreso (ver [Notebook](../icpc/notebook.md)), pero lo tienes que **teclear desde cero**; no se pega.
 
-    Entrenar con una plantilla que copias y pegas te acostumbra a algo que no podrás hacer el día del concurso. Por eso aquí practicas escribiendo todo cada vez, hasta que te salga solo.
+    Entrenar con una plantilla que copiamos y pegamos nos acostumbra a algo que no podremos hacer el día del concurso. Por eso aquí practicamos escribiendo todo cada vez, hasta que nos salga solo.
 
 ## Antes de seguir: los tres errores más comunes { #errores-comunes }
 
-1. **Desbordamiento de `int`**: la suma de dos números de $10^9$ ya no cabe. Usa `long long`.
+1. **Desbordamiento de `int`**: la suma de dos números de $10^9$ ya no cabe. Usemos `long long`.
 2. **Índices fuera de rango**: arreglos de tamaño $n$ tienen índices `0..n-1`.
 3. **Variables sin inicializar**: en C++ no valen cero por defecto (las locales).
 

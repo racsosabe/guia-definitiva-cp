@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Exponenciación de matrices y recurrencias lineales
 
 !!! abstract "En una frase"
-    Una recurrencia lineal de orden $k$ es una multiplicación por una matriz fija de $k \times k$: elevándola a la $n$ con potencia rápida, el término $n$ cuesta $O(k^3 \log n)$ aunque $n$ llegue a $10^{18}$.
+    Una recurrencia lineal de orden $k$ es una multiplicación por una matriz fija de $k \times k$: elevándola a la $n$ con potencia rápida, calculamos el término $n$ en $O(k^3 \log n)$ aunque $n$ llegue a $10^{18}$.
 
 ## Qué cubre
 
@@ -23,29 +23,29 @@ Fibonacci cumple $F_{n+1} = F_n + F_{n-1}$. Escrito con vectores:
 
 $$\begin{pmatrix} F_{n+1} \\ F_n \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} F_n \\ F_{n-1} \end{pmatrix}$$
 
-Aplicar eso $n$ veces es multiplicar por $M^n$, y $M^n$ se calcula con potencia rápida igual que $a^n$: $\log n$ multiplicaciones de matrices.
+Aplicar eso $n$ veces es multiplicar por $M^n$, y $M^n$ lo calculamos con potencia rápida igual que $a^n$: $\log n$ multiplicaciones de matrices.
 
 ## Concepto
 
-**Matriz de transición.** Para $a_n = c_1 a_{n-1} + \dots + c_k a_{n-k}$, el estado es $(a_n, a_{n-1}, \dots, a_{n-k+1})$ y la matriz tiene $c_1, \dots, c_k$ en la primera fila y unos en la subdiagonal. Se aplica a vectores columna.
+**Matriz de transición.** Para $a_n = c_1 a_{n-1} + \dots + c_k a_{n-k}$, el estado es $(a_n, a_{n-1}, \dots, a_{n-k+1})$ y la matriz tiene $c_1, \dots, c_k$ en la primera fila y unos en la subdiagonal. La aplicamos a vectores columna.
 
-**Caminos en un grafo.** Si $A$ es la matriz de adyacencia (con $A_{ij}$ = número de aristas $i \to j$), entonces $(A^k)_{ij}$ es el **número de caminos de largo exactamente $k$** de $i$ a $j$. Con pesos y el producto $(\min, +)$ en lugar de $(+, \times)$, se obtienen caminos mínimos de $k$ aristas.
+**Caminos en un grafo.** Si $A$ es la matriz de adyacencia (con $A_{ij}$ = número de aristas $i \to j$), entonces $(A^k)_{ij}$ es el **número de caminos de largo exactamente $k$** de $i$ a $j$. Con pesos y el producto $(\min, +)$ en lugar de $(+, \times)$, obtenemos caminos mínimos de $k$ aristas.
 
 **Costos.** Multiplicar dos matrices de $k \times k$ es $O(k^3)$; la potencia, $O(k^3 \log n)$. Con $k \le 50$ y $n \le 10^{18}$ funciona.
 
 ### Kitamasa
 
-Para $k$ más grande se trabaja con **polinomios**: $x^n \bmod (x^k - c_1 x^{k-1} - \dots - c_k)$ da coeficientes $r_0, \dots, r_{k-1}$ tales que $a_n = \sum r_i a_i$. La multiplicación de polinomios módulo ese polinomio cuesta $O(k^2)$, y la potencia $O(k^2 \log n)$ (con FFT, $O(k \log k \log n)$).
+Para $k$ más grande trabajamos con **polinomios**: $x^n \bmod (x^k - c_1 x^{k-1} - \dots - c_k)$ da coeficientes $r_0, \dots, r_{k-1}$ tales que $a_n = \sum r_i a_i$. La multiplicación de polinomios módulo ese polinomio cuesta $O(k^2)$, y la potencia $O(k^2 \log n)$ (con FFT, $O(k \log k \log n)$).
 
 ### Berlekamp-Massey
 
-Si **no conoces** la recurrencia pero tienes los primeros $2k$ términos de una secuencia que la cumple (módulo un primo), Berlekamp-Massey devuelve la recurrencia **más corta** en $O(k^2)$. Con eso se calcula el término $n$ con Kitamasa. Es la herramienta de último recurso: calcula por fuerza bruta (o DP lenta) los primeros 100 o 200 términos y averigua la recurrencia.
+Si **no conocemos** la recurrencia pero tenemos los primeros $2k$ términos de una secuencia que la cumple (módulo un primo), Berlekamp-Massey devuelve la recurrencia **más corta** en $O(k^2)$. Con eso calculamos el término $n$ con Kitamasa. Es la herramienta de último recurso: calculamos por fuerza bruta (o DP lenta) los primeros 100 o 200 términos y averiguamos la recurrencia.
 
 ## Ejemplo resuelto
 
 ### Fibonacci y caminos de largo $k$
 
-**Problema.** Imprimir $F_n \bmod (10^9 + 7)$ con $n \le 10^{18}$ y, en un grafo dirigido de $v$ vértices, el número de caminos de largo exactamente $k$ del vértice 1 al $v$.
+**Problema.** Imprima $F_n \bmod (10^9 + 7)$ con $n \le 10^{18}$ y, en un grafo dirigido de $v$ vértices, el número de caminos de largo exactamente $k$ del vértice 1 al $v$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -101,7 +101,7 @@ Con $n = 10^{18}$ da `209783453`.
 
 ### Un término de una recurrencia con Kitamasa
 
-**Problema.** Dada una recurrencia de orden $k$ módulo $998\,244\,353$ y sus $k$ primeros términos, calcular el término $n \le 10^{18}$.
+**Problema.** Dada una recurrencia de orden $k$ módulo $998\,244\,353$ y sus $k$ primeros términos, calcule el término $n \le 10^{18}$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -153,7 +153,7 @@ int main() {
 
 ### Descubrir la recurrencia con Berlekamp-Massey
 
-**Problema.** Dados los primeros $N$ términos de una secuencia, imprimir los coeficientes de la recurrencia lineal más corta que los genera.
+**Problema.** Dados los primeros $N$ términos de una secuencia, imprima los coeficientes de la recurrencia lineal más corta que los genera.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -211,11 +211,11 @@ int main() {
 }
 ```
 
-La salida es $L$ y $c_1 \dots c_L$ con $s_i = c_1 s_{i-1} + c_2 s_{i-2} + \dots$. Para estar seguro, entrega al menos $2L$ términos (más si quieres comprobar). Verifiqué el programa generando recurrencias aleatorias de orden hasta 5 y comprobando que lo devuelto reproduce todos los términos.
+La salida es $L$ y $c_1 \dots c_L$ con $s_i = c_1 s_{i-1} + c_2 s_{i-2} + \dots$. Para estar seguro, entreguemos al menos $2L$ términos (más si queremos comprobar). Verifiqué el programa generando recurrencias aleatorias de orden hasta 5 y comprobando que lo devuelto reproduce todos los términos.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -233,12 +233,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Stranger Trees](https://codeforces.com/problemset/problem/917/D) | Codeforces 917D | 2600 | DP, matemática, matrices, árboles <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Olvidar el módulo en cada producto**: los valores crecen sin control.
-- **Usar una matriz de $k \times k$ con $k$ grande** ($k = 200$ da $8 \cdot 10^6 \log n$): pasa a Kitamasa.
+- **Usar una matriz de $k \times k$ con $k$ grande** ($k = 200$ da $8 \cdot 10^6 \log n$): mejor pasemos a Kitamasa.
 - **Ordenar mal el vector de estado**: la primera fila de la matriz debe corresponder a $a_n$ y el vector inicial a $(a_{k-1}, \dots, a_0)$.
 - **Dar a Berlekamp-Massey muy pocos términos**: con menos de $2L$ puede devolver una recurrencia falsa.
 - **Aplicarlo sin ser un primo el módulo**: Berlekamp-Massey usa inversos; con módulos compuestos puede fallar.

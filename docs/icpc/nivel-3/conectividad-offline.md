@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Conectividad dinámica offline y DSU con reversión
 
 !!! abstract "En una frase"
-    Si conoces **todas las operaciones de antemano**, puedes responder "¿están conectados?" o "¿cuántas componentes hay?" mientras se agregan y **quitan** aristas: cada arista vive en un intervalo de tiempo, se coloca en $O(\log q)$ nodos de un *segment tree* sobre el tiempo y un DSU con **reversión** la aplica y la deshace en el recorrido.
+    Si conocemos **todas las operaciones de antemano**, podemos responder "¿están conectados?" o "¿cuántas componentes hay?" mientras se agregan y **quitan** aristas: cada arista vive en un intervalo de tiempo, la colocamos en $O(\log q)$ nodos de un *segment tree* sobre el tiempo y un DSU con **reversión** la aplica y la deshace en el recorrido.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Un DSU solo sabe **unir**. Quitar una arista es lo difícil. La idea: en lugar de borrar, **no agregar la arista antes de tiempo**: cada arista existe durante un intervalo $[t_1, t_2]$. Si organizas el tiempo como un árbol de intervalos, cada arista se agrega **una vez por cada nodo** que cubre su intervalo, y se **deshace** al terminar de recorrer ese nodo.
+Un DSU solo sabe **unir**. Quitar una arista es lo difícil. Entonces, en lugar de borrar, **no agregamos la arista antes de tiempo**: cada arista existe durante un intervalo $[t_1, t_2]$. Si organizamos el tiempo como un árbol de intervalos, cada arista se agrega **una vez por cada nodo** que cubre su intervalo, y la **deshacemos** al terminar de recorrer ese nodo.
 
 ## Concepto
 
@@ -32,14 +32,14 @@ Un DSU solo sabe **unir**. Quitar una arista es lo difícil. La idea: en lugar d
 
 ### Árbol de segmentos sobre el tiempo
 
-1. Lee todas las operaciones. Cuando una arista **se agrega** en $t_1$ y **se quita** en $t_2$, vive en $[t_1, t_2 - 1]$. Las que nunca se quitan viven hasta el final.
-2. Inserta cada arista en los $O(\log q)$ nodos del árbol que cubren su intervalo.
-3. Recorre el árbol con un DFS: al **entrar** en un nodo, une sus aristas (recordando el tamaño de la pila); en una **hoja** (un instante de tiempo), responde la consulta si hay una; al **salir**, deshace.
+1. Leemos todas las operaciones. Cuando una arista **se agrega** en $t_1$ y **se quita** en $t_2$, vive en $[t_1, t_2 - 1]$. Las que nunca se quitan viven hasta el final.
+2. Insertamos cada arista en los $O(\log q)$ nodos del árbol que cubren su intervalo.
+3. Recorremos el árbol con un DFS: al **entrar** en un nodo, unimos sus aristas (recordando el tamaño de la pila); en una **hoja** (un instante de tiempo), respondemos la consulta si hay una; al **salir**, deshacemos.
 
 Total: $O(q \log q \log n)$.
 
 !!! note "Otras consultas"
-    Con el mismo esquema se resuelven: **¿está $u$ conectado con $v$ ahora?**, **componentes**, **¿es bipartito?** (DSU con paridad), **peso del árbol generador mínimo** (con ordenamiento adicional, más complejo). Para operaciones **en línea**, el [*link-cut tree*](link-cut.md) es la alternativa.
+    Con el mismo esquema resolvemos: **¿está $u$ conectado con $v$ ahora?**, **componentes**, **¿es bipartito?** (DSU con paridad), **peso del árbol generador mínimo** (con ordenamiento adicional, más complejo). Para operaciones **en línea**, el [*link-cut tree*](link-cut.md) es la alternativa.
 
 ## Ejemplo resuelto
 
@@ -137,7 +137,7 @@ Comprobé el programa contra un recálculo de componentes con un DSU nuevo en ca
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -155,12 +155,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Lucky Country](https://codeforces.com/problemset/problem/95/E) | Codeforces 95E | 2500 | DP, DSU, grafos <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Usar compresión de caminos** en el DSU: no se puede revertir.
 - **Olvidar las aristas que nunca se quitan**: deben agregarse hasta el final del tiempo.
 - **Intervalos mal cerrados**: una arista quitada en $t$ vive hasta $t - 1$ (no incluye $t$).
-- **Aristas agregadas dos veces**: normaliza `(a, b)` con `a < b` y decide qué hacer con las repetidas.
-- **Pensar que sirve en línea**: necesitas conocer todas las operaciones antes de empezar.
+- **Aristas agregadas dos veces**: normalicemos `(a, b)` con `a < b` y decidamos qué hacer con las repetidas.
+- **Pensar que sirve en línea**: necesitamos conocer todas las operaciones antes de empezar.

@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # *Treap* implícito
 
 !!! abstract "En una frase"
-    Un **treap implícito** es una secuencia en la que se puede **cortar, pegar e invertir** pedazos en $O(\log n)$: la posición de cada elemento se deduce de los tamaños de los subárboles en lugar de guardarse como clave.
+    Un **treap implícito** es una secuencia en la que podemos **cortar, pegar e invertir** pedazos en $O(\log n)$: la posición de cada elemento la deducimos de los tamaños de los subárboles en lugar de guardarla como clave.
 
 ## Qué cubre
 
@@ -19,9 +19,9 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-En [Árboles balanceados (*treap*)](arboles-balanceados.md) el árbol guarda **claves ordenadas**. Pero si lo que importa es la **posición** en una secuencia ("el elemento número $k$"), la clave puede ser **implícita**: el $k$-ésimo elemento es el que queda con $k - 1$ elementos a su izquierda en el recorrido en orden.
+En [Árboles balanceados (*treap*)](arboles-balanceados.md) el árbol guarda **claves ordenadas**. Pero si lo que nos importa es la **posición** en una secuencia ("el elemento número $k$"), la clave puede ser **implícita**: el $k$-ésimo elemento es el que queda con $k - 1$ elementos a su izquierda en el recorrido en orden.
 
-Con eso, una secuencia admite operaciones que un arreglo no puede hacer rápido: mover un bloque del medio al final, o invertir un tramo.
+Con esto, una secuencia admite operaciones que un arreglo no puede hacer rápido: mover un bloque del medio al final, o invertir un tramo.
 
 ## Concepto
 
@@ -35,16 +35,16 @@ Con ellas:
 - **Insertar** en la posición $p$: `cortar` en $p$ y `unir(izq, nuevo, der)`.
 - **Borrar** el segmento $[l, r]$: `cortar` dos veces y `unir` los extremos.
 - **Mover** un segmento: cortarlo y reinsertarlo en otro lugar.
-- **Invertir** $[l, r]$: cortar el segmento y marcarlo "invertido". La marca se baja al recorrer: se **intercambian los dos hijos** y se propaga la marca a ellos.
+- **Invertir** $[l, r]$: cortar el segmento y marcarlo "invertido". La marca se baja al recorrer: **intercambiamos los dos hijos** y propagamos la marca a ellos.
 
 Además de suma, un nodo puede guardar cualquier resumen asociativo (mínimo, hash de la secuencia, etc.).
 
 !!! note "Altura esperada"
-    Las prioridades aleatorias mantienen la altura en $O(\log n)$ con alta probabilidad, por eso la recursión es segura incluso con $n = 2 \cdot 10^5$.
+    Las prioridades aleatorias mantienen la altura en $O(\log n)$ con alta probabilidad, por lo que la recursión es segura incluso con $n = 2 \cdot 10^5$.
 
 ## Ejemplo resuelto
 
-**Problema.** Una secuencia de $n$ números y operaciones sobre el rango $[l, r]$: (1) invertirlo, (2) imprimir su suma, (3) moverlo al final de la secuencia. Al terminar, imprimir la secuencia.
+**Problema.** Una secuencia de $n$ números y operaciones sobre el rango $[l, r]$: (1) invertirlo, (2) imprimir su suma, (3) moverlo al final de la secuencia. Al terminar, imprima la secuencia.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -154,7 +154,7 @@ Comprobé el programa contra una simulación con listas en 400 casos pequeños; 
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -172,7 +172,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Close Vertices](https://codeforces.com/problemset/problem/293/E) | Codeforces 293E | 2700 | estructuras de datos, divide y vencerás, árboles <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 

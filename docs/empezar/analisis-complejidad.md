@@ -23,16 +23,16 @@ silabo: "AL1, AL8"
 - Cómo estimar si una solución cabe en el tiempo, a partir de las restricciones.
 
 !!! info "Cómo se relaciona con el resto de la guía"
-    La página [Complejidad](../ioi/nivel-0/complejidad.md) del Nivel 0 es la versión **práctica**: estimar rápido si tu código entra en el límite de tiempo. Esta es la **teoría** que está detrás. Si algún paso te pierde, repasa [Matemática discreta básica](matematica-discreta.md) (sumas, logaritmos, funciones) y [Demostraciones](demostraciones.md) (inducción).
+    La página [Complejidad](../ioi/nivel-0/complejidad.md) del Nivel 0 es la versión **práctica**: estimar rápido si nuestro código entra en el límite de tiempo. Esta es la **teoría** que está detrás. Si algún paso nos pierde, repasemos [Matemática discreta básica](matematica-discreta.md) (sumas, logaritmos, funciones) y [Demostraciones](demostraciones.md) (inducción).
 
-    Sobre el sílabo de la IOI: incluye la notación $O$, las clases de complejidad estándar, el compromiso tiempo-memoria, las mediciones empíricas y el análisis amortizado. Deja **fuera de foco** las notaciones $o$, $\Omega$, $\Theta$ y la distinción entre mejor, peor y promedio, y **excluye** resolver recurrencias. Aun así conviene conocerlas: aparecen en el ICPC, en libros de texto, y te ayudan a razonar con precisión.
+    Sobre el sílabo de la IOI: incluye la notación $O$, las clases de complejidad estándar, el compromiso tiempo-memoria, las mediciones empíricas y el análisis amortizado. Deja **fuera de foco** las notaciones $o$, $\Omega$, $\Theta$ y la distinción entre mejor, peor y promedio, y **excluye** resolver recurrencias. Aun así conviene conocerlas: aparecen en el ICPC, en libros de texto, y nos ayudan a razonar con precisión.
 
 ## 1. Qué medimos
 
-Medir en segundos no sirve para comparar algoritmos: depende de la computadora, del compilador y de los datos. En su lugar, se usa el **modelo RAM**:
+Medir en segundos no sirve para comparar algoritmos: depende de la computadora, del compilador y de los datos. En su lugar, usamos el **modelo RAM**:
 
 - Cada operación elemental cuesta **una unidad**: aritmética, comparación, asignación, acceso a una posición de un arreglo.
-- Se cuenta cuántas unidades gasta el algoritmo en función del **tamaño de la entrada**, que llamamos $n$.
+- Contamos cuántas unidades gasta el algoritmo en función del **tamaño de la entrada**, que llamamos $n$.
 
 El modelo es una simplificación (una división no cuesta igual que una suma, y un acceso a memoria lejana es más lento que uno cercano), pero para comparar algoritmos funciona muy bien. Las constantes que ignora se vuelven a mirar al final, en la sección de estimación.
 
@@ -42,7 +42,7 @@ El modelo es una simplificación (una división no cuesta igual que una suma, y 
 - Si la entrada es un **grafo**, se usan $n$ vértices y $m$ aristas: el costo se escribe en función de ambos, por ejemplo $O(n + m)$.
 - Si la entrada es **un número** $N$, el tamaño real es la cantidad de **bits**, que es $\log_2 N$, no $N$.
 
-Esto último tiene consecuencias. Comprobar si $N$ es primo con división de prueba cuesta $O(\sqrt{N})$. Parece rápido, pero $\sqrt{N}$ es $2^{(\log_2 N)/2}$: **exponencial en el tamaño real** de la entrada. A estos algoritmos, cuyo costo es polinomial en el *valor* de un número pero no en su cantidad de bits, se les llama **pseudopolinomiales**. La mochila $O(nW)$ es el ejemplo clásico.
+Esto último tiene consecuencias. Por ejemplo, comprobar si $N$ es primo con división de prueba cuesta $O(\sqrt{N})$. Parece rápido, pero $\sqrt{N}$ es $2^{(\log_2 N)/2}$: **exponencial en el tamaño real** de la entrada. A estos algoritmos, cuyo costo es polinomial en el *valor* de un número pero no en su cantidad de bits, se les llama **pseudopolinomiales**. La mochila $O(nW)$ es el ejemplo clásico.
 
 ## 2. Notación asintótica
 
@@ -69,7 +69,7 @@ La lectura intuitiva es como comparar con $\le$, $\ge$, $=$, $<$ y $>$:
 
 ### Cómo demostrar una cota
 
-**Ejemplo.** Demostrar que $3n^2 + 10n + 7 = O(n^2)$.
+**Ejemplo.** Demostremos que $3n^2 + 10n + 7 = O(n^2)$.
 
 Para todo $n \ge 1$ se cumple $n \le n^2$ y $1 \le n^2$. Entonces
 
@@ -115,7 +115,7 @@ Y la base del logaritmo no importa, pero un logaritmo **dentro** de un exponente
 ### Dos errores de lenguaje frecuentes
 
 - El signo "$=$" es un abuso: $O(g)$ es un **conjunto** de funciones, y "$f = O(g)$" significa $f \in O(g)$. Por eso no tiene sentido escribir $O(n) = f(n)$ al revés.
-- "El algoritmo es *al menos* $O(n^2)$" no significa nada, porque $O$ es una cota **superior**. Para decir "al menos" se usa $\Omega$.
+- "El algoritmo es *al menos* $O(n^2)$" no significa nada, porque $O$ es una cota **superior**. Para decir "al menos" usamos $\Omega$.
 
 ### La escalera de crecimiento
 
@@ -144,7 +144,7 @@ Un mismo algoritmo puede tardar distinto según **qué** entrada reciba, no solo
 - **Peor caso:** está al final o no está, $\Theta(n)$.
 - **Caso promedio:** si el valor está en una posición al azar, se revisan unos $n/2$ elementos, $\Theta(n)$.
 
-En programación competitiva **se analiza el peor caso**, porque los casos de prueba los eligen personas que buscan romper tu solución. Un algoritmo que es rápido "en promedio" pero tiene un caso malo que el juez incluye, falla.
+En programación competitiva **analizamos el peor caso**, porque los casos de prueba los eligen personas que buscan romper nuestra solución. Un algoritmo que es rápido "en promedio" pero tiene un caso malo que el juez incluye, falla.
 
 !!! example "Quicksort"
     *Quicksort* con pivote fijo tiene peor caso $\Theta(n^2)$ (por ejemplo, con el arreglo ya ordenado) y caso promedio $\Theta(n \log n)$. La función `sort` de C++ usa *introsort*, que cambia de estrategia cuando detecta que está yendo mal, y garantiza $O(n \log n)$ **en el peor caso**.
@@ -158,7 +158,7 @@ Cuando el algoritmo usa azar (*algoritmos aleatorizados*) se habla del costo **e
 1. **Secuencia:** se suman los costos, y manda el mayor.
 2. **Bucle:** (cantidad de iteraciones) $\times$ (costo de una iteración).
 3. **Bucles anidados independientes:** se multiplican.
-4. **Bucles anidados dependientes:** hay que sumar, no multiplicar.
+4. **Bucles anidados dependientes:** tenemos que sumar, no multiplicar.
 5. **Llamada a una función:** se cuenta el costo de lo que hace por dentro.
 
 ### Patrones que aparecen siempre
@@ -210,7 +210,7 @@ int main() {
 }
 ```
 
-Imprime `1000000 500500 10 7069 31`. Fíjate en el cuarto número: $n \ln n \approx 6908$ y el valor real es $7069$, del mismo orden, mientras que $n^2 = 10^6$ está lejísimos.
+Imprime `1000000 500500 10 7069 31`. Fijémonos en el cuarto número: $n \ln n \approx 6908$ y el valor real es $7069$, del mismo orden, mientras que $n^2 = 10^6$ está lejísimos.
 
 ### Costos escondidos
 
@@ -233,7 +233,7 @@ El análisis falla cuando una línea que parece barata cuesta mucho. Estos son l
 
 ## 5. Recurrencias y el teorema maestro
 
-Para analizar un algoritmo recursivo se escribe una **recurrencia**: una ecuación que expresa el costo $T(n)$ en términos del costo de las llamadas más pequeñas.
+Para analizar un algoritmo recursivo escribimos una **recurrencia**: una ecuación que expresa el costo $T(n)$ en términos del costo de las llamadas más pequeñas.
 
 ### Recurrencias que debes reconocer
 
@@ -248,13 +248,13 @@ Para analizar un algoritmo recursivo se escribe una **recurrencia**: una ecuaci�
 
 ### Método 1: expansión
 
-Se reemplaza la recurrencia en sí misma hasta ver el patrón. Para $T(n) = T(n-1) + n$ con $T(0) = 0$:
+Reemplazamos la recurrencia en sí misma hasta ver el patrón. Para $T(n) = T(n-1) + n$ con $T(0) = 0$:
 
 $$T(n) = n + (n-1) + (n-2) + \dots + 1 = \frac{n(n+1)}{2} = \Theta(n^2)$$
 
 ### Método 2: árbol de recursión
 
-Se dibuja cada llamada con su costo y se suma **por niveles**. Para $T(n) = 2\,T(n/2) + n$:
+Dibujamos cada llamada con su costo y sumamos **por niveles**. Para $T(n) = 2\,T(n/2) + n$:
 
 | Nivel | Cantidad de subproblemas | Tamaño de cada uno | Costo del nivel |
 |---|---|---|---|
@@ -268,7 +268,7 @@ Hay $\log_2 n + 1$ niveles y cada uno cuesta $n$, así que el total es $\Theta(n
 
 ### Método 3: el teorema maestro
 
-Sirve para recurrencias de la forma "divido en $a$ subproblemas de tamaño $n/b$ y combino en tiempo $n^d$".
+Sirve para recurrencias de la forma "dividimos en $a$ subproblemas de tamaño $n/b$ y combinamos en tiempo $n^d$".
 
 !!! note "Teorema maestro (versión simple)"
     Si $T(n) = a\,T(n/b) + \Theta(n^d)$, con $a \ge 1$, $b > 1$ y $d \ge 0$, entonces
@@ -301,7 +301,7 @@ Es una **suma geométrica** de razón $a / b^d$:
 | Multiplicación ingenua por bloques | 4 | 2 | 1 | 2 | $\Theta(n^2)$ |
 
 !!! warning "Cuándo no aplica"
-    El teorema exige subproblemas **del mismo tamaño**. Para $T(n) = T(n/3) + T(2n/3) + n$ hay que usar el árbol de recursión: cada nivel cuesta a lo sumo $n$ y hay unos $\log_{3/2} n$ niveles, así que es $O(n \log n)$.
+    El teorema exige subproblemas **del mismo tamaño**. Para $T(n) = T(n/3) + T(2n/3) + n$ tenemos que usar el árbol de recursión: cada nivel cuesta a lo sumo $n$ y hay unos $\log_{3/2} n$ niveles, así que es $O(n \log n)$.
 
 ## 6. Análisis amortizado
 
@@ -313,7 +313,7 @@ Cuando el vector se llena, reserva el doble de espacio y copia todo. Esa operaci
 
 $$1 + 2 + 4 + \dots + 2^{\lfloor \log_2 n \rfloor} \le 2n$$
 
-El trabajo total es $n$ escrituras más a lo sumo $2n$ copias, es decir $O(n)$, y por tanto **$O(1)$ amortizado** por inserción. Puedes comprobarlo:
+El trabajo total es $n$ escrituras más a lo sumo $2n$ copias, es decir $O(n)$, y por tanto **$O(1)$ amortizado** por inserción. Podemos comprobarlo:
 
 ```cpp
 #include <bits/stdc++.h>
@@ -365,7 +365,7 @@ Es la forma general. Se define una **función de potencial** $\Phi$, que mide "c
 
 $$\hat{c} = c + \Phi_{\text{después}} - \Phi_{\text{antes}}$$
 
-Sumando sobre toda la secuencia, los potenciales se cancelan y el costo real total es a lo sumo el amortizado total. En la pila monótona se toma $\Phi$ como el tamaño de la pila: insertar sube $\Phi$ en 1 y un `pop` lo baja en 1, así que el `while` "se paga solo" con lo acumulado antes.
+Sumando sobre toda la secuencia, los potenciales se cancelan y el costo real total es a lo sumo el amortizado total. En la pila monótona tomamos $\Phi$ como el tamaño de la pila: insertar sube $\Phi$ en 1 y un `pop` lo baja en 1, así que el `while` "se paga solo" con lo acumulado antes.
 
 !!! warning "Amortizado no es lo mismo que promedio"
     - **Promedio** supone que las entradas son aleatorias. **Amortizado** no supone nada: es un peor caso sobre secuencias de operaciones.
@@ -374,7 +374,7 @@ Sumando sobre toda la secuencia, los potenciales se cancelan y el costo real tot
 
 ## 7. Complejidad en memoria
 
-También se analiza cuánta memoria usa el algoritmo, en función de $n$.
+También analizamos cuánta memoria usa el algoritmo, en función de $n$.
 
 - Un `int` ocupa 4 bytes y un `long long` 8. Un arreglo de $10^6$ enteros son unos 4 MB.
 - El límite habitual es 256 MB: caben unos $6 \times 10^7$ `int`, pero **una tabla de $5000 \times 5000$ de `int` ocupa 100 MB**, y una de `long long`, 200 MB.
@@ -383,7 +383,7 @@ También se analiza cuánta memoria usa el algoritmo, en función de $n$.
 
 ## 8. Estimar con las restricciones
 
-La habilidad más útil: mirar el límite de $n$ del enunciado y deducir qué complejidad se espera.
+La habilidad más útil es mirar el límite de $n$ del enunciado y deducir qué complejidad se espera.
 
 Una computadora de juez hace del orden de $10^8$ operaciones simples por segundo. Con un límite de 1 a 2 segundos, la meta es un máximo de unas $10^8$ a $2 \times 10^8$ operaciones.
 
@@ -397,11 +397,11 @@ Una computadora de juez hace del orden de $10^8$ operaciones simples por segundo
 | $n \le 10^6$ a $10^7$ | $O(n)$, o $O(n \log n)$ con constante pequeña | Criba, prefijos, dos punteros |
 | $n$ hasta $10^{18}$ | $O(\log n)$ o $O(\sqrt{n})$ | Potencia rápida, divisores |
 
-**Ejemplo.** Con $n = 2 \times 10^5$, una solución $O(n^2)$ hace $4 \times 10^{10}$ operaciones, que son unos 400 segundos. Una $O(n \log n)$ hace unas $3.5 \times 10^6$: tres órdenes de magnitud menos. El enunciado ya te dijo que hay que buscar otra idea.
+**Ejemplo.** Con $n = 2 \times 10^5$, una solución $O(n^2)$ hace $4 \times 10^{10}$ operaciones, que son unos 400 segundos. Una $O(n \log n)$ hace unas $3.5 \times 10^6$: tres órdenes de magnitud menos. El enunciado ya nos dijo que hay que buscar otra idea.
 
 ### ¿Pasará el límite de tiempo? Una regla a simple vista
 
-Antes de programar, cuenta las operaciones del **peor caso** con las constantes a la vista, y compáralas con el presupuesto del límite de tiempo. Para un límite de **1 segundo** en C++:
+Antes de programar, contemos las operaciones del **peor caso** con las constantes a la vista, y comparémoslas con el presupuesto del límite de tiempo. Para un límite de **1 segundo** en C++:
 
 | Operaciones estimadas | Veredicto | Qué hacer |
 |---|---|---|
@@ -437,7 +437,7 @@ La notación $O$ las oculta, pero son reales:
 
 ### Medir empíricamente
 
-Cuando dudas, mide. Si al duplicar $n$ el tiempo se **duplica**, el costo es lineal; si se **cuadruplica**, cuadrático; si se multiplica por algo ligeramente mayor que 2, es $n \log n$. Este programa ordena arreglos aleatorios y muestra cuánto crece el tiempo:
+Cuando dudamos, midamos. Si al duplicar $n$ el tiempo se **duplica**, el costo es lineal; si se **cuadruplica**, cuadrático; si se multiplica por algo ligeramente mayor que 2, es $n \log n$. Este programa ordena arreglos aleatorios y muestra cuánto crece el tiempo:
 
 ```cpp
 #include <bits/stdc++.h>
@@ -467,7 +467,7 @@ int main() {
 }
 ```
 
-Verás factores cercanos a $2.1$ en cada fila: la firma de $n \log n$. Los tiempos exactos dependen de tu computadora; el factor no.
+Veremos factores cercanos a $2.1$ en cada fila: la firma de $n \log n$. Los tiempos exactos dependen de tu computadora; el factor no.
 
 ## 9. Más allá: lo polinomial y lo exponencial
 
@@ -477,7 +477,7 @@ Para muchos problemas conocidos (como el viajante o la mochila sin restricciones
 
 ## Ejercicios
 
-Calcula la complejidad en función de $n$ **antes** de abrir la respuesta.
+Calculemos la complejidad en función de $n$ **antes** de abrir la respuesta.
 
 ???+ question "Ejercicio 1"
     ```cpp
@@ -510,7 +510,7 @@ Calcula la complejidad en función de $n$ **antes** de abrir la respuesta.
         Para cada $i$ el interno hace $\lfloor \sqrt{i} \rfloor$ iteraciones. La suma $\sum_{i=1}^{n} \sqrt{i}$ es aproximadamente $\frac{2}{3} n^{3/2}$, así que el total es $\Theta(n \sqrt{n})$.
 
 ???+ question "Ejercicio 4"
-    Resuelve $T(n) = 2\,T(n/2) + n^2$ con el teorema maestro.
+    Resuelva $T(n) = 2\,T(n/2) + n^2$ con el teorema maestro.
 
     ??? success "Respuesta"
 

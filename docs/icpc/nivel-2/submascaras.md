@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Submáscaras y máscaras en otras bases
 
 !!! abstract "En una frase"
-    Recorrer **todas las submáscaras de todas las máscaras** cuesta $3^n$ (no $4^n$), y cuando cada elemento tiene tres estados en lugar de dos, la máscara es un número en **base 3**.
+    Recorrer **todas las submáscaras de todas las máscaras** cuesta $3^n$ (no $4^n$); y cuando cada elemento tiene tres estados en lugar de dos, la máscara es un número en **base 3**.
 
 ## Qué cubre
 
@@ -19,13 +19,13 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-En [DP con máscaras de bits](dp-bitmask.md) cada subconjunto es un número de $0$ a $2^n - 1$. Hay problemas donde una transición **parte un conjunto en dos**: "el conjunto $m$ se reparte en un grupo $s \subseteq m$ y el resto $m \setminus s$". Hay que enumerar, para cada $m$, todos sus subconjuntos $s$.
+En [DP con máscaras de bits](dp-bitmask.md) cada subconjunto es un número de $0$ a $2^n - 1$. Hay problemas donde una transición **parte un conjunto en dos**: "el conjunto $m$ se reparte en un grupo $s \subseteq m$ y el resto $m \setminus s$". Entonces tenemos que enumerar, para cada $m$, todos sus subconjuntos $s$.
 
 ## Concepto
 
 ### El truco
 
-Para recorrer todas las submáscaras de `mask` (de la mayor a la menor):
+Para recorrer todas las submáscaras de `mask` (de la mayor a la menor), hacemos lo siguiente:
 
 ```cpp
 for (int sub = mask; sub > 0; sub = (sub - 1) & mask) {
@@ -40,11 +40,11 @@ for (int sub = mask; sub > 0; sub = (sub - 1) & mask) {
 Cada elemento está, respecto del par $(m, s)$ con $s \subseteq m$, en uno de **tres** estados: fuera de $m$, en $m$ pero no en $s$, o en $s$. Hay $3^n$ pares. Con $n = 15$ son 14 millones; con $n = 18$, 387 millones (al límite).
 
 !!! tip "Fija un elemento para no repetir"
-    Si el reparto no depende del orden de los grupos, obliga a que $s$ contenga el elemento más bajo de $m$ (`sub & (mask & -mask)`). Evita contar el mismo reparto en distinto orden.
+    Si el reparto no depende del orden de los grupos, obligamos a que $s$ contenga el elemento más bajo de $m$ (`sub & (mask & -mask)`). Evita contar el mismo reparto en distinto orden.
 
 ### Máscaras en base 3
 
-Si cada elemento tiene tres estados (por ejemplo, "no usado", "usado una vez", "usado dos veces"; o una casilla vacía, X u O), el estado es un número en **base 3**: $\sum_i e_i \cdot 3^i$. Se leen y modifican los dígitos con divisiones y potencias precalculadas:
+Si cada elemento tiene tres estados (por ejemplo, "no usado", "usado una vez", "usado dos veces"; o una casilla vacía, X u O), el estado es un número en **base 3**: $\sum_i e_i \cdot 3^i$. Leemos y modificamos los dígitos con divisiones y potencias precalculadas:
 
 - leer el estado de $i$: `(x / pot3[i]) % 3`
 - cambiar ese estado de $0$ a $t$: `x + t * pot3[i]`
@@ -55,7 +55,7 @@ El número de estados es $3^n$, que con $n \le 12$ cabe en memoria.
 
 ### Repartir en grupos
 
-**Problema.** $n \le 15$ personas deben viajar en grupos; para cada subconjunto de personas se conoce el costo de que viajen juntas. Minimizar el costo total de repartir a todos.
+**Problema.** $n \le 15$ personas deben viajar en grupos; para cada subconjunto de personas se conoce el costo de que viajen juntas. Minimice el costo total de repartir a todos.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -145,7 +145,7 @@ El tablero es un número de 9 dígitos en base 3 (como mucho $3^9 = 19\,683$ est
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -163,11 +163,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [PolandBall and Gifts](https://codeforces.com/problemset/problem/755/F) | Codeforces 755F | 2600 | máscaras de bits, DP, voraz <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Terminar el bucle con `sub >= 0`**: `(0 - 1) & mask` vuelve a `mask` y el bucle no termina. Usa `sub > 0` y trata la submáscara vacía aparte si hace falta.
+- **Terminar el bucle con `sub >= 0`**: `(0 - 1) & mask` vuelve a `mask` y el bucle no termina. Mejor usemos `sub > 0` y tratemos la submáscara vacía aparte si hace falta.
 - **Creer que son $4^n$.** Es $3^n$, por eso $n = 20$ no funciona pero $n = 15$ sí.
 - **Olvidar la restricción del elemento más bajo** y contar repartos repetidos (o multiplicar la respuesta por un factorial de más).
-- **Usar `1 << n` con `n` grande en `int`**: con $n \ge 31$ se desborda; en estos problemas no debería pasar.
+- **Usar `1 << n` con `n` grande en `int`**: con $n \ge 31$ hay overflow; en estos problemas no debería pasar.

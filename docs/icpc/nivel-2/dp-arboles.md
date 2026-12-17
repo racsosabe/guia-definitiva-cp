@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # DP en árboles y re-enraizamiento
 
 !!! abstract "En una frase"
-    En un árbol, la respuesta de un vértice suele depender de las respuestas de sus **hijos**; con un orden "hijos primero" se calcula todo en $O(n)$, y con **re-enraizamiento** se obtiene la respuesta para *cada* vértice como raíz sin repetir el trabajo.
+    En un árbol, la respuesta de un vértice suele depender de las respuestas de sus **hijos**; con un orden "hijos primero" calculamos todo en $O(n)$, y con **re-enraizamiento** obtenemos la respuesta para *cada* vértice como raíz sin repetir el trabajo.
 
 ## Qué cubre
 
@@ -19,11 +19,11 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Un árbol no tiene ciclos, así que, al enraizarlo, el subárbol de cada hijo es un **subproblema independiente**. Es como la DP de siempre, pero el orden de los estados lo da la estructura del árbol.
+Un árbol no tiene ciclos, así que, al enraizarlo, el subárbol de cada hijo es un **subproblema independiente**. Es como la DP de siempre, pero el orden de los estados nos lo da la estructura del árbol.
 
 ## Concepto
 
-**Receta.** Enraiza en un vértice. Define `f[v]` como la respuesta del subárbol de $v$. Calcula `f[v]` combinando los `f[u]` de los hijos. El orden: recorre los vértices en **BFS** desde la raíz y procésalos **del último al primero**: cada hijo se procesa antes que su padre.
+**Receta.** Enraizamos en un vértice y definimos `f[v]` como la respuesta del subárbol de $v$. Calculamos `f[v]` combinando los `f[u]` de los hijos. Para el orden, recorremos los vértices en **BFS** desde la raíz y los procesamos **del último al primero**, así cada hijo se procesa antes que su padre.
 
 **Conjunto independiente de peso máximo** (sin dos vértices adyacentes): dos estados por vértice.
 
@@ -33,17 +33,17 @@ $$\text{tomar}[v] = w_v + \sum_{u} \text{no\_tomar}[u], \qquad \text{no\_tomar}[
 
 Para calcular, por ejemplo, la **suma de distancias desde cada vértice a todos los demás**:
 
-1. Con raíz 0, calcula `tam[v]` y `abajo[v]` = suma de distancias de $v$ a los vértices de su subárbol.
+1. Con raíz 0, calculamos `tam[v]` y `abajo[v]` = suma de distancias de $v$ a los vértices de su subárbol.
 2. La respuesta de la raíz es `abajo[0]`.
-3. Al mover la raíz de $p$ a su hijo $v$: los `tam[v]` vértices del subárbol de $v$ **se acercan** 1, y los otros $n - \text{tam}[v]$ **se alejan** 1.
+3. Al mover la raíz de $p$ a su hijo $v$, los `tam[v]` vértices del subárbol de $v$ **se acercan** 1, y los otros $n - \text{tam}[v]$ **se alejan** 1.
 
 $$\text{res}[v] = \text{res}[p] + (n - \text{tam}[v]) - \text{tam}[v] = \text{res}[p] + n - 2\,\text{tam}[v]$$
 
-Cuando el cambio no es tan simple, el patrón es: "respuesta de $v$ = combinación de las respuestas de sus hijos **y** de la información que viene desde su padre (el árbol sin el subárbol de $v$)".
+Cuando el cambio no es tan simple, el patrón es el siguiente: "respuesta de $v$ = combinación de las respuestas de sus hijos **y** de la información que viene desde su padre (el árbol sin el subárbol de $v$)".
 
 ## Ejemplo resuelto
 
-**Problema.** Dado un árbol con pesos en los vértices, imprimir el peso máximo de un conjunto de vértices sin dos adyacentes y, para cada vértice, la suma de las distancias a todos los demás.
+**Problema.** Dado un árbol con pesos en los vértices, imprima el peso máximo de un conjunto de vértices sin dos adyacentes y, para cada vértice, la suma de las distancias a todos los demás.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -106,7 +106,7 @@ Comprobé el programa en 300 árboles aleatorios pequeños contra fuerza bruta (
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -124,11 +124,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Distinctive Roots in a Tree](https://codeforces.com/problemset/problem/1467/E) | Codeforces 1467E | 2500 | estructuras de datos, DFS, DP, árboles <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Recursión en un árbol que parece una lista** ($n = 2 \cdot 10^5$): desborda la pila. Usa el orden BFS al revés.
-- **Olvidar el padre** al recorrer los vecinos: se recorre una arista de vuelta y se entra en ciclo.
+- **Recursión en un árbol que parece una lista** ($n = 2 \cdot 10^5$): desborda la pila. Mejor usemos el orden BFS al revés.
+- **Olvidar el padre** al recorrer los vecinos: recorremos una arista de vuelta y entramos en ciclo.
 - **Re-enraizar sin la parte "que viene del padre"**: la respuesta de $v$ no depende solo de sus hijos.
 - **Usar `int`** en sumas de distancias: llegan a $n^2 / 2$.

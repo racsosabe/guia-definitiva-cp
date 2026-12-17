@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # DP sobre subconjuntos (SOS)
 
 !!! abstract "En una frase"
-    La **suma sobre subconjuntos** (SOS DP) calcula, para cada máscara, la suma de los valores de todos sus subconjuntos (o superconjuntos) en $O(B \cdot 2^B)$, en lugar de $O(3^B)$.
+    La **suma sobre subconjuntos** (SOS DP) nos da, para cada máscara, la suma de los valores de todos sus subconjuntos (o superconjuntos) en $O(B \cdot 2^B)$, en lugar de $O(3^B)$.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Quieres $f[m] = \sum_{s \subseteq m} a[s]$ para **todas** las máscaras $m$ de $B$ bits. Recorrer las submáscaras de cada una cuesta $3^B$ en total. Pero se puede construir **un bit a la vez**: primero suma solo respecto al bit 0, luego respecto al 0 y 1, etc., como una suma de prefijos multidimensional con dimensión 2 en cada eje.
+Supongamos que queremos $f[m] = \sum_{s \subseteq m} a[s]$ para **todas** las máscaras $m$ de $B$ bits. Recorrer las submáscaras de cada una cuesta $3^B$ en total. Pero podemos construirlo **un bit a la vez**: primero sumamos solo respecto al bit 0, luego respecto al 0 y 1, y así sucesivamente, como una suma de prefijos multidimensional con dimensión 2 en cada eje.
 
 ## Concepto
 
@@ -30,14 +30,14 @@ $$f[m] \mathrel{+}= f[m \oplus 2^b]$$
 Después de procesar el bit $b$, $f[m]$ es la suma sobre los subconjuntos de $m$ que **difieren de $m$ solo en los bits $0..b$**. Tras todos los bits, son todos los subconjuntos. Total: $O(B \cdot 2^B)$.
 
 - **Superconjuntos**: lo mismo con las máscaras que **no** tienen el bit, sumando `f[m | (1 << b)]`.
-- **Máximo, mínimo, OR** en lugar de la suma: la operación debe ser asociativa y conmutativa; para suma y "contar" se debe tener cuidado con duplicar subconjuntos (aquí no, porque cada paso toma un bit nuevo).
+- **Máximo, mínimo, OR** en lugar de la suma: la operación debe ser asociativa y conmutativa; para suma y "contar" hay que tener cuidado con duplicar subconjuntos (aquí no, porque cada paso toma un bit nuevo).
 - **Inversa**: restar en el mismo orden recupera los valores originales (inclusión-exclusión), útil para convolución sobre subconjuntos.
 
 **Parejas con $a \& b = 0$.** Para cada $x$, los $y$ que no comparten bits con $x$ son los **subconjuntos del complemento** de $x$. Con `sub[m]` = cantidad de números que son subconjunto de $m$, la respuesta es $\sum_x \text{sub}[\sim x]$.
 
 ## Ejemplo resuelto
 
-**Problema.** $n$ números de $B$ bits. Imprimir (1) cuántas parejas ordenadas $(i, j)$ cumplen $a_i \,\&\, a_j = 0$ y (2) cuántos números tienen el bit 0 encendido (como superconjuntos de la máscara $1$).
+**Problema.** $n$ números de $B$ bits. Imprima (1) cuántas parejas ordenadas $(i, j)$ cumplen $a_i \,\&\, a_j = 0$ y (2) cuántos números tienen el bit 0 encendido (como superconjuntos de la máscara $1$).
 
 ```cpp
 #include <bits/stdc++.h>
@@ -77,7 +77,7 @@ Comprobé el programa contra la fuerza bruta en 200 casos aleatorios.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -95,11 +95,11 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [XOR Counting](https://codeforces.com/problemset/problem/1815/D) | Codeforces 1815D | 2600 | máscaras de bits, combinatoria, DP, matemática <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
-- **Cambiar el orden de los bucles** (máscaras por fuera, bits por dentro): suma subconjuntos repetidos. Los bits van por fuera.
+- **Cambiar el orden de los bucles** (máscaras por fuera, bits por dentro): suma subconjuntos repetidos. Los bits van por fuera, así que ten cuidado con el orden.
 - **Sumar al revés** (usar el subconjunto en lugar de la máscara con el bit): confunde subconjuntos con superconjuntos.
 - **Olvidar el complemento** al contar parejas con AND $0$: `todos ^ x`.
 - **Memoria**: $2^{B}$ valores de 8 bytes; con $B = 22$ son 32 MB.

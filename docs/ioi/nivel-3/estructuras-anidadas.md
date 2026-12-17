@@ -9,7 +9,7 @@ silabo: "AL3b"
 # Estructuras anidadas
 
 !!! abstract "En una frase"
-    A veces una estructura de datos guarda **otras estructuras** dentro de sus nodos (un conjunto por cada valor, un vector ordenado por cada nodo del *segment tree*), y eso permite responder preguntas que ninguna sola puede.
+    A veces una estructura de datos guarda **otras estructuras** dentro de sus nodos (un conjunto por cada valor, un vector ordenado por cada nodo del *segment tree*), y eso nos permite responder preguntas que ninguna sola puede.
 
 ## Qué cubre
 
@@ -20,12 +20,12 @@ silabo: "AL3b"
 
 ## Intuición
 
-Los [*segment trees*](segment-tree.md) y los [Fenwick](fenwick.md) responden preguntas como "la suma del rango". Pero preguntas como **"¿cuántos elementos del rango $[l, r]$ son menores o iguales que $x$?"** no se resumen con un número por nodo. Hace falta saber **cuáles** valores hay en cada nodo.
+Los [*segment trees*](segment-tree.md) y los [Fenwick](fenwick.md) responden preguntas como "la suma del rango". Pero preguntas como **"¿cuántos elementos del rango $[l, r]$ son menores o iguales que $x$?"** no se resumen con un número por nodo. Necesitamos saber **cuáles** valores hay en cada nodo.
 
-La solución: cada nodo guarda dentro **su propia estructura** (un vector ordenado, un `set`...). El costo de una operación es el de recorrer la estructura externa y, en cada nodo visitado, pagar el costo de la estructura interna.
+La solución es que cada nodo guarde dentro **su propia estructura** (un vector ordenado, un `set`...). Así, el costo de una operación es el de recorrer la estructura externa y, en cada nodo visitado, pagar el costo de la estructura interna.
 
 !!! info "Qué pide el sílabo de la IOI"
-    El sílabo incluye anidar estructuras de datos, como "una secuencia de conjuntos". **Excluye** las estructuras **bidimensionales** tipo árbol (por ejemplo, un *treap* de *treaps* para consultas 2D). La frontera exacta entre las dos cosas no está bien definida: el *merge sort tree* de más abajo anida solo un vector simple dentro de un árbol de una dimensión, pero ya está cerca de ese límite, así que no esperes problemas que exijan estructuras anidadas más elaboradas.
+    El sílabo incluye anidar estructuras de datos, como "una secuencia de conjuntos". **Excluye** las estructuras **bidimensionales** tipo árbol (por ejemplo, un *treap* de *treaps* para consultas 2D). La frontera exacta entre las dos cosas no está bien definida: el *merge sort tree* de más abajo anida solo un vector simple dentro de un árbol de una dimensión, pero ya está cerca de ese límite, así que no esperemos problemas que exijan estructuras anidadas más elaboradas.
 
 ## Concepto
 
@@ -40,14 +40,14 @@ La estructura exterior es un `map` (o un arreglo) y cada entrada guarda un `set`
 
 Cada nodo del *segment tree* guarda **ordenados** todos los valores de su rango, obtenidos mezclando los de sus dos hijos (como en *merge sort*). Para contar los menores o iguales que $x$ en un rango $[l, r]$:
 
-1. Se descompone $[l, r]$ en $O(\log n)$ nodos completos, como en una consulta normal.
-2. En cada uno de esos nodos se hace una **búsqueda binaria** ($O(\log n)$) del primer valor mayor que $x$.
+1. Descomponemos $[l, r]$ en $O(\log n)$ nodos completos, como en una consulta normal.
+2. En cada uno de esos nodos hacemos una **búsqueda binaria** ($O(\log n)$) del primer valor mayor que $x$.
 
 Una consulta cuesta $O(\log^2 n)$, y la memoria es $O(n \log n)$: cada elemento aparece en un nodo de cada nivel.
 
 ## Ejemplo resuelto 1: la siguiente aparición de un valor
 
-**Problema.** Un arreglo de $n$ enteros y $q$ operaciones: `1 i x` cambia $a_i$ por $x$; `2 i x` pide la **primera posición $\ge i$** donde hay un $x$ (o `-1`).
+**Problema.** Un arreglo de $n$ enteros y $q$ operaciones: `1 i x` cambia $a_i$ por $x$; `2 i x` pide imprimir la **primera posición $\ge i$** donde hay un $x$ (o `-1`).
 
 ```cpp
 #include <bits/stdc++.h>
@@ -84,11 +84,11 @@ int main() {
 }
 ```
 
-Cada operación cuesta $O(\log n)$. El `set` mantiene las posiciones **ordenadas**, y `lower_bound(i)` halla la primera que es $\ge i$.
+Cada operación cuesta $O(\log n)$. El `set` mantiene las posiciones **ordenadas**, y `lower_bound(i)` nos da la primera que es $\ge i$.
 
 ## Ejemplo resuelto 2: contar menores o iguales en un rango
 
-**Problema.** Un arreglo **fijo** de $n$ enteros y $q$ consultas `l r x`: ¿cuántos elementos de $a_l \dots a_r$ son menores o iguales que $x$?
+**Problema.** Un arreglo **fijo** de $n$ enteros y $q$ consultas `l r x`: para cada una, imprima cuántos elementos de $a_l \dots a_r$ son menores o iguales que $x$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -131,11 +131,11 @@ int main() {
 }
 ```
 
-El código usa `merge` de la STL para mezclar los vectores de los hijos y `upper_bound` para la búsqueda binaria. La construcción cuesta $O(n \log n)$ y cada consulta, $O(\log^2 n)$. Este mismo problema se puede resolver con un [árbol persistente](persistentes.md) en $O(\log n)$ por consulta; la versión anidada es más corta de escribir.
+El código usa `merge` de la STL para mezclar los vectores de los hijos y `upper_bound` para la búsqueda binaria. La construcción cuesta $O(n \log n)$ y cada consulta, $O(\log^2 n)$. Este mismo problema también lo podemos resolver con un [árbol persistente](persistentes.md) en $O(\log n)$ por consulta, pero la versión anidada es más corta de escribir.
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -155,7 +155,7 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 
 ## Errores comunes
 
-- Usar `vector` ordenado en un nodo cuando hay **actualizaciones**: insertar en el medio cuesta $O(n)$. Con cambios, se usa `set` o un árbol más avanzado.
-- Olvidar que la memoria es $O(n \log n)$: con $n = 2 \times 10^5$ son unos $3.6 \times 10^6$ enteros, y está bien, pero con $n = 10^6$ y muchos niveles hay que contarlos.
+- Usar `vector` ordenado en un nodo cuando hay **actualizaciones**: insertar en el medio cuesta $O(n)$. Con cambios, usamos `set` o un árbol más avanzado.
+- Olvidar que la memoria es $O(n \log n)$: con $n = 2 \times 10^5$ son unos $3.6 \times 10^6$ enteros, y está bien, pero con $n = 10^6$ y muchos niveles tenemos que contarlos.
 - Confundir la complejidad: $O(\log^2 n)$ por consulta significa $\log n$ nodos por $\log n$ cada uno.
-- Dejar un `set` vacío dentro del `map` y olvidar que `map::operator[]` crea la entrada. Para solo consultar, usa `find`.
+- Dejar un `set` vacío dentro del `map` y olvidar que `map::operator[]` crea la entrada. Para solo consultar, usemos `find`.

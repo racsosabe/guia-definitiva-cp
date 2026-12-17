@@ -9,7 +9,7 @@ silabo: "Fuera del sílabo"
 # Autómata de sufijos
 
 !!! abstract "En una frase"
-    El **autómata de sufijos** es el autómata mínimo que reconoce **todas las subcadenas** de una cadena; se construye en línea en $O(n)$ y tiene a lo sumo $2n$ estados, con lo que se responden problemas de subcadenas con DP sobre un grafo.
+    El **autómata de sufijos** es el autómata mínimo que reconoce **todas las subcadenas** de una cadena; se construye en línea en $O(n)$ y tiene a lo sumo $2n$ estados, con lo que respondemos problemas de subcadenas con DP sobre un grafo.
 
 ## Qué cubre
 
@@ -19,7 +19,7 @@ silabo: "Fuera del sílabo"
 
 ## Intuición
 
-Dos subcadenas de $s$ son "equivalentes" si **terminan en las mismas posiciones** de $s$. Cada clase es un estado del autómata. Las subcadenas de una clase son todos los **sufijos** de la más larga, hasta cierto largo mínimo. Por eso el autómata es tan chico (no $O(n^2)$ estados).
+Dos subcadenas de $s$ son "equivalentes" si **terminan en las mismas posiciones** de $s$. Cada clase es un estado del autómata, y las subcadenas de una clase son todos los **sufijos** de la más larga, hasta cierto largo mínimo. Por eso el autómata es tan chico (no $O(n^2)$ estados).
 
 ## Concepto
 
@@ -31,23 +31,23 @@ Cada estado $v$ guarda:
 
 La clase de $v$ contiene `largo[v] - largo[enlace[v]]` subcadenas.
 
-**Construcción en línea.** Al agregar un carácter $c$: se crea el estado `cur` con `largo = ultimo.largo + 1`. Se recorren los enlaces desde `ultimo` agregando la transición por $c$ hasta encontrar un estado que ya la tenga. Con el estado $q$ que tiene esa transición:
+**Construcción en línea.** Al agregar un carácter $c$, creamos el estado `cur` con `largo = ultimo.largo + 1`. Recorremos los enlaces desde `ultimo` agregando la transición por $c$ hasta encontrar un estado que ya la tenga. Con el estado $q$ que tiene esa transición:
 
 - si `largo[p] + 1 == largo[q]`: el enlace de `cur` es $q$;
-- si no, se **clona** $q$ (con el largo recortado) para separar las subcadenas que ya no son equivalentes, y se redirigen las transiciones.
+- si no, **clonamos** $q$ (con el largo recortado) para separar las subcadenas que ya no son equivalentes, y redirigimos las transiciones.
 
 Cada carácter cuesta $O(1)$ amortizado.
 
 **Usos.**
 
 - **Subcadenas distintas**: $\sum_v (\text{largo}[v] - \text{largo}[\text{enlace}[v]])$.
-- **Apariciones**: los estados que se crean con cada carácter (no clones) valen 1; se suman por el árbol de enlaces del más largo al más corto.
+- **Apariciones**: los estados que se crean con cada carácter (no clones) valen 1; las sumamos por el árbol de enlaces del más largo al más corto.
 - **¿Es subcadena?**: recorrer las transiciones.
 - **Subcadena común más larga** de dos cadenas: construir el autómata de una y recorrer la otra.
 
 ## Ejemplo resuelto
 
-**Problema.** Dada una cadena en minúsculas, imprimir su número de subcadenas distintas y, para varias consultas, cuántas veces aparece cada una como subcadena.
+**Problema.** Dada una cadena en minúsculas, imprima su número de subcadenas distintas y, para varias consultas, cuántas veces aparece cada una como subcadena.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -140,7 +140,7 @@ Comprobé el programa contra una enumeración en 500 cadenas pequeñas; con $2 \
 
 ## Problemas
 
-Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.
+Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calificación pública del problema; CSES no publica una (`n/d`), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.
 
 | Hecho | Nivel | Problema | Fuente | Dif. | Idea o etiquetas |
 |:-:|---|---|---|--:|---|
@@ -158,12 +158,12 @@ Tres problemas por nivel, con ideas distintas. En Codeforces, *Dif.* es la calif
 | <input type="checkbox" disabled> | Muy difícil | [Paper task](https://codeforces.com/problemset/problem/653/F) | Codeforces 653F | 2600 | estructuras de datos, estructuras de sufijos, strings <!-- sugerido por etiquetas: revisar --> |
 
 !!! note "Sobre estas sugerencias"
-    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.
+    Las filas que no vienen de una lista elegida a mano se escogieron por **etiquetas** y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.
 
 ## Errores comunes
 
 - **Olvidar clonar**: el autómata acepta cadenas que no son subcadenas.
 - **No separar clones de estados normales** al contar apariciones: solo los estados creados por `extender` empiezan con 1.
 - **Propagar apariciones en un orden incorrecto**: debe ser de mayor a menor `largo` (por ejemplo, ordenando por conteo).
-- **Memoria**: hasta $2n$ estados con 26 transiciones cada uno (para $n = 10^6$ son ~200 MB; usa `map` o un alfabeto reducido).
+- **Memoria**: hasta $2n$ estados con 26 transiciones cada uno (para $n = 10^6$ son ~200 MB; mejor usemos `map` o un alfabeto reducido).
 - **Elegir esta estructura cuando basta un arreglo de sufijos**: el autómata es más flexible para DP; el arreglo, para consultas de orden.
