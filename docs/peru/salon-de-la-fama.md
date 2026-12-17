@@ -104,7 +104,7 @@ La World Finals de 2026 se **postergó a 2027**, así que sus resultados todaví
 
 ### Participantes, año por año
 
-Esta tabla sale del Competitive Programming Hall of Fame e incluye el **World Finals Invitational** de 2020, que también cuenta como World Finals. El *puesto* es el que lista esa página, sobre el total de equipos de esa edición.
+Esta tabla sale del Competitive Programming Hall of Fame. El *puesto* es el que lista esa página, sobre el total de equipos de esa edición.
 
 | Año | Universidad | Equipo | Integrantes | Puesto | Observación |
 |---|---|---|---|---|---|
