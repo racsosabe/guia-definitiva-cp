@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -824,6 +824,8 @@
       
         
       
+        
+      
     
     
     
@@ -940,6 +942,34 @@
     
   
     ICPC desde Perú
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../peru/salon-de-la-fama/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Salón de la fama
   
 
     
@@ -4923,6 +4953,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -5551,7 +5589,7 @@
   <span class="md-ellipsis">
     
   
-    SMAWK y la DP 1D/1D en línea
+    SMAWK y LARSCH: DP 1D/1D con matrices de Monge
   
 
     
@@ -6153,6 +6191,118 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/interseccion-semiplanos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intersección de semiplanos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/interpolacion-lagrange/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interpolación de Lagrange
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/hopcroft-karp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hopcroft-Karp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/aliens-trick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aliens trick (optimización lambda)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6652,7 +6802,7 @@
 
 
 <h1 id="que-es-la-programacion-competitiva">¿Qué es la programación competitiva?<a class="headerlink" href="#que-es-la-programacion-competitiva" title="Permanent link">&para;</a></h1>
-<p>Es un deporte mental: te dan problemas bien definidos, escribes un programa que los resuelva y un <strong>juez automático</strong> lo prueba con muchos casos ocultos. Gana quien resuelve más problemas, más rápido o con mejor puntaje.</p>
+<p>Es un deporte mental: nos dan problemas bien definidos, escribimos un programa que los resuelva y un <strong>juez automático</strong> lo prueba con muchos casos ocultos. Gana quien resuelve más problemas, más rápido o con mejor puntaje.</p>
 <h2 id="que-se-entrena">Qué se entrena<a class="headerlink" href="#que-se-entrena" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -6682,14 +6832,14 @@
 </table>
 <h2 id="un-problema-en-cuatro-partes">Un problema, en cuatro partes<a class="headerlink" href="#un-problema-en-cuatro-partes" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Enunciado</strong>: la historia y lo que debes calcular.</li>
+<li><strong>Enunciado</strong>: la historia y lo que debemos calcular.</li>
 <li><strong>Entrada y salida</strong>: formato exacto.</li>
 <li><strong>Límites</strong>: tamaño de los datos, tiempo (típicamente 1–2 s) y memoria.</li>
 <li><strong>Ejemplos</strong>: casos pequeños con su respuesta.</li>
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Los límites te dicen el algoritmo</p>
-<p>Si <span class="arithmatex">\(n \le 10^5\)</span>, busca algo cercano a <span class="arithmatex">\(O(n \log n)\)</span>. Si <span class="arithmatex">\(n \le 20\)</span>, probablemente sirve probar todas las combinaciones. Aprender a leer esta pista es la mitad del juego. Lo desarrollamos en <a href="../../ioi/nivel-0/complejidad/">Complejidad</a> y, con una regla para saber a ojo si tu idea cabe en el tiempo, en <a href="../analisis-complejidad/#8-estimar-con-las-restricciones">Análisis de complejidad</a>.</p>
+<p>Si <span class="arithmatex">\(n \le 10^5\)</span>, busquemos algo cercano a <span class="arithmatex">\(O(n \log n)\)</span>. Si <span class="arithmatex">\(n \le 20\)</span>, probablemente sirve probar todas las combinaciones. Aprender a leer esta pista es la mitad del juego, y lo desarrollamos en <a href="../../ioi/nivel-0/complejidad/">Complejidad</a> y, con una regla para saber a ojo si tu idea cabe en el tiempo, en <a href="../analisis-complejidad/#8-estimar-con-las-restricciones">Análisis de complejidad</a>.</p>
 </div>
 <h2 id="veredictos-que-vas-a-ver-mucho">Veredictos que vas a ver mucho<a class="headerlink" href="#veredictos-que-vas-a-ver-mucho" title="Permanent link">&para;</a></h2>
 <table>
@@ -6704,32 +6854,32 @@
 <tr>
 <td>AC</td>
 <td>Aceptado</td>
-<td>Celebra y pasa al siguiente</td>
+<td>Celebremos y pasemos al siguiente</td>
 </tr>
 <tr>
 <td>WA</td>
 <td>Respuesta incorrecta</td>
-<td>Busca un caso pequeño que rompa tu solución</td>
+<td>Busquemos un caso pequeño que rompa la solución</td>
 </tr>
 <tr>
 <td>TLE</td>
 <td>Tiempo excedido</td>
-<td>Tu algoritmo es muy lento: cámbialo. Mira cómo <a href="../analisis-complejidad/#pasara-el-limite-de-tiempo-una-regla-a-simple-vista">estimar si pasará el límite</a></td>
+<td>El algoritmo es muy lento: cambiémoslo. Veamos cómo <a href="../analisis-complejidad/#pasara-el-limite-de-tiempo-una-regla-a-simple-vista">estimar si pasará el límite</a></td>
 </tr>
 <tr>
 <td>MLE</td>
 <td>Memoria excedida</td>
-<td>Usa menos memoria (arreglos más chicos)</td>
+<td>Usemos menos memoria (arreglos más chicos)</td>
 </tr>
 <tr>
 <td>RE</td>
 <td>Error en ejecución</td>
-<td>Revisa índices fuera de rango, división entre cero, recursión muy profunda</td>
+<td>Revisemos índices fuera de rango, división entre cero, recursión muy profunda</td>
 </tr>
 <tr>
 <td>CE</td>
 <td>Error de compilación</td>
-<td>Lee el mensaje del compilador</td>
+<td>Leamos el mensaje del compilador</td>
 </tr>
 </tbody>
 </table>
@@ -6770,10 +6920,10 @@
 </tr>
 </tbody>
 </table>
-<p>Los fundamentos (C++, complejidad, grafos, DP) son los mismos. Lo que cambia es el <strong>formato</strong> y, por lo tanto, cómo entrenas. Por eso hay dos tracks.</p>
+<p>Los fundamentos (C++, complejidad, grafos, DP) son los mismos. Lo que cambia es el <strong>formato</strong> y, por lo tanto, cómo entrenamos. Por eso hay dos tracks.</p>
 <div class="admonition question">
 <p class="admonition-title">¿Necesito ser bueno en matemática?</p>
-<p>No para empezar. Con aritmética, lógica y ganas de practicar llegas lejos. La matemática (combinatoria, teoría de números) se aprende sobre la marcha y pesa más en los niveles altos.</p>
+<p>No para empezar. Con aritmética, lógica y ganas de practicar llegamos lejos. La matemática (combinatoria, teoría de números) la vamos aprendiendo sobre la marcha y pesa más en los niveles altos.</p>
 </div>
 
 

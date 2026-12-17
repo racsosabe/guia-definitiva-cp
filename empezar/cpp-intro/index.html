@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -857,6 +857,8 @@
       
         
       
+        
+      
     
     
     
@@ -973,6 +975,34 @@
     
   
     ICPC desde Perú
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../peru/salon-de-la-fama/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Salón de la fama
   
 
     
@@ -4956,6 +4986,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -5584,7 +5622,7 @@
   <span class="md-ellipsis">
     
   
-    SMAWK y la DP 1D/1D en línea
+    SMAWK y LARSCH: DP 1D/1D con matrices de Monge
   
 
     
@@ -6186,6 +6224,118 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/interseccion-semiplanos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intersección de semiplanos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/interpolacion-lagrange/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interpolación de Lagrange
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/hopcroft-karp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hopcroft-Karp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/aliens-trick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aliens trick (optimización lambda)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6718,10 +6868,10 @@
 
 
 <h1 id="introduccion-rapida-a-c">Introducción rápida a C++<a class="headerlink" href="#introduccion-rapida-a-c" title="Permanent link">&para;</a></h1>
-<p>Un recorrido corto por lo que necesitas de C++ para empezar a resolver problemas: la estructura de un programa, los conceptos básicos, las bibliotecas más útiles y la STL. Cada punto se desarrolla más en los temas del <a href="../../ioi/nivel-0/">Nivel 0</a>.</p>
+<p>Un recorrido corto por lo que necesitamos de C++ para empezar a resolver problemas: la estructura de un programa, los conceptos básicos, las bibliotecas más útiles y la STL. Cada punto se desarrolla más en los temas del <a href="../../ioi/nivel-0/">Nivel 0</a>.</p>
 <div class="admonition info">
 <p class="admonition-title">Cómo usar esta página</p>
-<p>Escribe y ejecuta <strong>cada programa tú mismo</strong>, sin copiar y pegar. En la IOI y en el ICPC tendrás que teclearlo todo, así que conviene empezar así. Más detalle en <a href="../setup/#editor">Setup</a>.</p>
+<p>Escribamos y ejecutemos <strong>cada programa nosotros mismos</strong>, sin copiar y pegar. En la IOI y en el ICPC tendremos que teclearlo todo, así que conviene empezar así. Más detalle en <a href="../setup/#editor">Setup</a>.</p>
 </div>
 <h2 id="1-anatomia-de-un-programa">1. Anatomía de un programa<a class="headerlink" href="#1-anatomia-de-un-programa" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
@@ -6739,9 +6889,9 @@
 </code></pre></div>
 <ul>
 <li><code>#include &lt;bits/stdc++.h&gt;</code>: trae toda la biblioteca estándar de una vez. Es una cabecera de GCC; funciona con <code>g++</code> (ver el aviso de macOS en <a href="../setup/">Setup</a>).</li>
-<li><code>using namespace std;</code>: te deja escribir <code>cin</code> en vez de <code>std::cin</code>.</li>
+<li><code>using namespace std;</code>: nos deja escribir <code>cin</code> en vez de <code>std::cin</code>.</li>
 <li><code>int main()</code>: donde empieza el programa.</li>
-<li><code>ios::sync_with_stdio(false); cin.tie(nullptr);</code>: acelera <code>cin</code> y <code>cout</code>. Con esto, <strong>no mezcles</strong> <code>cin</code> con <code>scanf</code>.</li>
+<li><code>ios::sync_with_stdio(false); cin.tie(nullptr);</code>: acelera <code>cin</code> y <code>cout</code>. Con esto, <strong>no mezclemos</strong> <code>cin</code> con <code>scanf</code>.</li>
 <li><code>"\n"</code> en vez de <code>endl</code>: <code>endl</code> vacía el buffer y es lento.</li>
 </ul>
 <h2 id="2-variables-y-tipos">2. Variables y tipos<a class="headerlink" href="#2-variables-y-tipos" title="Permanent link">&para;</a></h2>
@@ -6806,7 +6956,7 @@
 </tr>
 </tbody>
 </table>
-<p>Dos reglas para recordar: dividir dos enteros da un entero (<code>7 / 2</code> es <code>3</code>), y si un valor o una suma puede pasar de <span class="arithmatex">\(2 \times 10^9\)</span>, usa <code>long long</code>. Más en <a href="../../ioi/nivel-0/tipos-datos/">Tipos de datos y desbordamiento</a>.</p>
+<p>Dos reglas para recordar: dividir dos enteros da un entero (<code>7 / 2</code> es <code>3</code>), y si un valor o una suma puede pasar de <span class="arithmatex">\(2 \times 10^9\)</span>, usemos <code>long long</code>. Más en <a href="../../ioi/nivel-0/tipos-datos/">Tipos de datos y desbordamiento</a>.</p>
 <h2 id="3-condicionales-bucles-y-funciones">3. Condicionales, bucles y funciones<a class="headerlink" href="#3-condicionales-bucles-y-funciones" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
@@ -6831,9 +6981,9 @@
 <p>Con <span class="arithmatex">\(n = 6\)</span> imprime <code>56</code> (4 + 16 + 36).</p>
 <ul>
 <li><code>if</code> / <code>else if</code> / <code>else</code> para decidir.</li>
-<li><code>for (inicio; condición; paso)</code> cuando sabes cuántas vueltas das, y <code>while (condición)</code> cuando no.</li>
+<li><code>for (inicio; condición; paso)</code> cuando sabemos cuántas vueltas damos, y <code>while (condición)</code> cuando no.</li>
 <li><code>break</code> sale del bucle y <code>continue</code> salta a la siguiente vuelta.</li>
-<li>Una función recibe parámetros <strong>por valor</strong> (una copia). Para modificar el original o evitar copiar algo grande, usa referencia: <code>int &amp;x</code> o <code>const vector&lt;int&gt; &amp;v</code>.</li>
+<li>Una función recibe parámetros <strong>por valor</strong> (una copia). Para modificar el original o evitar copiar algo grande, usamos referencia: <code>int &amp;x</code> o <code>const vector&lt;int&gt; &amp;v</code>.</li>
 </ul>
 <p>Ver <a href="../../ioi/nivel-0/control/">Condicionales y bucles</a> y <a href="../../ioi/nivel-0/recursion/">Funciones y recursión</a>.</p>
 <h2 id="4-arreglos-vector-y-string">4. Arreglos, <code>vector</code> y <code>string</code><a class="headerlink" href="#4-arreglos-vector-y-string" title="Permanent link">&para;</a></h2>
@@ -6867,8 +7017,8 @@
 <p>Con la entrada <code>3</code>, <code>1 2 3</code> y <code>hola</code>, imprime <code>2 4 6</code> y <code>aloh</code>.</p>
 <ul>
 <li><code>vector&lt;int&gt; v(n)</code> crea <span class="arithmatex">\(n\)</span> ceros. Los índices van de <code>0</code> a <span class="arithmatex">\(n - 1\)</span>.</li>
-<li><code>for (int &amp;x : v)</code> recorre todos los elementos, y con <code>&amp;</code> puedes modificarlos.</li>
-<li><code>v.size()</code> devuelve un entero <strong>sin signo</strong>; por eso se convierte con <code>(int)</code> al comparar con enteros normales.</li>
+<li><code>for (int &amp;x : v)</code> recorre todos los elementos, y con <code>&amp;</code> podemos modificarlos.</li>
+<li><code>v.size()</code> devuelve un entero <strong>sin signo</strong>; por eso lo convertimos con <code>(int)</code> al comparar con enteros normales.</li>
 <li>Un <code>string</code> se indexa igual que un <code>vector&lt;char&gt;</code>.</li>
 </ul>
 <p>Ver <a href="../../ioi/nivel-0/arreglos-strings/">Arreglos, <code>vector</code> y <code>string</code></a>.</p>
@@ -6972,7 +7122,7 @@
 </div>
 <p>Todo esto se desarrolla en <a href="../../ioi/nivel-0/stl-esencial/">STL esencial</a>, <a href="../../ioi/nivel-1/ordenamiento/">Ordenamiento</a> y <a href="../../ioi/nivel-1/busqueda-binaria/">Búsqueda binaria</a>.</p>
 <h2 id="6-bibliotecas-que-vale-la-pena-conocer">6. Bibliotecas que vale la pena conocer<a class="headerlink" href="#6-bibliotecas-que-vale-la-pena-conocer" title="Permanent link">&para;</a></h2>
-<p>Con <code>&lt;bits/stdc++.h&gt;</code> ya las tienes todas. Estas son las que más se usan:</p>
+<p>Con <code>&lt;bits/stdc++.h&gt;</code> ya las tenemos todas. Estas son las que más se usan:</p>
 <table>
 <thead>
 <tr>
@@ -7063,13 +7213,13 @@
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Funciones de GCC</p>
-<p><code>__builtin_popcount</code> y <code>&lt;bits/stdc++.h&gt;</code> son extensiones de GCC. Funcionan en los jueces que usan <code>g++</code>, que son la mayoría. Los estándares más nuevos (C++20) traen versiones propias, como <code>&lt;bit&gt;</code> con <code>popcount</code>, pero <strong>verifica qué estándar admite tu juez</strong> antes de usarlos.</p>
+<p><code>__builtin_popcount</code> y <code>&lt;bits/stdc++.h&gt;</code> son extensiones de GCC. Funcionan en los jueces que usan <code>g++</code>, que son la mayoría. Los estándares más nuevos (C++20) traen versiones propias, como <code>&lt;bit&gt;</code> con <code>popcount</code>, pero <strong>verifiquemos qué estándar admite nuestro juez</strong> antes de usarlos.</p>
 </div>
 <h2 id="que-sigue">Qué sigue<a class="headerlink" href="#que-sigue" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Practica con el <a href="../../ioi/nivel-0/">Nivel 0</a>: empieza por <a href="../../ioi/nivel-0/entrada-salida/">Entrada y salida</a>.</li>
-<li>Inscríbete en un <a href="../jueces/">juez en línea</a> y resuelve tus primeros problemas.</li>
-<li>Cada vez que uses una función de la STL, escríbela tú mismo hasta que no necesites mirarla.</li>
+<li>Practiquemos con el <a href="../../ioi/nivel-0/">Nivel 0</a>, empezando por <a href="../../ioi/nivel-0/entrada-salida/">Entrada y salida</a>.</li>
+<li>Inscribámonos en un <a href="../jueces/">juez en línea</a> y resolvamos los primeros problemas.</li>
+<li>Cada vez que usemos una función de la STL, escribámosla nosotros mismos hasta que no necesitemos mirarla.</li>
 </ol>
 
 

@@ -23,11 +23,11 @@
       
       
       <link rel="icon" href="../../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
-        <title>SMAWK y la DP 1D/1D en línea - La guía definitiva para programación competitiva</title>
+        <title>SMAWK y LARSCH: DP 1D/1D con matrices de Monge - La guía definitiva para programación competitiva</title>
       
     
     
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#smawk-y-la-dp-1d1d-en-linea" class="md-skip">
+        <a href="#smawk-y-larsch-dp-1d1d-con-matrices-de-monge" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -113,7 +113,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              SMAWK y la DP 1D/1D en línea
+              SMAWK y LARSCH: DP 1D/1D con matrices de Monge
             
           </span>
         </div>
@@ -728,6 +728,8 @@
       
         
       
+        
+      
     
     
     
@@ -844,6 +846,34 @@
     
   
     ICPC desde Perú
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../peru/salon-de-la-fama/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Salón de la fama
   
 
     
@@ -4843,6 +4873,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -5483,7 +5521,7 @@
   <span class="md-ellipsis">
     
   
-    SMAWK y la DP 1D/1D en línea
+    SMAWK y LARSCH: DP 1D/1D con matrices de Monge
   
 
     
@@ -5501,7 +5539,7 @@
   <span class="md-ellipsis">
     
   
-    SMAWK y la DP 1D/1D en línea
+    SMAWK y LARSCH: DP 1D/1D con matrices de Monge
   
 
     
@@ -5561,10 +5599,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#smawk" class="md-nav__link">
+  <a href="#monge-y-total-monotonia" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SMAWK
+        Monge y total monotonía
       
     </span>
   </a>
@@ -5572,10 +5610,54 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#dp-1d1d-en-linea" class="md-nav__link">
+  <a href="#smawk-offline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        DP 1D/1D en línea
+        SMAWK (offline)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-problema-de-la-dp-en-linea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El problema de la DP en línea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opcion-1-pila-de-candidatos-con-busqueda-binaria-on-log-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opción 1: pila de candidatos con búsqueda binaria, \(O(n \log n)\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opcion-2-divide-y-venceras-on-log-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opción 2: divide y vencerás, \(O(n \log n)\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opcion-3-larsch-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opción 3: LARSCH, \(O(n)\)
       
     </span>
   </a>
@@ -5600,7 +5682,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#smawk_1" class="md-nav__link">
+  <a href="#smawk" class="md-nav__link">
     <span class="md-ellipsis">
       
         SMAWK
@@ -5611,10 +5693,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#dp-en-linea-con-pila-de-candidatos" class="md-nav__link">
+  <a href="#dp-en-linea-con-pila-de-candidatos-opcion-1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        DP en línea con pila de candidatos
+        DP en línea con pila de candidatos (opción 1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dp-en-linea-con-divide-y-venceras-opcion-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DP en línea con divide y vencerás (opción 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dp-en-linea-con-larsch-opcion-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DP en línea con LARSCH (opción 3)
       
     </span>
   </a>
@@ -6245,6 +6349,118 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interseccion-semiplanos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intersección de semiplanos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interpolacion-lagrange/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interpolación de Lagrange
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hopcroft-karp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hopcroft-Karp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aliens-trick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aliens trick (optimización lambda)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -6709,10 +6925,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#smawk" class="md-nav__link">
+  <a href="#monge-y-total-monotonia" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SMAWK
+        Monge y total monotonía
       
     </span>
   </a>
@@ -6720,10 +6936,54 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#dp-1d1d-en-linea" class="md-nav__link">
+  <a href="#smawk-offline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        DP 1D/1D en línea
+        SMAWK (offline)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-problema-de-la-dp-en-linea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        El problema de la DP en línea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opcion-1-pila-de-candidatos-con-busqueda-binaria-on-log-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opción 1: pila de candidatos con búsqueda binaria, \(O(n \log n)\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opcion-2-divide-y-venceras-on-log-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opción 2: divide y vencerás, \(O(n \log n)\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opcion-3-larsch-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opción 3: LARSCH, \(O(n)\)
       
     </span>
   </a>
@@ -6748,7 +7008,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#smawk_1" class="md-nav__link">
+  <a href="#smawk" class="md-nav__link">
     <span class="md-ellipsis">
       
         SMAWK
@@ -6759,10 +7019,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#dp-en-linea-con-pila-de-candidatos" class="md-nav__link">
+  <a href="#dp-en-linea-con-pila-de-candidatos-opcion-1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        DP en línea con pila de candidatos
+        DP en línea con pila de candidatos (opción 1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dp-en-linea-con-divide-y-venceras-opcion-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DP en línea con divide y vencerás (opción 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dp-en-linea-con-larsch-opcion-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DP en línea con LARSCH (opción 3)
       
     </span>
   </a>
@@ -6821,45 +7103,70 @@
   
 
 
-<h1 id="smawk-y-la-dp-1d1d-en-linea">SMAWK y la DP 1D/1D en línea<a class="headerlink" href="#smawk-y-la-dp-1d1d-en-linea" title="Permanent link">&para;</a></h1>
-<div class="tema-meta"><span class="tema-meta__item"><span class="tema-meta__k">Nivel</span><span class="tema-meta__v">Nivel 3 · Temas avanzados</span></span><span class="tema-meta__item"><span class="tema-meta__k">Sílabo IOI</span><span class="tema-meta__v">Fuera del sílabo</span></span><span class="tema-meta__item"><span class="tema-meta__k">Autor</span><span class="tema-meta__v">racsosabe</span></span><span class="tema-meta__item"><span class="tema-meta__k">Creado</span><span class="tema-meta__v">13 dic 2026</span></span><span class="tema-meta__item"><span class="tema-meta__k">Actualizado</span><span class="tema-meta__v">13 dic 2026</span></span><span class="tema-meta__item"><span class="tema-meta__k">Lectura</span><span class="tema-meta__v">≈ 10 min</span></span><span class="tema-meta__estado tema-meta__estado--borrador" title="Aún sin revisión de la comunidad">Borrador</span></div>
+<h1 id="smawk-y-larsch-dp-1d1d-con-matrices-de-monge">SMAWK y LARSCH: DP 1D/1D con matrices de Monge<a class="headerlink" href="#smawk-y-larsch-dp-1d1d-con-matrices-de-monge" title="Permanent link">&para;</a></h1>
+<div class="tema-meta"><span class="tema-meta__item"><span class="tema-meta__k">Nivel</span><span class="tema-meta__v">Nivel 3 · Temas avanzados</span></span><span class="tema-meta__item"><span class="tema-meta__k">Sílabo IOI</span><span class="tema-meta__v">Fuera del sílabo</span></span><span class="tema-meta__item"><span class="tema-meta__k">Autor</span><span class="tema-meta__v">racsosabe</span></span><span class="tema-meta__item"><span class="tema-meta__k">Creado</span><span class="tema-meta__v">13 dic 2026</span></span><span class="tema-meta__item"><span class="tema-meta__k">Actualizado</span><span class="tema-meta__v">17 dic 2026</span></span><span class="tema-meta__item"><span class="tema-meta__k">Lectura</span><span class="tema-meta__v">≈ 19 min</span></span><span class="tema-meta__estado tema-meta__estado--borrador" title="Aún sin revisión de la comunidad">Borrador</span></div>
 
 <div class="admonition abstract">
 <p class="admonition-title">En una frase</p>
-<p><strong>SMAWK</strong> halla el mínimo de cada fila de una matriz <em>totalmente monótona</em> en <span class="arithmatex">\(O(\text{filas} + \text{columnas})\)</span> sin construir la matriz; cuando la DP es <strong>en línea</strong> (<span class="arithmatex">\(dp[j]\)</span> depende de <span class="arithmatex">\(dp[i]\)</span> anteriores), se resuelve con una pila de candidatos y búsqueda binaria en <span class="arithmatex">\(O(n \log n)\)</span>, y el algoritmo LARSCH baja eso a <span class="arithmatex">\(O(n)\)</span>.</p>
+<p>Cuando una DP <span class="arithmatex">\(dp[j] = \min_{i&lt;j}\,(dp[i] + w(i, j))\)</span> tiene un costo <span class="arithmatex">\(w\)</span> de <strong>Monge</strong>, el mejor <span class="arithmatex">\(i\)</span> nunca retrocede al avanzar <span class="arithmatex">\(j\)</span>. Con eso, <strong>SMAWK</strong> nos da todos los mínimos por fila en <span class="arithmatex">\(O(n)\)</span> si la matriz está disponible completa (<em>offline</em>), y <strong>LARSCH</strong> lo logra en <span class="arithmatex">\(O(n)\)</span> cuando los valores se van descubriendo en orden (<em>en línea</em>), que es el caso real de una DP.</p>
 </div>
 <h2 id="que-cubre">Qué cubre<a class="headerlink" href="#que-cubre" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Matrices totalmente monótonas y de Monge.</li>
-<li>SMAWK: reducir columnas y resolver las filas impares.</li>
-<li>La DP <span class="arithmatex">\(\min_i\,(dp[i] + w(i, j))\)</span> <strong>en línea</strong>, y dónde entra LARSCH.</li>
+<li>Matrices de Monge y totalmente monótonas, y por qué dan "argmin que no retrocede".</li>
+<li>SMAWK paso a paso (el caso <em>offline</em>).</li>
+<li>Por qué la DP en línea no se puede resolver con SMAWK, y tres formas de resolverla: pila de candidatos con búsqueda binaria (<span class="arithmatex">\(O(n \log n)\)</span>), divide y vencerás (<span class="arithmatex">\(O(n \log n)\)</span>) y <strong>LARSCH</strong> (<span class="arithmatex">\(O(n)\)</span>).</li>
 </ul>
 <h2 id="intuicion">Intuición<a class="headerlink" href="#intuicion" title="Permanent link">&para;</a></h2>
-<p>Muchas DP escriben <span class="arithmatex">\(dp[j] = \min_i\,(f[i] + w(i, j))\)</span> con un costo <span class="arithmatex">\(w\)</span> de Monge. Eso es "el mínimo de cada <strong>fila</strong> de la matriz <span class="arithmatex">\(A[j][i]\)</span>", y el índice <span class="arithmatex">\(i\)</span> del mínimo <strong>crece con <span class="arithmatex">\(j\)</span></strong>. Si la matriz entera estuviera disponible, no haría falta mirar todas las celdas.</p>
+<p>Veamos la DP como una matriz: la fila <span class="arithmatex">\(j\)</span> es el estado que calculamos y la columna <span class="arithmatex">\(i\)</span> es de dónde venimos, con <span class="arithmatex">\(A[j][i] = dp[i] + w(i, j)\)</span>. Calcular <span class="arithmatex">\(dp[j]\)</span> es hallar el <strong>mínimo de la fila <span class="arithmatex">\(j\)</span></strong>, y que <span class="arithmatex">\(w\)</span> sea de Monge nos garantiza que la <strong>columna del mínimo no disminuye</strong> al bajar de fila. Es la misma propiedad que usan la <a href="../dp-dc-knuth/">optimización de divide y vencerás</a> y <a href="../dp-dc-knuth/">Knuth</a>, vista ahora como un problema de matrices.</p>
 <h2 id="concepto">Concepto<a class="headerlink" href="#concepto" title="Permanent link">&para;</a></h2>
-<h3 id="smawk">SMAWK<a class="headerlink" href="#smawk" title="Permanent link">&para;</a></h3>
-<p>Una matriz es <strong>totalmente monótona</strong> si el mínimo de cada fila (la columna del mínimo, con la más izquierda en empates) <strong>no decrece</strong> al bajar de fila, y lo mismo en cualquier submatriz. Las matrices de <strong>Monge</strong>, <span class="arithmatex">\(A[i][j] + A[i'][j'] \le A[i][j'] + A[i'][j]\)</span> para <span class="arithmatex">\(i &lt; i'\)</span> y <span class="arithmatex">\(j &lt; j'\)</span>, lo son.</p>
-<p>El algoritmo:</p>
+<h3 id="monge-y-total-monotonia">Monge y total monotonía<a class="headerlink" href="#monge-y-total-monotonia" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(A\)</span> es de <strong>Monge</strong> si para <span class="arithmatex">\(i &lt; i'\)</span> y <span class="arithmatex">\(j &lt; j'\)</span>:</p>
+<div class="arithmatex">\[A[i][j] + A[i'][j'] \le A[i][j'] + A[i'][j]\]</div>
+<p>Es <strong>totalmente monótona</strong> si el mínimo de cada fila (columna más a la izquierda en empates) no decrece al bajar, y lo mismo en <strong>cualquier submatriz</strong>. Monge implica total monotonía.</p>
+<h3 id="smawk-offline">SMAWK (offline)<a class="headerlink" href="#smawk-offline" title="Permanent link">&para;</a></h3>
+<p>Dada la matriz (como una función <span class="arithmatex">\(A(i, j)\)</span>, sin construirla), calculamos el mínimo de cada fila con <span class="arithmatex">\(O(\text{filas} + \text{columnas})\)</span> evaluaciones:</p>
 <ol>
-<li><strong>Reducir</strong> las columnas a lo sumo a <span class="arithmatex">\(n\)</span> (el número de filas): una pila elimina las columnas que no pueden ser el mínimo de ninguna fila.</li>
-<li><strong>Resolver recursivamente</strong> solo las filas impares con las columnas que quedan.</li>
-<li><strong>Rellenar</strong> las filas pares: su mínimo está entre los de las dos filas impares vecinas, así que cada fila par recorre un tramo, y esos tramos suman <span class="arithmatex">\(O(\text{columnas})\)</span>.</li>
+<li><strong>Reducimos</strong> las columnas a lo sumo a <span class="arithmatex">\(n\)</span> (el número de filas) con una pila: la columna nueva elimina a las de la cima que ya no pueden ganar en ninguna fila.</li>
+<li><strong>Resolvemos recursivamente</strong> solo las filas impares con las columnas que quedan.</li>
+<li><strong>Rellenamos</strong> las filas pares: su mínimo está entre los de las dos filas impares vecinas, y esos tramos suman <span class="arithmatex">\(O(\text{columnas})\)</span> en total.</li>
 </ol>
-<p>Total: <span class="arithmatex">\(O(n + m)\)</span> evaluaciones de la matriz. La matriz <strong>nunca se construye</strong>: solo se necesita poder evaluar <span class="arithmatex">\(A(i, j)\)</span>.</p>
-<h3 id="dp-1d1d-en-linea">DP 1D/1D en línea<a class="headerlink" href="#dp-1d1d-en-linea" title="Permanent link">&para;</a></h3>
-<p>Si <span class="arithmatex">\(dp[j] = \min_{i&lt;j} (dp[i] + w(i, j))\)</span>, no se puede usar SMAWK directamente, porque <span class="arithmatex">\(dp[i]\)</span> aún no existe cuando se necesita. Pero con <span class="arithmatex">\(w\)</span> de Monge, la función "el mejor <span class="arithmatex">\(i\)</span> para <span class="arithmatex">\(j\)</span>" sigue siendo monótona, y se mantiene una <strong>pila de candidatos</strong>, cada uno vencedor en un tramo de <span class="arithmatex">\(j\)</span>:</p>
+<h3 id="el-problema-de-la-dp-en-linea">El problema de la DP en línea<a class="headerlink" href="#el-problema-de-la-dp-en-linea" title="Permanent link">&para;</a></h3>
+<p>La DP <span class="arithmatex">\(dp[j] = \min_{i&lt;j} (dp[i] + w(i, j))\)</span> tiene dos diferencias con SMAWK:</p>
 <ul>
-<li>se <strong>consulta</strong> el candidato del frente para el <span class="arithmatex">\(j\)</span> actual,</li>
-<li>al calcular <span class="arithmatex">\(dp[j]\)</span>, se <strong>inserta</strong> <span class="arithmatex">\(j\)</span> como candidato: se le quitan al final los candidatos que <span class="arithmatex">\(j\)</span> vence ya desde el inicio de su tramo, y para el último se halla por <strong>búsqueda binaria</strong> el primer <span class="arithmatex">\(t\)</span> donde <span class="arithmatex">\(j\)</span> le gana.</li>
+<li>solo existe el <strong>triángulo inferior</strong> (<span class="arithmatex">\(i &lt; j\)</span>);</li>
+<li>la columna <span class="arithmatex">\(i\)</span> <strong>no se conoce</strong> hasta que la fila <span class="arithmatex">\(i\)</span> está terminada, porque <span class="arithmatex">\(A[j][i]\)</span> usa <span class="arithmatex">\(dp[i]\)</span>.</li>
 </ul>
-<p>Es <span class="arithmatex">\(O(n \log n)\)</span>, y suele ser la implementación práctica.</p>
+<p>SMAWK necesita ver la matriz entera desde el principio, así que no aplica. Pero la propiedad de Monge sigue valiendo, y podemos aprovecharla de tres formas.</p>
+<h3 id="opcion-1-pila-de-candidatos-con-busqueda-binaria-on-log-n">Opción 1: pila de candidatos con búsqueda binaria, <span class="arithmatex">\(O(n \log n)\)</span><a class="headerlink" href="#opcion-1-pila-de-candidatos-con-busqueda-binaria-on-log-n" title="Permanent link">&para;</a></h3>
+<p>Mantenemos una pila de candidatos <span class="arithmatex">\(i\)</span>, cada uno el mejor en un <strong>tramo</strong> de <span class="arithmatex">\(j\)</span>. Al terminar <span class="arithmatex">\(dp[j]\)</span>, lo agregamos como candidato: quitamos de la cima los que <span class="arithmatex">\(j\)</span> vence desde el inicio de su tramo, y para el último hallamos por <strong>búsqueda binaria</strong> el primer <span class="arithmatex">\(t\)</span> donde <span class="arithmatex">\(j\)</span> gana. Es el método más corto y el que casi siempre basta.</p>
+<h3 id="opcion-2-divide-y-venceras-on-log-n">Opción 2: divide y vencerás, <span class="arithmatex">\(O(n \log n)\)</span><a class="headerlink" href="#opcion-2-divide-y-venceras-on-log-n" title="Permanent link">&para;</a></h3>
+<p>Una versión simplificada de LARSCH (descrita por noshi91). Para una función <code>resolver(l, r)</code> con la precondición <em>las filas <span class="arithmatex">\(0..l\)</span> están terminadas y la fila <span class="arithmatex">\(r\)</span> ya fue buscada en las columnas <span class="arithmatex">\([0, l]\)</span></em>:</p>
+<ol>
+<li>Sea <span class="arithmatex">\(m\)</span> el punto medio. El argmin de la fila <span class="arithmatex">\(m\)</span> está entre el de <span class="arithmatex">\(l\)</span> y el de <span class="arithmatex">\(r\)</span> (monotonía), así que recorremos ese tramo.</li>
+<li><code>resolver(l, m)</code> termina las filas <span class="arithmatex">\(l+1..m\)</span>.</li>
+<li>Ahora la fila <span class="arithmatex">\(r\)</span> puede mirar también las columnas <span class="arithmatex">\(l+1..m\)</span>, que ya conocemos.</li>
+<li><code>resolver(m, r)</code>.</li>
+</ol>
+<p>Cada nivel de recursión cuesta <span class="arithmatex">\(O(n)\)</span> y hay <span class="arithmatex">\(\log n\)</span> niveles.</p>
+<h3 id="opcion-3-larsch-on">Opción 3: LARSCH, <span class="arithmatex">\(O(n)\)</span><a class="headerlink" href="#opcion-3-larsch-on" title="Permanent link">&para;</a></h3>
+<p>El algoritmo de <strong>Larmore y Schieber</strong> (1991) es "SMAWK hecho en línea". Mantiene la idea de SMAWK (reducir columnas y resolver las filas impares recursivamente), pero <strong>entrelazada</strong> con el orden en que se piden las filas. Pedimos el argmin de las filas <strong>en orden</strong>, y antes de pedir la fila <span class="arithmatex">\(r\)</span> ya conocemos <span class="arithmatex">\(dp[0..r]\)</span>.</p>
+<p>Dos estructuras que se llaman entre sí:</p>
+<ul>
+<li><strong>Reducir filas</strong> (con <span class="arithmatex">\(n\)</span> filas). Las filas <strong>pares</strong> <span class="arithmatex">\(2k\)</span> las resolvemos recorriendo solo las columnas entre el argmin de la fila par anterior y el de la fila impar siguiente (que viene de la recursión). Las filas <strong>impares</strong> las delegamos.</li>
+<li><strong>Reducir columnas</strong> (con <span class="arithmatex">\(n\)</span> filas, que son las impares del padre). Cada vez que llega una fila, se vuelven visibles <strong>dos columnas nuevas</strong> (<span class="arithmatex">\(2k-1\)</span> y <span class="arithmatex">\(2k\)</span>). Aplicamos el paso REDUCE de SMAWK con una <strong>pila</strong>: la columna nueva elimina a la cima si le gana en la fila donde esa cima "manda". Con las columnas que quedan (a lo sumo <span class="arithmatex">\(n\)</span>), se llama a <strong>Reducir filas</strong>.</li>
+</ul>
+<p>La profundidad de recursión es <span class="arithmatex">\(\log n\)</span> y cada nivel hace un trabajo constante amortizado por fila: <strong><span class="arithmatex">\(O(n)\)</span> evaluaciones</strong> en total.</p>
 <div class="admonition note">
-<p class="admonition-title">LARSCH</p>
-<p>El algoritmo <strong>LARSCH</strong> (Larmore y Schieber) resuelve la DP en línea en <span class="arithmatex">\(O(n)\)</span> combinando SMAWK con un recorrido por una estructura jerárquica. Es muy raro que haga falta: la versión de <span class="arithmatex">\(O(n \log n)\)</span> de arriba casi nunca es el cuello de botella. Aquí se menciona para que reconozcas el nombre; no se incluye una implementación.</p>
+<p class="admonition-title">Qué tan práctico es</p>
+<p>Medí unas <strong>9 evaluaciones de <span class="arithmatex">\(f\)</span> por fila</strong>, constantes de <span class="arithmatex">\(n = 12\,500\)</span> a <span class="arithmatex">\(n = 400\,000\)</span> (en el ejemplo de abajo). Pero la constante y la recursión con <code>std::function</code> hacen que, en la práctica, la pila de candidatos o el divide y vencerás suelan ser igual de rápidos. Entonces, LARSCH conviene cuando <strong>evaluar <span class="arithmatex">\(w\)</span> es costoso</strong> (cada evaluación pesa más que la estructura) o cuando un problema pide exactamente <span class="arithmatex">\(O(n)\)</span>, por ejemplo junto con el <a href="../aliens-trick/"><em>aliens trick</em></a>.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Fuentes</p>
+<p>LARSCH proviene de Larmore y Schieber, "On-line dynamic programming with applications to the prediction of RNA secondary structure" (<em>Journal of Algorithms</em>, 1991). La implementación de abajo sigue la estructura de la versión de noshi91, que aparece también en un fork de KACTL (<code>content/math/larsch.cpp</code> en <code>peon-pasado/kactl</code>); está escrita de nuevo y probada para esta guía. No lo encontré en el KACTL oficial, en <code>ecnerwala/cp-book</code> (solo trae SMAWK) ni en la librería de Nyaan; revisé las listas de archivos, así que puede haber versiones que me hayan escapado.</p>
 </div>
 <h2 id="ejemplo-resuelto">Ejemplo resuelto<a class="headerlink" href="#ejemplo-resuelto" title="Permanent link">&para;</a></h2>
-<h3 id="smawk_1">SMAWK<a class="headerlink" href="#smawk_1" title="Permanent link">&para;</a></h3>
-<p><strong>Problema.</strong> Dados dos conjuntos de puntos en la recta, <span class="arithmatex">\(x\)</span> (<span class="arithmatex">\(n\)</span> puntos) e <span class="arithmatex">\(y\)</span> (<span class="arithmatex">\(m\)</span> puntos), para cada <span class="arithmatex">\(x_i\)</span> hallar el <span class="arithmatex">\(y_j\)</span> más cercano (la matriz <span class="arithmatex">\((x_i - y_j)^2\)</span> es de Monge cuando ambos están ordenados).</p>
+<h3 id="smawk">SMAWK<a class="headerlink" href="#smawk" title="Permanent link">&para;</a></h3>
+<p><strong>Problema.</strong> Dados dos conjuntos de puntos en la recta, <span class="arithmatex">\(x\)</span> (<span class="arithmatex">\(n\)</span> puntos) e <span class="arithmatex">\(y\)</span> (<span class="arithmatex">\(m\)</span> puntos), para cada <span class="arithmatex">\(x_i\)</span> halle el <span class="arithmatex">\(y_j\)</span> más cercano (la matriz <span class="arithmatex">\((x_i - y_j)^2\)</span> es de Monge cuando ambos están ordenados).</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">typedef</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ll</span><span class="p">;</span>
@@ -6920,8 +7227,8 @@
 <a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a><span class="p">}</span>
 </code></pre></div>
 <p>Comprobé el programa contra el mínimo directo de cada fila en 300 casos; con <span class="arithmatex">\(n = m = 2 \cdot 10^5\)</span> corre en 0,44 s (la matriz tendría <span class="arithmatex">\(4 \cdot 10^{10}\)</span> celdas).</p>
-<h3 id="dp-en-linea-con-pila-de-candidatos">DP en línea con pila de candidatos<a class="headerlink" href="#dp-en-linea-con-pila-de-candidatos" title="Permanent link">&para;</a></h3>
-<p><strong>Problema.</strong> Partir un arreglo en grupos contiguos; cada grupo cuesta (suma)<span class="arithmatex">\(^2 + C\)</span>. Minimizar el costo total, con <span class="arithmatex">\(n\)</span> hasta <span class="arithmatex">\(2 \cdot 10^5\)</span>.</p>
+<h3 id="dp-en-linea-con-pila-de-candidatos-opcion-1">DP en línea con pila de candidatos (opción 1)<a class="headerlink" href="#dp-en-linea-con-pila-de-candidatos-opcion-1" title="Permanent link">&para;</a></h3>
+<p><strong>Problema.</strong> Parta un arreglo en grupos contiguos; cada grupo cuesta (suma)<span class="arithmatex">\(^2 + C\)</span>. Minimice el costo total, con <span class="arithmatex">\(n\)</span> hasta <span class="arithmatex">\(2 \cdot 10^5\)</span>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">typedef</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ll</span><span class="p">;</span>
@@ -6977,8 +7284,158 @@
 <a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a><span class="p">}</span>
 </code></pre></div>
 <p>Comprobé el programa contra la DP cuadrática en 400 casos; con <span class="arithmatex">\(n = 2 \cdot 10^5\)</span> corre en 0,09 s.</p>
+<h3 id="dp-en-linea-con-divide-y-venceras-opcion-2">DP en línea con divide y vencerás (opción 2)<a class="headerlink" href="#dp-en-linea-con-divide-y-venceras-opcion-2" title="Permanent link">&para;</a></h3>
+<p>El mismo problema, con la recursión <code>resolver(l, r)</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">typedef</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ll</span><span class="p">;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1">// DP 1D/1D en línea:  dp[i] = min_{k &lt; i} dp[k] + w(k, i),  con w de Monge.</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1">// Es el mínimo de cada FILA i de la matriz A[i][k] = dp[k] + w(k, i), pero la columna k solo se conoce</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1">// cuando la fila k ya está terminada. Versión simplificada de LARSCH: O(n log n) evaluaciones, con divide y vencerás.</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1">//</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1">// solve(l, r):  precondición:  las filas 0..l están terminadas, y la fila r ya fue buscada en las columnas [0, l].</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1">//               postcondición: las filas l+1..r están terminadas.</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="c1">// Se apoya en que el argmin de cada fila no decrece al bajar de fila (propiedad de Monge).</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">ll</span><span class="w"> </span><span class="n">C</span><span class="p">;</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">vector</span><span class="o">&lt;</span><span class="n">ll</span><span class="o">&gt;</span><span class="w"> </span><span class="k">pre</span><span class="p">,</span><span class="w"> </span><span class="n">mini</span><span class="p">;</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">amin</span><span class="p">;</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="n">ll</span><span class="w"> </span><span class="nf">w</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                                       </span><span class="c1">// costo de que el último grupo sea a[k+1..i]</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span><span class="n">ll</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">pre</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">pre</span><span class="p">[</span><span class="n">k</span><span class="p">];</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">C</span><span class="p">;</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="p">}</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="kt">void</span><span class="w"> </span><span class="nf">verificar</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                             </span><span class="c1">// mira la celda (i, k): usa mini[k], que ya es definitivo</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">    </span><span class="n">ll</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mini</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">mini</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="n">mini</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">amin</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span><span class="p">;</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="p">}</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="kt">void</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w">                                </span><span class="c1">// la fila r ya vio todas sus columnas válidas [0, l]</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amin</span><span class="p">[</span><span class="n">l</span><span class="p">];</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">amin</span><span class="p">[</span><span class="n">r</span><span class="p">];</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">verificar</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">);</span><span class="w">   </span><span class="c1">// el óptimo de la fila m cae entre el de l y el de r</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="w">    </span><span class="n">solve</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">);</span><span class="w">                                           </span><span class="c1">// termina las filas l+1..m</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">m</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">verificar</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">);</span><span class="w">      </span><span class="c1">// ahora la fila r también puede usar las columnas l+1..m</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="w">    </span><span class="n">solve</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">);</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a><span class="p">}</span>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a><span class="w">    </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%d %lld"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">C</span><span class="p">);</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a><span class="w">    </span><span class="k">pre</span><span class="p">.</span><span class="n">assign</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="w">        </span><span class="n">ll</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a><span class="w">        </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%lld"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">);</span>
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="w">        </span><span class="k">pre</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">pre</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a><span class="w">    </span><span class="n">mini</span><span class="p">.</span><span class="n">assign</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">ll</span><span class="p">)</span><span class="mf">4e18</span><span class="p">),</span><span class="w"> </span><span class="n">amin</span><span class="p">.</span><span class="n">assign</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a><span class="w">    </span><span class="n">mini</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                                           </span><span class="c1">// dp[0] = 0</span>
+<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a><span class="w">    </span><span class="n">verificar</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w">                                       </span><span class="c1">// la fila n ya vio la columna 0</span>
+<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a><span class="w">    </span><span class="n">solve</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%lld</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">mini</span><span class="p">[</span><span class="n">n</span><span class="p">]);</span>
+<a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a><span class="p">}</span>
+</code></pre></div>
+<p>Comprobé el programa contra la DP cuadrática en 1000 casos y contra la opción 1 en 50 casos medianos; con <span class="arithmatex">\(n = 2 \cdot 10^5\)</span> corre en 0,06 s.</p>
+<h3 id="dp-en-linea-con-larsch-opcion-3">DP en línea con LARSCH (opción 3)<a class="headerlink" href="#dp-en-linea-con-larsch-opcion-3" title="Permanent link">&para;</a></h3>
+<p>El mismo problema, con LARSCH. Las filas se piden en orden con <code>argmin()</code>, y entre pedido y pedido se define <span class="arithmatex">\(dp[r+1]\)</span>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">typedef</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ll</span><span class="p">;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1">// LARSCH (Larmore-Schieber): DP 1D/1D en línea en O(n) evaluaciones de f.</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1">//   dp[t] = min_{k &lt; t} dp[k] + w(k, t)   con w de Monge.</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1">// Filas r = 0..n-1 (la fila r calcula dp[r+1]); la celda f(r, k), con k &lt;= r, es dp[k] + w(k, r+1).</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="c1">// Se pide el argmin de cada fila EN ORDEN; antes de pedir la fila r, dp[0..r] ya están definidos.</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="c1">//</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="c1">// Dos estructuras que se llaman entre sí (estructura tomada del algoritmo de noshi91):</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="c1">//   ReducirFilas(n):  atiende n filas. Las filas PARES las resuelve recorriendo solo las columnas entre el argmin</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="c1">//                     de la fila par anterior y el de la impar siguiente. Las filas IMPARES las delega en ReducirColumnas.</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="c1">//   ReducirColumnas(n): recibe las filas impares como si fueran una matriz más chica de n filas, y a medida que</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="c1">//                     llegan filas agrega 2 columnas nuevas y descarta con una PILA las columnas que ya no pueden ser</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="c1">//                     argmin de ninguna fila futura (REDUCE). Después llama a un ReducirFilas sobre las columnas que quedan.</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="k">struct</span><span class="w"> </span><span class="nc">ReducirColumnas</span><span class="p">;</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="k">struct</span><span class="w"> </span><span class="nc">ReducirFilas</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">fila</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">anterior</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                         </span><span class="c1">// 'anterior': argmin de la última fila par resuelta</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">    </span><span class="n">function</span><span class="o">&lt;</span><span class="n">ll</span><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">;</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">    </span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">ReducirColumnas</span><span class="o">&gt;</span><span class="w"> </span><span class="n">hijo</span><span class="p">;</span><span class="w">                      </span><span class="c1">// atiende las filas impares: 1, 3, 5, ...</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">    </span><span class="n">ReducirFilas</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">poner_f</span><span class="p">(</span><span class="n">function</span><span class="o">&lt;</span><span class="n">ll</span><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">g</span><span class="p">);</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">argmin</span><span class="p">();</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="p">};</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="k">struct</span><span class="w"> </span><span class="nc">ReducirColumnas</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">fila</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="w">    </span><span class="n">function</span><span class="o">&lt;</span><span class="n">ll</span><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">;</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">cols</span><span class="p">;</span><span class="w">                                      </span><span class="c1">// columnas que sobreviven (pila)</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="w">    </span><span class="n">ReducirFilas</span><span class="w"> </span><span class="n">sub</span><span class="p">;</span><span class="w">                                      </span><span class="c1">// problema sobre las columnas de 'cols'</span>
+<a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a><span class="w">    </span><span class="n">ReducirColumnas</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">sub</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">poner_f</span><span class="p">(</span><span class="n">function</span><span class="o">&lt;</span><span class="n">ll</span><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">g</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="w">        </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g</span><span class="p">;</span>
+<a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a><span class="w">        </span><span class="n">sub</span><span class="p">.</span><span class="n">poner_f</span><span class="p">([</span><span class="k">this</span><span class="p">](</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">argmin</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fila</span><span class="o">++</span><span class="p">;</span>
+<a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a><span class="w">        </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nuevas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">{</span><span class="mi">0</span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">{</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">};</span><span class="w">   </span><span class="c1">// columnas que se vuelven visibles</span>
+<a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">nuevas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a><span class="w">            </span><span class="c1">// REDUCE: la columna j le gana a la última de la pila si es mejor en la fila donde esa última "manda"</span>
+<a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a><span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="kt">int</span><span class="p">)</span><span class="n">cols</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">cols</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">cols</span><span class="p">.</span><span class="n">back</span><span class="p">())</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">cols</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span><span class="w"> </span><span class="n">cols</span><span class="p">.</span><span class="n">pop_back</span><span class="p">();</span>
+<a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="kt">int</span><span class="p">)</span><span class="n">cols</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="n">cols</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">j</span><span class="p">);</span>
+<a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">cols</span><span class="p">[</span><span class="n">sub</span><span class="p">.</span><span class="n">argmin</span><span class="p">()];</span>
+<a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a><span class="p">};</span>
+<a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a>
+<a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a><span class="n">ReducirFilas</span><span class="o">::</span><span class="n">ReducirFilas</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-50" name="__codelineno-3-50" href="#__codelineno-3-50"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">hijo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">ReducirColumnas</span><span class="o">&gt;</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<a id="__codelineno-3-51" name="__codelineno-3-51" href="#__codelineno-3-51"></a><span class="p">}</span>
+<a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a><span class="kt">void</span><span class="w"> </span><span class="n">ReducirFilas</span><span class="o">::</span><span class="n">poner_f</span><span class="p">(</span><span class="n">function</span><span class="o">&lt;</span><span class="n">ll</span><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">g</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-53" name="__codelineno-3-53" href="#__codelineno-3-53"></a><span class="w">    </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g</span><span class="p">;</span>
+<a id="__codelineno-3-54" name="__codelineno-3-54" href="#__codelineno-3-54"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hijo</span><span class="p">)</span><span class="w"> </span><span class="n">hijo</span><span class="o">-&gt;</span><span class="n">poner_f</span><span class="p">([</span><span class="k">this</span><span class="p">](</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">);</span><span class="w"> </span><span class="p">});</span><span class="w">   </span><span class="c1">// fila i del hijo = fila 2i+1 de este</span>
+<a id="__codelineno-3-55" name="__codelineno-3-55" href="#__codelineno-3-55"></a><span class="p">}</span>
+<a id="__codelineno-3-56" name="__codelineno-3-56" href="#__codelineno-3-56"></a><span class="kt">int</span><span class="w"> </span><span class="n">ReducirFilas</span><span class="o">::</span><span class="n">argmin</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-57" name="__codelineno-3-57" href="#__codelineno-3-57"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fila</span><span class="o">++</span><span class="p">;</span>
+<a id="__codelineno-3-58" name="__codelineno-3-58" href="#__codelineno-3-58"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                                      </span><span class="c1">// fila par: se mira entre 'anterior' y el argmin de la fila impar siguiente</span>
+<a id="__codelineno-3-59" name="__codelineno-3-59" href="#__codelineno-3-59"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">siguiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">hijo</span><span class="o">-&gt;</span><span class="n">argmin</span><span class="p">();</span>
+<a id="__codelineno-3-60" name="__codelineno-3-60" href="#__codelineno-3-60"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">mejor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">anterior</span><span class="p">;</span>
+<a id="__codelineno-3-61" name="__codelineno-3-61" href="#__codelineno-3-61"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">anterior</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">siguiente</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span>
+<a id="__codelineno-3-62" name="__codelineno-3-62" href="#__codelineno-3-62"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">mejor</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">))</span><span class="w"> </span><span class="n">mejor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">j</span><span class="p">;</span>
+<a id="__codelineno-3-63" name="__codelineno-3-63" href="#__codelineno-3-63"></a><span class="w">        </span><span class="n">anterior</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">siguiente</span><span class="p">;</span>
+<a id="__codelineno-3-64" name="__codelineno-3-64" href="#__codelineno-3-64"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">mejor</span><span class="p">;</span>
+<a id="__codelineno-3-65" name="__codelineno-3-65" href="#__codelineno-3-65"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-66" name="__codelineno-3-66" href="#__codelineno-3-66"></a><span class="w">    </span><span class="c1">// fila impar: el hijo ya entregó su argmin sin la columna diagonal; solo falta compararlo con ella</span>
+<a id="__codelineno-3-67" name="__codelineno-3-67" href="#__codelineno-3-67"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">anterior</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">anterior</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
+<a id="__codelineno-3-68" name="__codelineno-3-68" href="#__codelineno-3-68"></a><span class="p">}</span>
+<a id="__codelineno-3-69" name="__codelineno-3-69" href="#__codelineno-3-69"></a>
+<a id="__codelineno-3-70" name="__codelineno-3-70" href="#__codelineno-3-70"></a><span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-71" name="__codelineno-3-71" href="#__codelineno-3-71"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<a id="__codelineno-3-72" name="__codelineno-3-72" href="#__codelineno-3-72"></a><span class="w">    </span><span class="n">ll</span><span class="w"> </span><span class="n">C</span><span class="p">;</span>
+<a id="__codelineno-3-73" name="__codelineno-3-73" href="#__codelineno-3-73"></a><span class="w">    </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%d %lld"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">C</span><span class="p">);</span>
+<a id="__codelineno-3-74" name="__codelineno-3-74" href="#__codelineno-3-74"></a><span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">ll</span><span class="o">&gt;</span><span class="w"> </span><span class="k">pre</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">dp</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<a id="__codelineno-3-75" name="__codelineno-3-75" href="#__codelineno-3-75"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-76" name="__codelineno-3-76" href="#__codelineno-3-76"></a><span class="w">        </span><span class="n">ll</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<a id="__codelineno-3-77" name="__codelineno-3-77" href="#__codelineno-3-77"></a><span class="w">        </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%lld"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">);</span>
+<a id="__codelineno-3-78" name="__codelineno-3-78" href="#__codelineno-3-78"></a><span class="w">        </span><span class="k">pre</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">pre</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<a id="__codelineno-3-79" name="__codelineno-3-79" href="#__codelineno-3-79"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-80" name="__codelineno-3-80" href="#__codelineno-3-80"></a><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                           </span><span class="c1">// fila r (calcula dp[r+1]), columna k &lt;= r</span>
+<a id="__codelineno-3-81" name="__codelineno-3-81" href="#__codelineno-3-81"></a><span class="w">        </span><span class="n">ll</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">pre</span><span class="p">[</span><span class="n">r</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">pre</span><span class="p">[</span><span class="n">k</span><span class="p">];</span>
+<a id="__codelineno-3-82" name="__codelineno-3-82" href="#__codelineno-3-82"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">dp</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">C</span><span class="p">;</span>
+<a id="__codelineno-3-83" name="__codelineno-3-83" href="#__codelineno-3-83"></a><span class="w">    </span><span class="p">};</span>
+<a id="__codelineno-3-84" name="__codelineno-3-84" href="#__codelineno-3-84"></a><span class="w">    </span><span class="n">ReducirFilas</span><span class="w"> </span><span class="nf">L</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<a id="__codelineno-3-85" name="__codelineno-3-85" href="#__codelineno-3-85"></a><span class="w">    </span><span class="n">L</span><span class="p">.</span><span class="n">poner_f</span><span class="p">(</span><span class="n">f</span><span class="p">);</span>
+<a id="__codelineno-3-86" name="__codelineno-3-86" href="#__codelineno-3-86"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">r</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-87" name="__codelineno-3-87" href="#__codelineno-3-87"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">L</span><span class="p">.</span><span class="n">argmin</span><span class="p">();</span>
+<a id="__codelineno-3-88" name="__codelineno-3-88" href="#__codelineno-3-88"></a><span class="w">        </span><span class="n">dp</span><span class="p">[</span><span class="n">r</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">);</span>
+<a id="__codelineno-3-89" name="__codelineno-3-89" href="#__codelineno-3-89"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-90" name="__codelineno-3-90" href="#__codelineno-3-90"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%lld</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">dp</span><span class="p">[</span><span class="n">n</span><span class="p">]);</span>
+<a id="__codelineno-3-91" name="__codelineno-3-91" href="#__codelineno-3-91"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-3-92" name="__codelineno-3-92" href="#__codelineno-3-92"></a><span class="p">}</span>
+</code></pre></div>
+<p>Comprobé el programa contra la DP cuadrática en 1500 casos de hasta 30 elementos y contra la opción 1 en 50 casos medianos y en <span class="arithmatex">\(n = 2 \cdot 10^5\)</span> (mismo resultado); en ese tamaño corre en 0,07 s.</p>
 <h2 id="problemas">Problemas<a class="headerlink" href="#problemas" title="Permanent link">&para;</a></h2>
-<p>Tres problemas por nivel, con ideas distintas. En Codeforces, <em>Dif.</em> es la calificación pública del problema; CSES no publica una (<code>n/d</code>), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo: sirven para fijar la idea.</p>
+<p>Tenemos tres problemas por nivel, con ideas distintas. En Codeforces, <em>Dif.</em> es la calificación pública del problema; CSES no publica una (<code>n/d</code>), así que su nivel es una estimación de esta guía. Resuelve primero los fáciles aunque ya te sientas cómodo, pues sirven para fijar la idea.</p>
 <table>
 <thead>
 <tr>
@@ -6994,26 +7451,42 @@
 <tr>
 <td style="text-align: center;"><input type="checkbox" disabled></td>
 <td>Fácil</td>
-<td><a href="https://codeforces.com/problemset/problem/433/B">Kuriyama Mirai's Stones</a></td>
-<td>Codeforces 433B</td>
-<td style="text-align: right;">1200</td>
-<td>DP, implementación, ordenamiento <!-- sugerido por etiquetas: revisar --></td>
+<td><a href="https://codeforces.com/problemset/problem/189/A">Cut Ribbon</a></td>
+<td>Codeforces 189A</td>
+<td style="text-align: right;">1300</td>
+<td>fuerza bruta, DP <!-- sugerido por etiquetas: revisar --></td>
 </tr>
 <tr>
 <td style="text-align: center;"><input type="checkbox" disabled></td>
 <td>Fácil</td>
-<td><a href="https://codeforces.com/problemset/problem/1385/D">a-Good String</a></td>
-<td>Codeforces 1385D</td>
+<td><a href="https://codeforces.com/problemset/problem/2053/C">Bewitching Stargazer</a></td>
+<td>Codeforces 2053C</td>
 <td style="text-align: right;">1500</td>
-<td>máscaras de bits, fuerza bruta, divide y vencerás, DP, implementación <!-- sugerido por etiquetas: revisar --></td>
+<td>máscaras de bits, divide y vencerás, DP, matemática <!-- sugerido por etiquetas: revisar --></td>
 </tr>
 <tr>
 <td style="text-align: center;"><input type="checkbox" disabled></td>
 <td>Fácil</td>
-<td><a href="https://codeforces.com/problemset/problem/489/C">Given Length and Sum of Digits...</a></td>
-<td>Codeforces 489C</td>
-<td style="text-align: right;">1400</td>
-<td>DP, voraz, implementación <!-- sugerido por etiquetas: revisar --></td>
+<td><a href="https://codeforces.com/problemset/problem/455/A">Boredom</a></td>
+<td>Codeforces 455A</td>
+<td style="text-align: right;">1500</td>
+<td>DP <!-- sugerido por etiquetas: revisar --></td>
+</tr>
+<tr>
+<td style="text-align: center;"><input type="checkbox" disabled></td>
+<td>Medio</td>
+<td><a href="https://codeforces.com/problemset/problem/448/C">Painting Fence</a></td>
+<td>Codeforces 448C</td>
+<td style="text-align: right;">1900</td>
+<td>divide y vencerás, DP, voraz <!-- sugerido por etiquetas: revisar --></td>
+</tr>
+<tr>
+<td style="text-align: center;"><input type="checkbox" disabled></td>
+<td>Medio</td>
+<td><a href="https://codeforces.com/problemset/problem/1373/D">Maximum Sum on Even Positions</a></td>
+<td>Codeforces 1373D</td>
+<td style="text-align: right;">1600</td>
+<td>divide y vencerás, DP, voraz, implementación <!-- sugerido por etiquetas: revisar --></td>
 </tr>
 <tr>
 <td style="text-align: center;"><input type="checkbox" disabled></td>
@@ -7022,22 +7495,6 @@
 <td>Codeforces 9D</td>
 <td style="text-align: right;">1900</td>
 <td>combinatoria, divide y vencerás, DP <!-- sugerido por etiquetas: revisar --></td>
-</tr>
-<tr>
-<td style="text-align: center;"><input type="checkbox" disabled></td>
-<td>Medio</td>
-<td><a href="https://codeforces.com/problemset/problem/1528/A">Parsa's Humongous Tree</a></td>
-<td>Codeforces 1528A</td>
-<td style="text-align: right;">1600</td>
-<td>DFS, divide y vencerás, DP, voraz, árboles <!-- sugerido por etiquetas: revisar --></td>
-</tr>
-<tr>
-<td style="text-align: center;"><input type="checkbox" disabled></td>
-<td>Medio</td>
-<td><a href="https://codeforces.com/problemset/problem/372/B">Counting Rectangles is Fun</a></td>
-<td>Codeforces 372B</td>
-<td style="text-align: right;">1900</td>
-<td>fuerza bruta, divide y vencerás, DP <!-- sugerido por etiquetas: revisar --></td>
 </tr>
 <tr>
 <td style="text-align: center;"><input type="checkbox" disabled></td>
@@ -7058,10 +7515,10 @@
 <tr>
 <td style="text-align: center;"><input type="checkbox" disabled></td>
 <td>Difícil</td>
-<td><a href="https://codeforces.com/problemset/problem/337/D">Book of Evil</a></td>
-<td>Codeforces 337D</td>
-<td style="text-align: right;">2000</td>
-<td>DFS, divide y vencerás, DP, árboles <!-- sugerido por etiquetas: revisar --></td>
+<td><a href="https://codeforces.com/problemset/problem/1482/E">Skyline Photo</a></td>
+<td>Codeforces 1482E</td>
+<td style="text-align: right;">2100</td>
+<td>estructuras de datos, divide y vencerás, DP <!-- sugerido por etiquetas: revisar --></td>
 </tr>
 <tr>
 <td style="text-align: center;"><input type="checkbox" disabled></td>
@@ -7091,15 +7548,16 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">Sobre estas sugerencias</p>
-<p>Las filas que no vienen de una lista elegida a mano se escogieron por <strong>etiquetas</strong> y dificultad de Codeforces, sin revisar el enunciado de cada una. Algunas pueden encajar poco con el tema; si una no te sirve, pasa a la siguiente.</p>
+<p>Las filas que no vienen de una lista elegida a mano se escogieron por <strong>etiquetas</strong> y dificultad de Codeforces, sin revisar el enunciado de cada una. Es posible que algunas encajen poco con el tema; si una no te sirve, pasa a la siguiente.</p>
 </div>
 <h2 id="errores-comunes">Errores comunes<a class="headerlink" href="#errores-comunes" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Aplicar SMAWK a una matriz que no es totalmente monótona</strong>: el resultado es incorrecto sin ningún error.</li>
-<li><strong>Desempates</strong>: SMAWK asume que, en empates, se elige la columna más a la izquierda de forma consistente.</li>
-<li><strong>Usar SMAWK en una DP en línea</strong>: los valores <span class="arithmatex">\(dp[i]\)</span> no existen aún; hay que usar la pila de candidatos.</li>
+<li><strong>Desempates inconsistentes</strong>: SMAWK y LARSCH asumen que, en empates, se elige siempre la columna más a la izquierda. Usemos <code>&gt;</code> estricto al comparar.</li>
+<li><strong>Usar SMAWK en una DP en línea</strong>: los valores <span class="arithmatex">\(dp[i]\)</span> no existen aún; usemos una de las tres opciones.</li>
+<li><strong>Pedir una fila con <span class="arithmatex">\(dp\)</span> todavía sin definir en LARSCH</strong>: entre dos llamadas a <code>argmin()</code> tenemos que fijar <span class="arithmatex">\(dp[r+1]\)</span>.</li>
 <li><strong>No probar contra la DP lenta</strong>: la condición de Monge es fácil de asumir y difícil de ver.</li>
-<li><strong>Sustituir por CHT sin necesidad</strong>: si el costo se factoriza en rectas, <a href="../dp-cht-lichao/">CHT</a> es más simple.</li>
+<li><strong>Complicarse sin necesidad</strong>: si el costo se factoriza en rectas, <a href="../dp-cht-lichao/">CHT</a> es más simple que cualquiera de estas.</li>
 </ul>
 
 

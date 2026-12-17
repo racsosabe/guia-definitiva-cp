@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -969,6 +969,8 @@
       
         
       
+        
+      
     
     
     
@@ -1085,6 +1087,34 @@
     
   
     ICPC desde Perú
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../peru/salon-de-la-fama/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Salón de la fama
   
 
     
@@ -5068,6 +5098,14 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -5696,7 +5734,7 @@
   <span class="md-ellipsis">
     
   
-    SMAWK y la DP 1D/1D en línea
+    SMAWK y LARSCH: DP 1D/1D con matrices de Monge
   
 
     
@@ -6285,6 +6323,118 @@
     
   
     Conectividad dinámica offline y DSU con reversión
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/interseccion-semiplanos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intersección de semiplanos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/interpolacion-lagrange/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interpolación de Lagrange
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/hopcroft-karp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hopcroft-Karp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../icpc/nivel-3/aliens-trick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aliens trick (optimización lambda)
   
 
     
@@ -6942,25 +7092,25 @@
 
 
 <h1 id="setup-de-c">Setup de C++<a class="headerlink" href="#setup-de-c" title="Permanent link">&para;</a></h1>
-<p>Al terminar esta página tendrás <strong>un programa en C++ funcionando en tu computadora</strong>. Toma unos 15 minutos y no necesitas saber nada de terminales ni de programación.</p>
+<p>Al terminar esta página tendremos <strong>un programa en C++ funcionando en nuestra computadora</strong>. Toma unos 15 minutos y no hace falta saber nada de terminales ni de programación.</p>
 <div class="admonition abstract">
 <p class="admonition-title">Lo que vas a lograr</p>
 <ol>
-<li>Elegir cómo quieres programar (hay un camino que no pide instalar nada).</li>
+<li>Elegir cómo queremos programar (hay un camino que no pide instalar nada).</li>
 <li>Instalar lo necesario, y comprobar que funciona.</li>
 <li>Escribir, compilar y ejecutar tu primer programa.</li>
 <li>Saber qué hacer si algo sale mal.</li>
 </ol>
 </div>
 <h2 id="por-que-cpp">¿Por qué C++?<a class="headerlink" href="#por-que-cpp" title="Permanent link">&para;</a></h2>
-<p>Porque es el lenguaje de la <strong>IOI</strong> y del <strong>ICPC</strong>: es muy rápido y su biblioteca estándar (la STL) trae casi todo lo que necesitas.</p>
+<p>Porque es el lenguaje de la <strong>IOI</strong> y del <strong>ICPC</strong>: es muy rápido y su biblioteca estándar (la STL) trae casi todo lo que necesitamos.</p>
 <div class="admonition info">
 <p class="admonition-title">En la OPI</p>
 <p>Según la página oficial de la OPI (edición 2025), la <strong>Fase 1</strong> admite C++ o Python, pero la <strong>Fase 2 es solo C++</strong>. Si tu meta es llegar a la Fase 2, aprende C++ desde el inicio.</p>
 </div>
-<p>Python sirve para aprender la lógica al principio, pero se vuelve lento en problemas grandes. No lo uses como lenguaje principal si quieres competir en serio.</p>
+<p>Python sirve para aprender la lógica al principio, pero se vuelve lento en problemas grandes. Por eso, si queremos competir en serio, mejor no lo usemos como lenguaje principal.</p>
 <h2 id="paso-0">Paso 0 · Elige tu camino<a class="headerlink" href="#paso-0" title="Permanent link">&para;</a></h2>
-<p>Los tres caminos llegan al mismo lugar. Elige el que te quede más cómodo; siempre puedes cambiar después.</p>
+<p>Los tres caminos llegan al mismo lugar. Elige el que te quede más cómodo; siempre podemos cambiar después.</p>
 <div class="grid cards">
 <ul>
 <li>
@@ -7224,7 +7374,7 @@
 </code></pre></div>
 <p>El <code>3 4</code> lo escribes tú (en Windows, ejecútalo con <code>.\suma.exe</code>). Si tu programa lee <strong>hasta que se acabe la entrada</strong> (por ejemplo, con <code>while (cin &gt;&gt; x)</code>), le avisas que ya no hay más datos con <strong>Ctrl+D</strong> en Linux y macOS, o <strong>Ctrl+Z</strong> y Enter en la terminal de Windows.</p>
 <h2 id="cuando-algo-sale-mal">Cuando algo sale mal<a class="headerlink" href="#cuando-algo-sale-mal" title="Permanent link">&para;</a></h2>
-<p>Equivocarse es normal: a todos nos pasa. Estos son los problemas más frecuentes y cómo resolverlos.</p>
+<p>Equivocarse es normal: a todos nos pasa. Veamos los problemas más frecuentes y cómo resolverlos.</p>
 <table>
 <thead>
 <tr>
@@ -7284,7 +7434,7 @@
 <a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    7 |     cout &lt;&lt; a + b &lt;&lt; "\n";
 <a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>      |                 ^
 </code></pre></div>
-<p>Dice <code>error.cpp</code>, línea 6, columna 5. Fíjate en que el error real está en la línea <strong>anterior</strong> (el <code>;</code> que falta), pero el compilador solo se da cuenta al llegar a <code>cin</code>. Dos consejos:</p>
+<p>Dice <code>error.cpp</code>, línea 6, columna 5. Fijémonos en que el error real está en la línea <strong>anterior</strong> (el <code>;</code> que falta), pero el compilador solo se da cuenta al llegar a <code>cin</code>. Dos consejos:</p>
 <ul>
 <li><strong>Corrige siempre el primer error</strong> y vuelve a compilar: los demás suelen ser consecuencia de él (aquí, <code>b</code> "no existe" porque la declaración falló).</li>
 <li>Si el error apunta a una línea que se ve bien, revisa la línea de arriba.</li>
@@ -7350,11 +7500,11 @@
 <li><strong>IOI:</strong> no se permite llevar código preparado. Todo lo que uses lo debes <strong>saber de memoria</strong>.</li>
 <li><strong>ICPC:</strong> puedes llevar material impreso (ver <a href="../../icpc/notebook/">Notebook</a>), pero lo tienes que <strong>teclear desde cero</strong>; no se pega.</li>
 </ul>
-<p>Entrenar con una plantilla que copias y pegas te acostumbra a algo que no podrás hacer el día del concurso. Por eso aquí practicas escribiendo todo cada vez, hasta que te salga solo.</p>
+<p>Entrenar con una plantilla que copiamos y pegamos nos acostumbra a algo que no podremos hacer el día del concurso. Por eso aquí practicamos escribiendo todo cada vez, hasta que nos salga solo.</p>
 </div>
 <h2 id="errores-comunes">Antes de seguir: los tres errores más comunes<a class="headerlink" href="#errores-comunes" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Desbordamiento de <code>int</code></strong>: la suma de dos números de <span class="arithmatex">\(10^9\)</span> ya no cabe. Usa <code>long long</code>.</li>
+<li><strong>Desbordamiento de <code>int</code></strong>: la suma de dos números de <span class="arithmatex">\(10^9\)</span> ya no cabe. Usemos <code>long long</code>.</li>
 <li><strong>Índices fuera de rango</strong>: arreglos de tamaño <span class="arithmatex">\(n\)</span> tienen índices <code>0..n-1</code>.</li>
 <li><strong>Variables sin inicializar</strong>: en C++ no valen cero por defecto (las locales).</li>
 </ol>
